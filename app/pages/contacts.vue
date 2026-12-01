@@ -451,7 +451,6 @@ const heroCardVariants = {
           <motion.div :variants="fadeUp">
             <Eyebrow text="Центр TANAIS" />
           </motion.div>
-
           <motion.h3 :variants="fadeUp">
             Приём
 
