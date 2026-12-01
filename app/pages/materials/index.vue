@@ -2,6 +2,8 @@
 import Eyebrow from "~/components/shared/eyebrow.vue";
 import { AnimatePresence, motion } from "motion-v";
 
+import { usePageSeo } from "~/composables/usePageSeo";
+
 import {
   fadeLeft,
   fadeScale,
@@ -12,10 +14,12 @@ import {
   stagger,
 } from "~/utils/motion";
 
-useSeoMeta({
-  title: "Материалы — TANAIS",
+usePageSeo({
+  title: "Материалы о психологии и зависимостях | TANAIS",
   description:
-    "Тесты для самооценки, видео, статьи и практические материалы Центра психологической помощи TANAIS.",
+    "Полезные материалы центра TANAIS " +
+    "о зависимостях, созависимости, " +
+    "эмоциональном состоянии и поддержке близких.",
 });
 
 type MaterialType = "test" | "video" | "article" | "guide";

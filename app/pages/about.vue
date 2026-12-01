@@ -1,8 +1,12 @@
 <script setup lang="ts">
-useSeoMeta({
-  title: "О центре TANAIS",
+import { usePageSeo } from "~/composables/usePageSeo";
+
+usePageSeo({
+  title: "О центре психологической помощи | TANAIS",
   description:
-    "Центр психологической помощи TANAIS. Наш подход, принципы работы, диагностика и специалисты.",
+    "Узнайте больше о центре TANAIS в Алматы. " +
+    "Наш подход к психологической помощи, " +
+    "принципы работы и специалисты центра.",
 });
 </script>
 

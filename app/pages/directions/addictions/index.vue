@@ -3,6 +3,7 @@ import { motion } from "motion-v";
 
 import Eyebrow from "~/components/shared/eyebrow.vue";
 
+
 import {
   fadeLeft,
   fadeScale,
@@ -13,10 +14,16 @@ import {
   stagger,
 } from "~/utils/motion";
 
-useSeoMeta({
-  title: "Зависимости — TANAIS",
+import { usePageSeo } from "~/composables/usePageSeo";
+
+usePageSeo({
+  title: "Психологическая помощь при зависимостях | TANAIS",
+
   description:
-    "Работа с игровой, алкогольной и наркотической зависимостью. Ключевая специализация TANAIS — игровая зависимость и механизмы, которые поддерживают зависимый цикл.",
+    "Центр TANAIS в Алматы. Психологическая помощь " +
+    "при игровой, алкогольной и наркотической " +
+    "зависимости. Работа с зависимым поведением " +
+    "и поддержка близких.",
 });
 
 const otherAddictions = [

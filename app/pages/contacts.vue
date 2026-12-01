@@ -4,6 +4,8 @@ import Eyebrow from "~/components/shared/eyebrow.vue";
 import { motion } from "motion-v";
 import { useLeadTracking } from "~/composables/useLeadTracking";
 
+import { usePageSeo } from "~/composables/usePageSeo";
+
 import {
   fadeLeft,
   fadeScale,
@@ -14,12 +16,14 @@ import {
   stagger,
 } from "~/utils/motion";
 
-useSeoMeta({
-  title: "Контакты — TANAIS",
+usePageSeo({
+  title: "Контакты центра психологической помощи | TANAIS",
   description:
-    "Контакты Центра психологической помощи TANAIS. Запись на консультацию и первичный разбор ситуации.",
+    "Свяжитесь с центром психологической " +
+    "помощи TANAIS в Алматы. Узнайте, " +
+    "как записаться на консультацию и " +
+    "получить первичную информацию.",
 });
-
 /*
   ЗАМЕНИТЕ данные ниже на реальные.
   После этого вся страница обновится автоматически.
