@@ -2,9 +2,7 @@
 import Eyebrow from "~/components/shared/eyebrow.vue";
 
 import { motion } from "motion-v";
-import { useGoogleAds } from "~/composables/useGoogleAds";
-
-const { trackWhatsAppClick } = useGoogleAds();
+import { useLeadTracking } from "~/composables/useLeadTracking";
 
 import {
   fadeLeft,
@@ -64,6 +62,13 @@ const contactMethods = [
   },
 ];
 
+const { trackLead } = useLeadTracking();
+
+function trackContactMethod(title: string) {
+  if (title === "WhatsApp") trackLead("whatsapp_click", "contact_card");
+  if (title === "Телефон") trackLead("phone_click", "contact_card");
+}
+
 const form = reactive({
   name: "",
   phone: "",
@@ -109,11 +114,11 @@ function sendToWhatsApp() {
     `?text=${encodeURIComponent(text)}`;
 
   // Открываем WhatsApp
-  const whatsappWindow = window.open(url, "_blank");
+  const whatsappWindow = window.open(url, "_blank", "noopener,noreferrer");
 
   // Отслеживаем открытие окна
   if (whatsappWindow) {
-    trackWhatsAppClick();
+    trackLead("whatsapp_form_submit", "contact_form");
   }
 }
 
@@ -175,7 +180,7 @@ const heroCardVariants = {
             target="_blank"
             rel="noopener noreferrer"
             class="button button-primary"
-            @click="trackWhatsAppClick"
+            @click="trackLead('whatsapp_click', 'contact_hero')"
           >
             <Icon name="tabler:brand-whatsapp" class="size-7" />
 
@@ -183,7 +188,11 @@ const heroCardVariants = {
           </a>
 
           <a :href="`tel:${contacts.phoneRaw}`" class="button button-outline">
-            <Icon name="tabler:phone" class="size-7" />
+            <Icon
+              name="tabler:phone"
+              class="size-7"
+              @click="trackLead('phone_click', 'contact_hero')"
+            />
 
             Позвонить
           </a>
@@ -278,7 +287,7 @@ const heroCardVariants = {
         :rel="item.external ? 'noopener noreferrer' : undefined"
         class="group card card-hover grid gap-3 sm:gap-4"
         :variants="fadeScale"
-        @click="item.title === 'WhatsApp' && trackWhatsAppClick()"
+        @click="trackContactMethod(item.title)"
       >
         <div
           class="icon col-start-1 row-start-1 transition-colors duration-300 group-hover:text-violet-400"
