@@ -117,13 +117,11 @@ function sendToWhatsApp() {
     `https://wa.me/${contacts.whatsappRaw}` +
     `?text=${encodeURIComponent(text)}`;
 
-  // Открываем WhatsApp
-  const whatsappWindow = window.open(url, "_blank", "noopener,noreferrer");
+  // Отдельное событие для формы
+  trackLead("whatsapp_form_submit", "contact_form");
 
-  // Отслеживаем открытие окна
-  if (whatsappWindow) {
-    trackLead("whatsapp_form_submit", "contact_form");
-  }
+  // Открываем WhatsApp
+  window.open(url, "_blank", "noopener,noreferrer");
 }
 
 const heroCardVariants = {
