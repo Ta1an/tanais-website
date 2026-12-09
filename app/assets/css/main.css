@@ -1,77 +1,90 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
-/* =========================================
-   TANAIS — Design System
-   ========================================= */
-
 :root {
   /* Backgrounds */
-  --bg-dark: hsl(228, 45%, 94%);
-  --bg: hsl(228, 45%, 98%);
-  --bg-light: hsl(228, 45%, 98%);
+  --bg: oklch(95% 0.01 271);
+  --bg-light: oklch(100% 0 0);
+  --bg-dark: oklch(93% 0.01 271);
+
+  /* Surfaces */
+  --surface: oklch(100% 0 0);
+  --surface-soft: oklch(98% 0 0);
 
   /* Typography */
-  --text: #263653;
-  --text-muted: #5f7085;
+  --text: oklch(28% 0.05 251);
+  --text-muted: oklch(55% 0 257);
 
-  /* Brand */
-  --primary: #225f88;
-  --primary-hover: #194a6b;
-  --accent-violet: #6f528d;
-  --accent-turquoise: #4b9ea6;
+  /* Brand — Single Accent */
+  --primary: oklch(45% 0.1 250);
+  --primary-hover: oklch(35% 0.1 250);
+  --primary-soft: oklch(90% 0.05 250);
 
-  /* Borders */
-  --border: #dce3ed;
+  /* Font Families */
+  --font-heading: "Onest", sans-serif;
+  --font-body: "Golos Text", sans-serif;
 
-  /* Decorative gradient */
-  --gradient: linear-gradient(110deg, #225f88 0%, #327b9c 45%, #6f528d 100%);
-
-  /* Legacy compatibility */
-  --color-gradient: var(--gradient);
-
-  /* Shadows */
-  --s-s: 0 4px 16px rgb(38 54 83 / 0.15);
-  --s-m: 0 8px 28px rgb(38 54 83 / 0.35);
-  --s-l: 0 16px 40px rgb(38 54 83 / 0.45);
-
-  /* Softer legacy glow shadows */
-  --glow-s: 0 4px 16px rgb(34 95 136 / 0.07);
-  --glow-m: 0 8px 28px rgb(34 95 136 / 0.09);
-  --glow-l: 0 16px 40px rgb(34 95 136 / 0.11);
+  /* Gradient — Single Hue */
+  --gradient: linear-gradient(
+    135deg,
+    var(--primary),
+    color-mix(in srgb, var(--primary) 75%, white)
+  );
 
   color-scheme: light;
+
+  --page-padding: clamp(1rem, 5vw, 5rem);
+  --container-width: 1560px;
+
+  --page-gutter: max(
+    var(--page-padding),
+    calc((100% - var(--container-width)) / 2)
+  );
+  --card-padding: min(2rem, 6%);
 }
 
 /* =========================================
    Tailwind Theme
    ========================================= */
 
-@theme inline {
-  /* Colors */
-  --color-bg-dark: var(--bg-dark);
+@theme {
+  /* Backgrounds */
   --color-bg: var(--bg);
   --color-bg-light: var(--bg-light);
+  --color-bg-dark: var(--bg-dark);
+
+  /* Surfaces */
   --color-surface: var(--surface);
+  --color-surface-soft: var(--surface-soft);
 
-  --color-text: var(--text);
-  --color-text-muted: var(--text-muted);
+  /* Typography */
+  --color-fg: var(--text);
+  --color-fg-muted: var(--text-muted);
 
+  /* Brand */
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
-  --color-accent-violet: var(--accent-violet);
-  --color-accent-turquoise: var(--accent-turquoise);
+  --color-primary-soft: var(--primary-soft);
 
-  --color-border: var(--border);
+  /* Gradient */
+  --color-gradient: var(--gradient);
+
+  /* Radius */
+  --radius-outer: 1.5rem;
+
+  /* Radius */
+  --radius-inner: max(0.75rem, calc(var(--radius-outer) - var(--card-padding)));
 
   /* Shadows */
-  --shadow-s: var(--s-s);
-  --shadow-m: var(--s-m);
-  --shadow-l: var(--s-l);
+  --shadow-s: 0 2px 8px rgb(23 43 64 / 0.03), 0 6px 20px rgb(23 43 64 / 0.04);
+
+  --shadow-m: 0 4px 14px rgb(23 43 64 / 0.04), 0 12px 32px rgb(23 43 64 / 0.06);
+
+  --shadow-l: 0 8px 24px rgb(23 43 64 / 0.05), 0 20px 50px rgb(23 43 64 / 0.08);
 
   /* Fonts */
-  --font-heading: "Onest", sans-serif;
-  --font-body: "Golos Text", sans-serif;
+  --font-heading: var(--font-heading-family);
+  --font-body: var(--font-body-family);
 }
 
 /* =========================================
@@ -88,38 +101,81 @@
   html {
     scroll-behavior: auto;
     scrollbar-gutter: stable;
+
     font-family: var(--font-body);
+
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: var(--bg-dark);
+    min-height: 100vh;
+
+    margin: 0;
+
+    background: var(--bg-dark);
     color: var(--text);
+
     font-size: 1rem;
     line-height: 1.7;
   }
 
   ::selection {
-    background-color: #c8dfe9;
-    color: var(--text);
+    background: var(--primary-soft);
+    color: var(--primary);
   }
 
-  section {
-    @apply scroll-mt-28 px-5 py-16
-           sm:px-8
-           md:px-[8%] md:py-20
-           lg:px-[9%] lg:py-24;
+  /* Sections */
+
+  section,
+  header {
+    padding-block: clamp(2rem, 4vw, 5rem);
+    padding-inline: var(--page-gutter);
   }
+  /* Headings */
   h1,
   h2,
   h3,
   h4,
   h5,
   h6 {
+    margin: 0;
+
     font-family: var(--font-heading);
+    font-weight: 600;
+
     letter-spacing: -0.035em;
     color: var(--text);
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 4.2vw, 4.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 3vw, 3.25rem);
+    line-height: 1.15;
+  }
+
+  h3 {
+    font-size: clamp(1.375rem, 2vw, 2rem);
+    line-height: 1.3;
+  }
+
+  h4 {
+    font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+    line-height: 1.4;
+  }
+
+  /* Body Text */
+
+  p {
+    color: var(--fg-muted);
+
+    font-size: clamp(1rem, 1.1vw, 1.0625rem);
+    line-height: 1.8;
   }
 
   button,
@@ -127,33 +183,16 @@
     font-family: var(--font-heading);
   }
 
-  h1 {
-    font-weight: 500;
-    font-size: clamp(2.75rem, 4vw, 5rem);
-    line-height: 1.1;
+  button {
+    cursor: pointer;
   }
 
-  h2 {
-    font-weight: 500;
-    font-size: clamp(2.1rem, 3vw, 4rem);
-    line-height: 1.15;
+  button:disabled {
+    cursor: not-allowed;
   }
 
-  h3 {
-    font-weight: 500;
-    font-size: clamp(1.5rem, 2.2vw, 2.25rem);
-    line-height: 1.3;
-  }
-
-  h4 {
-    font-weight: 500;
-    font-size: clamp(1.125rem, 1.4vw, 1.4rem);
-  }
-
-  p {
-    color: var(--text-muted);
-    font-size: clamp(1rem, 1.15vw, 1.125rem);
-    line-height: 1.8;
+  :where(a, button, input, textarea, select):focus-visible {
+    outline: 2px solid var(--primary);
   }
 }
 
@@ -162,121 +201,168 @@
    ========================================= */
 
 @layer components {
-  /* Section spacing */
+  /* Section Spacing */
+
   .top-section {
-    @apply pt-28 sm:pt-32 lg:pt-40;
+    @apply pt-28
+           sm:pt-32
+           lg:pt-40;
   }
 
-  /* Buttons */
+  /* =======================================
+     Buttons
+     ======================================= */
 
   .button {
-    @apply inline-flex min-h-12 items-center
-           justify-center gap-3 rounded-full
-           px-6 py-3 text-sm font-medium
-           leading-none transition-all duration-300
-           focus-visible:outline-none
-           focus-visible:ring-2
-           focus-visible:ring-primary/40
-           focus-visible:ring-offset-2;
-
-    font-family: var(--font-heading);
+    @apply inline-flex
+           items-center
+           justify-center
+           gap-2.5
+           rounded-full
+           px-6 py-4
+           font-medium
+           leading-none
+           transition-all duration-300
   }
 
   .button-primary {
-    @apply bg-primary text-white shadow-s
-           hover:bg-primary-hover hover:shadow-m;
+    @apply bg-primary
+           text-white
+           shadow-s
+           hover:bg-primary-hover
+           hover:shadow-m;
   }
 
   .button-outline {
-    @apply border border-border bg-white/80
-           text-primary shadow-s hover:shadow-m
-           hover:border-primary/25
-           hover:bg-bg-light;
+    @apply border
+           bg-white
+           text-primary
+           hover:border-primary/40
+           hover:bg-primary-soft;
   }
 
-  /* Typography */
+  .button:disabled,
+  .button[aria-disabled="true"] {
+    @apply pointer-events-none
+           cursor-not-allowed
+           opacity-50;
+  }
+
+  /* =======================================
+     Typography
+     ======================================= */
 
   .gradient-text {
     color: var(--primary);
   }
 
   .background-text {
-    @apply hidden text-xs uppercase
-           leading-6 tracking-[0.3em]
-           text-[#8999AC] lg:inline;
+    @apply hidden
+           text-xs
+           uppercase
+           leading-6
+           tracking-[0.25em]
+           text-fg-muted/60
+           lg:inline;
   }
 
-  /* Cards */
+  /* =======================================
+     Cards
+     ======================================= */
 
   .card {
-    @apply rounded-2xl border border-border
-           bg-white/85 p-5 shadow-s
-           sm:p-6;
+    @apply bg-surface
+           shadow-s
+           rounded-outer
+           p-(--card-padding);
   }
 
   .card-hover {
-    @apply transition-[background-color,border-color,box-shadow]
+    @apply transition-[background-color,border-color,box-shadow,transform]
            duration-300
+           hover:-translate-y-0.5
            hover:border-primary/20
            hover:bg-white
            hover:shadow-m;
   }
 
-  /* Form fields */
+  /* =======================================
+     Form Fields
+     ======================================= */
 
   .label {
-    @apply rounded-2xl border border-border
-           bg-white px-5 py-3
-           text-text outline-none
+    @apply w-full
+           rounded-xl
+           border
+           bg-white
+           px-5 py-3.5
+           text-fg
+           outline-none
            transition-all duration-300
-           placeholder:text-text-muted/60
+           placeholder:text-fg-muted/60
            focus:border-primary/50
-           focus:ring-4 focus:ring-primary/5;
+           focus:ring-4
+           focus:ring-primary/5;
   }
 
-  /* Icons */
+  .nav-link {
+    @apply relative flex items-center gap-1.5 font-medium transition-colors duration-200;
+  }
+
+  /* =======================================
+     Icons
+     ======================================= */
 
   .icon {
-    @apply flex size-14 shrink-0
-           items-center justify-center
-           rounded-2xl border border-primary/10
-           bg-primary/5 text-primary;
+    @apply flex
+           size-14
+           shrink-0
+           items-center
+           justify-center
+           rounded-2xl
+           border
+           border-primary/10
+           bg-primary-soft
+           text-primary;
   }
 
   .social-icon {
-    @apply flex size-11 items-center
-           justify-center rounded-full
-           border border-border bg-white/70
-           text-text-muted
+    @apply flex
+           size-11
+           items-center
+           justify-center
+           rounded-full
+           border
+           bg-white
+           text-fg-muted
            transition-all duration-300
            hover:border-primary/30
-           hover:bg-bg-light
+           hover:bg-primary-soft
            hover:text-primary;
   }
 
-  /* Legacy decorative elements */
+  /* =======================================
+     Decorative Elements
+     ======================================= */
 
-  .glow-blue {
-    @apply pointer-events-none absolute
-           rounded-full bg-blue-400/10
-           opacity-30 blur-3xl;
-  }
-
-  .glow-violet {
-    @apply pointer-events-none absolute
-           rounded-full bg-violet-400/10
-           opacity-30 blur-3xl;
-  }
-
+  .glow-blue,
+  .glow-violet,
   .glow-cyan {
-    @apply pointer-events-none absolute
-           rounded-full bg-cyan-400/10
-           opacity-30 blur-3xl;
+    @apply pointer-events-none
+           absolute
+           rounded-full
+           bg-primary/10
+           blur-3xl;
+
+    opacity: 0.35;
   }
 
   .bg-ring {
-    @apply pointer-events-none absolute
-           rounded-full border border-primary/10;
+    @apply pointer-events-none
+           absolute
+           rounded-full
+           border
+           border-primary/10;
   }
 }
 
@@ -293,7 +379,12 @@
   .button-primary,
   .button-outline,
   .card-hover,
-  .social-icon {
+  .social-icon,
+  .label {
     transition-duration: 0.01ms !important;
+  }
+
+  .card-hover:hover {
+    transform: none;
   }
 }

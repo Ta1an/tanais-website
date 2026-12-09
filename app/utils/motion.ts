@@ -15,7 +15,7 @@ export const motionEase = {
 
 // Durations (seconds)
 export const motionDuration = {
-  fast: 0.25,
+  fast: 0.3,
   normal: 0.6,
   slow: 0.8,
 };
@@ -73,8 +73,6 @@ export const fade = {
 
   visible: {
     opacity: 1,
-
-    transition: motionTransition.slow,
   },
 };
 
@@ -88,8 +86,6 @@ export const fadeUp = {
   visible: {
     opacity: 1,
     y: 0,
-
-    transition: motionTransition.normal,
   },
 };
 
@@ -103,8 +99,6 @@ export const fadeDown = {
   visible: {
     opacity: 1,
     y: 0,
-
-    transition: motionTransition.normal,
   },
 };
 
@@ -118,8 +112,6 @@ export const fadeLeft = {
   visible: {
     opacity: 1,
     x: 0,
-
-    transition: motionTransition.normal,
   },
 };
 
@@ -133,8 +125,6 @@ export const fadeRight = {
   visible: {
     opacity: 1,
     x: 0,
-
-    transition: motionTransition.normal,
   },
 };
 
@@ -148,8 +138,6 @@ export const fadeScale = {
   visible: {
     opacity: 1,
     scale: 1,
-
-    transition: motionTransition.slow,
   },
 };
 

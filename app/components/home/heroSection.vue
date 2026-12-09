@@ -3,114 +3,145 @@ import { motion } from "motion-v";
 import Eyebrow from "../shared/eyebrow.vue";
 import { fadeUp, stagger } from "~/utils/motion";
 
-const benefits = [
-  "Конфиденциальность",
-  "Индивидуальный подход",
-  "Опытные специалисты",
+const centerFacts = [
+  {
+    title: "20 лет",
+    description: "Опыта руководителя в работе с зависимостями",
+  },
+  {
+    title: "Без изоляции",
+    description: "Амбулаторный формат психологической помощи",
+  },
+  {
+    title: "Индивидуально",
+    description: "Программа с учётом человека и его семьи",
+  },
 ];
 </script>
 
 <template>
-  <section
-    class="relative text-center xl:text-left flex justify-between items-center flex-col xl:flex-row gap-12 min-h-svh top-section"
-  >
-    <!-- Content -->
-    <motion.div
-      class="flex flex-1 flex-col items-center xl:items-start gap-6 sm:gap-8"
-      :variants="stagger(0.1, 0.1)"
-      initial="hidden"
-      animate="visible"
-    >
-      <!-- Eyebrow -->
-      <motion.div :variants="fadeUp">
-        <Eyebrow text="Лечение игровой зависимости без изоляции" />
-      </motion.div>
-
-      <!-- Heading -->
-      <motion.h1 :variants="fadeUp">
-        Игровая зависимость
-
-        <span class="block text-primary"> - это не просто игра. </span>
-      </motion.h1>
-
-      <!-- Description -->
-      <motion.p :variants="fadeUp" class="max-w-xl">
-        Разбираем, что снова возвращает человека в игровой цикл, даже когда он
-        понимает последствия и хочет остановиться.
-      </motion.p>
-
-      <!-- Actions -->
+  <section class="top-section">
+    <!-- Main split: image left, content right -->
+    <div class="grid items-center gap-10 lg:grid-cols-[0.8fr_1fr] lg:gap-12">
+      <!-- Content comes first on mobile -->
       <motion.div
-        :variants="fadeUp"
-        class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4"
+        :variants="stagger(0.12, 0.08)"
+        initial="hidden"
+        animate="visible"
+        class="order-1 flex min-w-0 flex-col items-start gap-6 lg:order-2"
       >
-        <NuxtLink to="/contacts" class="button button-primary group">
-          Обсудить ситуацию
+        <motion.div :variants="fadeUp">
+          <Eyebrow text="Психологическая помощь · Алматы" />
+        </motion.div>
 
+        <motion.h1 :variants="fadeUp">
+          Игровая зависимость.
+          <span class="text-primary"> Помощь начинается с понимания. </span>
+        </motion.h1>
+
+        <motion.p :variants="fadeUp">
+          Когда обещания остановиться сменяются новыми срывами, важно
+          разобраться в причинах. Помогаем человеку и его близким определить
+          дальнейшие шаги.
+        </motion.p>
+
+        <motion.div :variants="fadeUp" class="flex w-full gap-4 flex-wrap">
+          <NuxtLink
+            to="/contacts"
+            class="button button-primary group w-full sm:w-auto"
+          >
+            Обсудить ситуацию
+            <Icon
+              name="tabler:arrow-up-right"
+              class="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          </NuxtLink>
+
+          <NuxtLink
+            to="/directions/addictions/gambling"
+            class="button button-outline group w-full sm:w-auto"
+          >
+            Как мы помогаем
+            <Icon
+              name="tabler:arrow-right"
+              class="size-4 transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </NuxtLink>
+        </motion.div>
+
+        <motion.div :variants="fadeUp" class="flex max-w-lg items-start gap-3">
           <Icon
-            name="tabler:arrow-up-right"
-            class="text-lg transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            name="tabler:info-circle"
+            class="mt-1 size-5 shrink-0 text-primary"
           />
-        </NuxtLink>
 
-        <NuxtLink
-          to="/directions/addictions/gambling"
-          class="button button-outline group"
-        >
-          Об игровой зависимости
-
-          <Icon
-            name="tabler:arrow-right"
-            class="text-lg transition-transform duration-300 group-hover:translate-x-1"
-          />
-        </NuxtLink>
+          <p class="text-sm leading-relaxed text-fg-muted">
+            Вы не обязаны справляться с этой ситуацией в одиночку. Начать
+            разговор со специалистом можно уже сейчас.
+          </p>
+        </motion.div>
       </motion.div>
 
-      <!-- Benefits -->
-      <motion.div :variants="fadeUp" class="flex flex-wrap justify-center sm:justify-start gap-x-6 gap-y-3">
-        <div
-          v-for="item in benefits"
-          :key="item"
-          class="flex items-center gap-2"
-        >
-          <Icon name="tabler:check" class="text-lg text-accent-turquoise" />
-
-          <span class="text-xs font-medium text-text-muted">
-            {{ item }}
-          </span>
+      <!-- Photo: natural composition, no decorative overlays -->
+      <motion.figure
+        :variants="fadeUp"
+        initial="hidden"
+        animate="visible"
+        class="order-2 min-w-0 lg:order-1"
+      >
+        <div class="overflow-hidden rounded-outer bg-surface-soft">
+          <img
+            src="/img/hero-image.jpg"
+            alt="Специалист TANAIS беседует с посетителем во время психологической консультации"
+            fetchpriority="high"
+            loading="eager"
+            decoding="async"
+            class="h-full w-full object-cover aspect-square"
+          />
         </div>
-      </motion.div>
-    </motion.div>
+      </motion.figure>
+    </div>
 
-    <!-- Team Photo -->
+    <!-- =================================
+     About Center / Editorial Facts
+     ================================= -->
+
     <motion.div
-      class="relative min-w-0 flex-1"
       :variants="fadeUp"
       initial="hidden"
       animate="visible"
+      class="mt-14 border-t border-border pt-8 lg:mt-20"
     >
-      <div class="overflow-hidden rounded-[22px] bg-bg-light md:rounded-[28px] shadow-m">
-        <img
-          src="/img/about.jpg"
-          alt="Команда психологического центра TANAIS"
-          class="block h-auto w-full"
-          fetchpriority="high"
-        />
-      </div>
-
-      <!-- Photo caption -->
-      <div class="mt-5 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-2">
-          <span class="size-1.5 rounded-full bg-accent-turquoise" />
-
-          <span class="text-xs font-medium text-text-muted">
-            Команда TANAIS
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+        <!-- Intro -->
+        <div class="flex flex-col items-start gap-3 lg:pr-8">
+          <span
+            class="font-heading text-xs font-semibold uppercase tracking-[0.14em] text-primary"
+          >
+            О центре
           </span>
+
+          <p class="max-w-[210px] text-sm leading-relaxed">
+            TANAIS — центр психологической помощи в Алматы.
+          </p>
         </div>
 
-        <span class="text-xs font-medium italic text-text-muted">
-          К себе. К жизни.
-        </span>
+        <!-- Facts -->
+        <div
+          v-for="fact in centerFacts"
+          :key="fact.title"
+          class="flex flex-col gap-3 border-l border-border pl-5 sm:pl-6 lg:pl-8"
+        >
+          <h3
+            class="font-heading text-xl font-semibold tracking-[-0.035em] text-text xl:text-2xl"
+          >
+            {{ fact.title }}
+          </h3>
+
+          <p class="max-w-[240px] text-sm leading-relaxed">
+            {{ fact.description }}
+          </p>
+        </div>
       </div>
     </motion.div>
   </section>

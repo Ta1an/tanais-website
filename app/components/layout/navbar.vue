@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, watch } from "vue";
+import { AnimatePresence, motion } from "motion-v";
+import { fadeDown, motionTransition } from "~/utils/motion";
 
 const route = useRoute();
 
@@ -75,7 +77,6 @@ const navItems: NavItem[] = [
 
 const navbarRef = ref<HTMLElement | null>(null);
 
-const isScrolled = ref(false);
 const isMenuOpen = ref(false);
 const mobileOpenSection = ref<string | null>(null);
 
@@ -88,6 +89,15 @@ function isActive(href: string) {
 function closeMenu() {
   isMenuOpen.value = false;
   mobileOpenSection.value = null;
+}
+
+function toggleMenu() {
+  if (isMenuOpen.value) {
+    closeMenu();
+  } else {
+    activeDropdown.value = null;
+    isMenuOpen.value = true;
+  }
 }
 
 function toggleMobileSection(label: string) {
@@ -129,10 +139,6 @@ function handleDropdownFocusOut(event: FocusEvent) {
   }
 }
 
-function updateScroll() {
-  isScrolled.value = window.scrollY > 20;
-}
-
 function handleKeydown(event: KeyboardEvent) {
   if (event.key === "Escape") {
     closeMenu();
@@ -142,12 +148,13 @@ function handleKeydown(event: KeyboardEvent) {
 
 function handleOutsideClick(event: PointerEvent) {
   if (
-    isMenuOpen.value &&
     navbarRef.value &&
     event.target instanceof Node &&
     !navbarRef.value.contains(event.target)
   ) {
     closeMenu();
+    activeDropdown.value = null;
+    lockedDropdown.value = null;
   }
 }
 
@@ -166,19 +173,12 @@ watch(
 );
 
 onMounted(() => {
-  updateScroll();
-
-  window.addEventListener("scroll", updateScroll, {
-    passive: true,
-  });
-
   window.addEventListener("keydown", handleKeydown);
   window.addEventListener("pointerdown", handleOutsideClick);
   window.addEventListener("resize", handleResize);
 });
 
 onUnmounted(() => {
-  window.removeEventListener("scroll", updateScroll);
   window.removeEventListener("keydown", handleKeydown);
   window.removeEventListener("pointerdown", handleOutsideClick);
   window.removeEventListener("resize", handleResize);
@@ -186,13 +186,13 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <header
-    ref="navbarRef"
-    class="fixed inset-x-0 top-0 z-50 pt-3 px-5 sm:px-8 md:px-[8%] lg:px-[9%]"
-  >
-    <div
-      class="relative border-border/60 bg-bg shadow-s backdrop-blur-md flex items-center justify-between gap-5 rounded-2xl border px-4 py-3"
-    >
+  <header ref="navbarRef" class="fixed inset-x-0 top-0 z-50 pt-3">
+    <div class="relative flex items-center justify-between gap-5 px-4 py-3">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 -z-1 rounded-outer bg-bg/60 shadow-s backdrop-blur-md"
+      />
+
       <!-- Logo -->
       <NuxtLink
         to="/"
@@ -215,9 +215,7 @@ onUnmounted(() => {
             TANAIS
           </span>
 
-          <span
-            class="whitespace-nowrap text-xs leading-relaxed text-text-muted"
-          >
+          <span class="whitespace-nowrap text-xs leading-relaxed text-fg-muted">
             Центр психологической помощи
           </span>
         </div>
@@ -241,11 +239,11 @@ onUnmounted(() => {
           <template v-if="item.children">
             <NuxtLink
               :to="item.href"
-              class="relative flex items-center gap-1.5 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-primary"
+              class="nav-link"
               :class="
                 isActive(item.href)
                   ? 'text-primary'
-                  : 'text-text-muted hover:text-text'
+                  : 'text-fg-muted hover:text-fg'
               "
               :aria-current="route.path === item.href ? 'page' : undefined"
             >
@@ -255,54 +253,56 @@ onUnmounted(() => {
                 name="tabler:chevron-down"
                 class="size-4 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
               />
-
-              <span
-                class="absolute bottom-0 left-0 h-px w-full origin-left bg-primary transition-transform duration-200"
-                :class="
-                  isActive(item.href)
-                    ? 'scale-x-100'
-                    : 'scale-x-0 group-hover:scale-x-100 group-focus-within:scale-x-100'
-                "
-              />
             </NuxtLink>
 
             <!-- Dropdown -->
             <div
-              :id="`desktop-dropdown-${index}`"
-              class="absolute left-1/2 top-full z-20 w-76 -translate-x-1/2 pt-3 transition-[opacity_transform] duration-200"
+              class="absolute left-1/2 top-full w-76 -translate-x-1/2 pt-3"
               :class="
                 activeDropdown === item.label
-                  ? 'visible pointer-events-auto translate-y-0 opacity-100'
-                  : 'invisible pointer-events-none translate-y-1 opacity-0'
+                  ? 'pointer-events-auto'
+                  : 'pointer-events-none'
               "
             >
-              <div class="h-4" />
-              <div class="rounded-2xl border border-border bg-bg p-2 shadow-l">
-                <NuxtLink
-                  v-for="child in item.children"
-                  :key="child.href"
-                  :to="child.href"
-                  @click="closeDropdown(item.label)"
-                  class="group/item flex items-center gap-3 rounded-xl px-3 py-3 transition-colors duration-200 hover:bg-bg-light focus-visible:bg-bg-light focus-visible:outline-none"
+              <AnimatePresence :initial="false">
+                <div class="h-4" />
+                <motion.div
+                  v-if="activeDropdown === item.label"
+                  :id="`desktop-dropdown-${index}`"
+                  :key="item.label"
+                  :variants="fadeDown"
+                  initial="hidden"
+                  animate="visible"
+                  exit="hidden"
+                  :transition="motionTransition.fast"
+                  class="rounded-outer bg-bg/60 p-2 shadow-l backdrop-blur-md"
                 >
-                  <div
-                    class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/5 text-primary"
+                  <NuxtLink
+                    v-for="child in item.children"
+                    :key="child.href"
+                    :to="child.href"
+                    class="group/item flex items-center gap-3 rounded-xl px-3 py-3 transition-colors duration-200 hover:bg-bg-light"
+                    @click="closeDropdown(item.label)"
                   >
-                    <Icon :name="child.icon" class="size-4" />
-                  </div>
+                    <div
+                      class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/5 text-primary"
+                    >
+                      <Icon :name="child.icon" class="size-4" />
+                    </div>
 
-                  <span
-                    class="text-sm text-text-muted transition-colors duration-200 group-hover/item:text-text"
-                  >
-                    {{ child.label }}
-                  </span>
+                    <span
+                      class="text-sm text-fg-muted transition-colors duration-200 group-hover/item:text-fg"
+                    >
+                      {{ child.label }}
+                    </span>
 
-                  <Icon
-                    name="tabler:arrow-up-right"
-                    class="ml-auto size-4 text-primary/40 transition-colors duration-200 group-hover/item:text-primary"
-                  />
-                </NuxtLink>
-              </div>
+                    <Icon
+                      name="tabler:arrow-up-right"
+                      class="ml-auto size-4 text-primary/40 transition-colors duration-200 group-hover/item:text-primary"
+                    />
+                  </NuxtLink>
+                </motion.div>
+              </AnimatePresence>
             </div>
           </template>
 
@@ -311,24 +311,15 @@ onUnmounted(() => {
             v-else
             :to="item.href"
             @click="closeDropdown(item.label)"
-            class="relative block py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-primary"
+            class="nav-link"
             :class="
               isActive(item.href)
                 ? 'text-primary'
-                : 'text-text-muted hover:text-text'
+                : 'text-fg-muted hover:text-fg'
             "
             :aria-current="route.path === item.href ? 'page' : undefined"
           >
             {{ item.label }}
-
-            <span
-              class="absolute bottom-0 left-0 h-px w-full origin-left bg-primary transition-transform duration-200"
-              :class="
-                isActive(item.href)
-                  ? 'scale-x-100'
-                  : 'scale-x-0 group-hover:scale-x-100'
-              "
-            />
           </NuxtLink>
         </div>
       </nav>
@@ -349,26 +340,44 @@ onUnmounted(() => {
       <!-- Mobile toggle -->
       <button
         type="button"
-        class="flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-border bg-bg-light text-text transition-colors duration-200 hover:bg-primary/10 hover:border-primary/30 focus-visible:outline-2 focus-visible:outline-primary xl:hidden"
+        class="flex size-11 shrink-0 items-center justify-center rounded-full border border-primary text-primary transition-colors duration-200 hover:bg-primary/10 xl:hidden"
         :aria-expanded="isMenuOpen"
         aria-controls="mobile-navigation"
         :aria-label="isMenuOpen ? 'Закрыть меню' : 'Открыть меню'"
         @click="isMenuOpen = !isMenuOpen"
       >
-        <Icon
-          :name="isMenuOpen ? 'tabler:x' : 'tabler:menu-2'"
-          class="size-5"
-        />
+        <span class="relative block h-4 w-5">
+          <span
+            class="absolute left-0 top-0 h-0.5 w-full rounded-full bg-current transition-all duration-300 ease-in-out"
+            :class="isMenuOpen ? 'top-1/2 -translate-y-1/2 rotate-45' : ''"
+          />
+          <span
+            class="absolute left-0 top-1/2 h-0.5 w-full -translate-y-1/2 rounded-full bg-current transition-all duration-300 ease-in-out"
+            :class="
+              isMenuOpen ? 'scale-x-0 opacity-0' : 'scale-x-100 opacity-100'
+            "
+          />
+          <span
+            class="absolute bottom-0 left-0 h-0.5 w-full rounded-full bg-current transition-all duration-300 ease-in-out"
+            :class="isMenuOpen ? 'bottom-1/2 translate-y-1/2 -rotate-45' : ''"
+          />
+        </span>
       </button>
 
       <!-- Mobile menu -->
-      <Transition name="nav-panel">
-        <nav
-          v-show="isMenuOpen"
+      <AnimatePresence :initial="false">
+        <motion.nav
+          v-if="isMenuOpen"
+          key="mobile-navigation"
+          :variants="fadeDown"
+          initial="hidden"
+          animate="visible"
+          exit="hidden"
+          :transition="motionTransition.fast"
           id="mobile-navigation"
           data-lenis-prevent
           aria-label="Мобильная навигация"
-          class="absolute left-0 right-0 top-[calc(100%+12px)] max-h-[calc(100dvh-110px)] overflow-y-auto rounded-2xl border border-border bg-bg p-3 shadow-l backdrop-blur-xl sm:rounded-3xl xl:hidden"
+          class="absolute left-0 right-0 top-[calc(100%+12px)] max-h-[calc(100dvh-110px)] overflow-y-auto rounded-outer bg-bg/60 backdrop-blur-md p-3 shadow-l xl:hidden"
         >
           <div class="flex flex-col gap-1">
             <div v-for="(item, index) in navItems" :key="item.label">
@@ -380,7 +389,9 @@ onUnmounted(() => {
                   <NuxtLink
                     :to="item.href"
                     class="flex-1 px-4 py-3 text-sm font-medium"
-                    :class="isActive(item.href) ? 'text-primary' : 'text-text'"
+                    :class="
+                      isActive(item.href) ? 'text-primary' : 'text-fg-muted'
+                    "
                     @click="closeMenu"
                   >
                     {{ item.label }}
@@ -396,7 +407,7 @@ onUnmounted(() => {
                   >
                     <Icon
                       name="tabler:chevron-down"
-                      class="size-5 transition-transform duration-200"
+                      class="nav-chevron size-5 transition-transform duration-200"
                       :class="
                         mobileOpenSection === item.label
                           ? 'rotate-180 text-primary'
@@ -407,28 +418,35 @@ onUnmounted(() => {
                 </div>
 
                 <!-- Mobile submenu -->
-                <Transition name="nav-submenu">
-                  <div
-                    v-show="mobileOpenSection === item.label"
+                <AnimatePresence :initial="false">
+                  <motion.div
+                    v-if="mobileOpenSection === item.label"
                     :id="`mobile-submenu-${index}`"
-                    class="ml-4 border-l border-border pl-3"
+                    :key="item.label"
+                    :initial="{ height: 0, opacity: 0 }"
+                    :animate="{ height: 'auto', opacity: 1 }"
+                    :exit="{ height: 0, opacity: 0 }"
+                    :transition="motionTransition.fast"
+                    class="overflow-hidden"
                   >
-                    <NuxtLink
-                      v-for="child in item.children"
-                      :key="child.href"
-                      :to="child.href"
-                      class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-text-muted transition-colors duration-200 hover:bg-bg-light hover:text-text"
-                      @click="closeMenu"
-                    >
-                      <Icon
-                        :name="child.icon"
-                        class="size-4 shrink-0 text-primary"
-                      />
+                    <div class="ml-4 border-l border-primary pl-3">
+                      <NuxtLink
+                        v-for="child in item.children"
+                        :key="child.href"
+                        :to="child.href"
+                        class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-fg-muted transition-colors duration-200 hover:bg-bg-light hover:text-fg"
+                        @click="closeMenu"
+                      >
+                        <Icon
+                          :name="child.icon"
+                          class="size-4 shrink-0 text-primary"
+                        />
 
-                      {{ child.label }}
-                    </NuxtLink>
-                  </div>
-                </Transition>
+                        {{ child.label }}
+                      </NuxtLink>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
               </template>
 
               <!-- Mobile simple link -->
@@ -437,7 +455,9 @@ onUnmounted(() => {
                 :to="item.href"
                 class="block rounded-xl px-4 py-3 text-sm font-medium transition-colors duration-200 hover:bg-bg-light"
                 :class="
-                  isActive(item.href) ? 'bg-bg-light text-primary' : 'text-text'
+                  isActive(item.href)
+                    ? 'bg-bg-light text-primary'
+                    : 'text-fg-muted'
                 "
                 @click="closeMenu"
               >
@@ -447,56 +467,17 @@ onUnmounted(() => {
           </div>
 
           <!-- Mobile CTA -->
-          <div class="mt-4 border-t border-border pt-4">
-            <NuxtLink
-              to="/contacts"
-              class="button button-primary flex w-full justify-center"
-              @click="closeMenu"
-            >
-              Записаться на консультацию
+          <NuxtLink
+            to="/contacts"
+            class="button mt-4 button-primary flex w-full justify-center"
+            @click="closeMenu"
+          >
+            Записаться на консультацию
 
-              <Icon name="tabler:arrow-up-right" class="size-4" />
-            </NuxtLink>
-          </div>
-        </nav>
-      </Transition>
+            <Icon name="tabler:arrow-up-right" class="size-4" />
+          </NuxtLink>
+        </motion.nav>
+      </AnimatePresence>
     </div>
   </header>
 </template>
-
-<style scoped>
-.nav-panel-enter-active,
-.nav-panel-leave-active {
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.nav-panel-enter-from,
-.nav-panel-leave-to {
-  opacity: 0;
-  transform: translateY(-8px);
-}
-
-.nav-submenu-enter-active,
-.nav-submenu-leave-active {
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
-}
-
-.nav-submenu-enter-from,
-.nav-submenu-leave-to {
-  opacity: 0;
-  transform: translateY(-5px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nav-panel-enter-active,
-  .nav-panel-leave-active,
-  .nav-submenu-enter-active,
-  .nav-submenu-leave-active {
-    transition: none;
-  }
-}
-</style>
