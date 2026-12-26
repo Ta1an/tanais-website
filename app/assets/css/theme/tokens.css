@@ -1,0 +1,64 @@
+:root {
+  /* Backgrounds */
+  --dark: oklch(93% 0.01 271);
+  --neutral: oklch(96% 0.01 271);
+  --light: oklch(100% 0 0);
+  --surface: oklch(98% 0 0);
+
+  /* Typography */
+  --foreground: oklch(28% 0.05 251);
+  --muted: oklch(55% 0.05 251);
+
+  /* Accent */
+  --primary: oklch(45% 0.1 250);
+  --primary-hover: oklch(35% 0.1 250);
+  --secondary: oklch(30% 0.06 250);
+
+  --border: oklch(60% 0.04 250);
+
+  /* Gradient */
+  --gradient: linear-gradient(
+    135deg,
+    var(--primary),
+    color-mix(in srgb, var(--primary) 75%, white)
+  );
+
+  color-scheme: light;
+
+  /* Layout */
+  --gutter: clamp(1rem, 5vw, 5rem);
+  --y-padding: clamp(3rem, 5vw, 5rem);
+
+  --x-padding: max(var(--gutter), calc((100% - 1560px) / 2));
+  --card-padding: min(2rem, 6%);
+}
+
+@theme {
+  /* Backgrounds */
+  --color-dark: var(--dark);
+  --color-neutral: var(--neutral);
+  --color-light: var(--light);
+  --color-surface: var(--surface);
+
+  /* Typography */
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+
+  /* Brand */
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+
+  --color-border: var(--border);
+
+  /* Gradient */
+  --color-gradient: var(--gradient);
+
+  /* Radius */
+  --radius-outer: 1.5rem;
+  --radius-inner: max(0.75rem, calc(var(--radius-outer) - var(--card-padding)));
+
+  /* Font Families */
+  --font-heading: "Lora", sans-serif;
+  --font-body: "Golos Text", sans-serif;
+}

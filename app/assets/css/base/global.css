@@ -1,0 +1,47 @@
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: auto;
+    scrollbar-gutter: stable;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-dark);
+
+    color: var(--color-muted);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  ::selection {
+    background-color: var(--primary);
+    color: var(--secondary);
+  }
+
+  header {
+    @apply py-3;
+    padding-inline: var(--x-padding);
+  }
+  footer {
+    padding-inline: var(--x-padding);
+  }
+
+  section {
+    padding-block: var(--y-padding);
+    padding-inline: var(--x-padding);
+  }
+
+  button,
+  nav,
+  a {
+    font-family: var(--font-heading);
+  }
+}

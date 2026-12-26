@@ -14,135 +14,157 @@ const centerFacts = [
   },
   {
     title: "Индивидуально",
-    description: "Программа с учётом человека и его семьи",
+    description: "Работа с учётом человека и его семьи",
   },
 ];
 </script>
 
 <template>
-  <section class="top-section">
-    <!-- Main split: image left, content right -->
-    <div class="grid items-center gap-10 lg:grid-cols-[0.8fr_1fr] lg:gap-12">
-      <!-- Content comes first on mobile -->
-      <motion.div
-        :variants="stagger(0.12, 0.08)"
-        initial="hidden"
-        animate="visible"
-        class="order-1 flex min-w-0 flex-col items-start gap-6 lg:order-2"
-      >
-        <motion.div :variants="fadeUp">
-          <Eyebrow text="Психологическая помощь · Алматы" />
-        </motion.div>
-
-        <motion.h1 :variants="fadeUp">
-          Игровая зависимость.
-          <span class="text-primary"> Помощь начинается с понимания. </span>
-        </motion.h1>
-
-        <motion.p :variants="fadeUp">
-          Когда обещания остановиться сменяются новыми срывами, важно
-          разобраться в причинах. Помогаем человеку и его близким определить
-          дальнейшие шаги.
-        </motion.p>
-
-        <motion.div :variants="fadeUp" class="flex w-full gap-4 flex-wrap">
-          <NuxtLink
-            to="/contacts"
-            class="button button-primary group w-full sm:w-auto"
-          >
-            Обсудить ситуацию
-            <Icon
-              name="tabler:arrow-up-right"
-              class="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </NuxtLink>
-
-          <NuxtLink
-            to="/directions/addictions/gambling"
-            class="button button-outline group w-full sm:w-auto"
-          >
-            Как мы помогаем
-            <Icon
-              name="tabler:arrow-right"
-              class="size-4 transition-transform duration-300 group-hover:translate-x-1"
-            />
-          </NuxtLink>
-        </motion.div>
-
-        <motion.div :variants="fadeUp" class="flex max-w-lg items-start gap-3">
-          <Icon
-            name="tabler:info-circle"
-            class="mt-1 size-5 shrink-0 text-primary"
-          />
-
-          <p class="text-sm leading-relaxed text-fg-muted">
-            Вы не обязаны справляться с этой ситуацией в одиночку. Начать
-            разговор со специалистом можно уже сейчас.
-          </p>
-        </motion.div>
+  <section
+    class="top-section grid grid-cols-1 items-center gap-section lg:grid-cols-[1.1fr_0.9fr]"
+  >
+    <!-- Content -->
+    <motion.div
+      :variants="stagger(0.12, 0.08)"
+      initial="hidden"
+      animate="visible"
+      class="flex min-w-0 flex-col items-start gap-content"
+    >
+      <!-- Eyebrow -->
+      <motion.div :variants="fadeUp">
+        <Eyebrow text="Психологическая помощь · Алматы" />
       </motion.div>
 
-      <!-- Photo: natural composition, no decorative overlays -->
-      <motion.figure
+      <!-- Heading -->
+      <motion.h1 :variants="fadeUp">
+        Путь к изменениям начинается
+        <span class="text-primary"> с понимания. </span>
+      </motion.h1>
+
+      <!-- Description -->
+      <motion.p :variants="fadeUp" class="max-w-2xl">
+        Помогаем людям с игровой зависимостью, созависимостью и их близким
+        разобраться в происходящем, восстановить опору и определить дальнейшие
+        шаги.
+      </motion.p>
+
+      <!-- Actions -->
+      <motion.div
         :variants="fadeUp"
-        initial="hidden"
-        animate="visible"
-        class="order-2 min-w-0 lg:order-1"
+        class="flex w-full flex-wrap items-center gap-3 sm:gap-4"
       >
-        <div class="overflow-hidden rounded-outer bg-surface-soft">
-          <img
-            src="/img/hero-image.jpg"
-            alt="Специалист TANAIS беседует с посетителем во время психологической консультации"
-            fetchpriority="high"
-            loading="eager"
-            decoding="async"
-            class="h-full w-full object-cover aspect-square"
+        <NuxtLink
+          to="/contacts"
+          class="button button-primary group w-full sm:w-auto"
+        >
+          Обсудить ситуацию
+
+          <Icon
+            name="tabler:arrow-up-right"
+            class="size-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
           />
+        </NuxtLink>
+
+        <NuxtLink
+          to="/directions"
+          class="button button-outline group w-full sm:w-auto"
+        >
+          Направления помощи
+
+          <Icon
+            name="tabler:arrow-right"
+            class="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1"
+          />
+        </NuxtLink>
+      </motion.div>
+
+      <!-- Trust indicators -->
+      <motion.div :variants="fadeUp" class="flex flex-wrap items-center gap-6">
+        <div class="flex items-center gap-1 text-sm text-muted">
+          <Icon
+            name="tabler:shield-check"
+            class="size-4 shrink-0 text-primary"
+          />
+
+          Конфиденциально
         </div>
-      </motion.figure>
-    </div>
 
-    <!-- =================================
-     About Center / Editorial Facts
-     ================================= -->
+        <div class="flex items-center gap-1 text-sm text-muted">
+          <Icon
+            name="tabler:heart-handshake"
+            class="size-4 shrink-0 text-primary"
+          />
 
-    <motion.div
+          Без осуждения
+        </div>
+      </motion.div>
+    </motion.div>
+
+    <!-- Visual -->
+    <motion.figure
       :variants="fadeUp"
       initial="hidden"
       animate="visible"
-      class="mt-14 border-t border-border pt-8 lg:mt-20"
+      class="flex min-w-0 flex-col gap-4"
     >
-      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
-        <!-- Intro -->
-        <div class="flex flex-col items-start gap-3 lg:pr-8">
+      <div
+        class="aspect-4/3 overflow-hidden rounded-outer lg:aspect-square shadow-md"
+      >
+        <img
+          src="/img/hero-image.jpg"
+          alt="Специалист TANAIS во время психологической консультации"
+          fetchpriority="high"
+          loading="eager"
+          decoding="async"
+          class="size-full object-cover"
+        />
+      </div>
+
+      <!-- Editorial caption -->
+      <figcaption
+        class="flex flex-wrap items-center justify-between gap-2 text-xs text-muted"
+      >
+        <span class="flex items-center gap-2">
+          <span class="size-1.5 rounded-full bg-primary" />
+
+          Центр психологической помощи TANAIS
+        </span>
+
+        <span>Алматы, Казахстан</span>
+      </figcaption>
+    </motion.figure>
+
+    <!-- Center facts -->
+    <motion.div
+      :variants="stagger(0.1, 0)"
+      initial="hidden"
+      animate="visible"
+      class="grid grid-cols-1 gap-card lg:col-span-2 sm:border-y border-y-0 border-border sm:grid-cols-3 py-10"
+    >
+      <motion.div
+        v-for="(fact, index) in centerFacts"
+        :key="fact.title"
+        :variants="fadeUp"
+        class="flex min-w-0 flex-col gap-3 sm:gap-4 sm:px-6 lg:px-10 border-t pt-6 sm:border-t-0 sm:pt-0"
+        :class="[
+          index > 0 ? 'border-border sm:border-l' : 'sm:pl-0',
+
+          index === centerFacts.length - 1 ? 'sm:pr-0' : '',
+        ]"
+      >
+        <!-- Fact -->
+        <div class="flex flex-col gap-2">
           <span
-            class="font-heading text-xs font-semibold uppercase tracking-[0.14em] text-primary"
-          >
-            О центре
-          </span>
-
-          <p class="max-w-[210px] text-sm leading-relaxed">
-            TANAIS — центр психологической помощи в Алматы.
-          </p>
-        </div>
-
-        <!-- Facts -->
-        <div
-          v-for="fact in centerFacts"
-          :key="fact.title"
-          class="flex flex-col gap-3 border-l border-border pl-5 sm:pl-6 lg:pl-8"
-        >
-          <h3
-            class="font-heading text-xl font-semibold tracking-[-0.035em] text-text xl:text-2xl"
+            class="font-heading text-2xl font-semibold leading-tight tracking-tight text-foreground lg:text-3xl xl:text-4xl"
           >
             {{ fact.title }}
-          </h3>
+          </span>
 
-          <p class="max-w-[240px] text-sm leading-relaxed">
+          <p class="max-w-xs text-sm leading-relaxed text-muted">
             {{ fact.description }}
           </p>
         </div>
-      </div>
+      </motion.div>
     </motion.div>
   </section>
 </template>

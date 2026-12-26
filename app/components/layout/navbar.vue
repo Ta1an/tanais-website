@@ -1,203 +1,126 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from "vue";
-import { AnimatePresence, motion } from "motion-v";
-import { fadeDown, motionTransition } from "~/utils/motion";
+import { onBeforeUnmount, ref, watch } from "vue";
+import { contacts } from "~/data/contacts";
 
 const route = useRoute();
-
-type NavChild = {
-  label: string;
-  href: string;
-  icon: string;
-};
-
-type NavItem = {
-  label: string;
-  href: string;
-  children?: NavChild[];
-};
-
-const navItems: NavItem[] = [
-  {
-    label: "О центре",
-    href: "/about",
-    children: [
-      {
-        label: "О TANAIS",
-        href: "/about",
-        icon: "tabler:building-community",
-      },
-      {
-        label: "Наш подход",
-        href: "/about#approach",
-        icon: "tabler:brain",
-      },
-      {
-        label: "Первичный разбор",
-        href: "/about#diagnostics",
-        icon: "tabler:scan",
-      },
-      {
-        label: "Команда",
-        href: "/about#team",
-        icon: "tabler:users",
-      },
-    ],
-  },
-  {
-    label: "Направления",
-    href: "/directions",
-    children: [
-      {
-        label: "Все направления",
-        href: "/directions",
-        icon: "tabler:layout-grid",
-      },
-      {
-        label: "Зависимости",
-        href: "/directions/addictions",
-        icon: "tabler:unlink",
-      },
-      {
-        label: "Созависимость",
-        href: "/directions/codependency",
-        icon: "tabler:heart-handshake",
-      },
-    ],
-  },
-  {
-    label: "Материалы",
-    href: "/materials",
-  },
-  {
-    label: "Контакты",
-    href: "/contacts",
-  },
-];
-
-const navbarRef = ref<HTMLElement | null>(null);
+const nuxtApp = useNuxtApp();
 
 const isMenuOpen = ref(false);
-const mobileOpenSection = ref<string | null>(null);
+const navbarRef = ref<HTMLElement | null>(null);
+const menuButton = ref<HTMLButtonElement | null>(null);
 
-function isActive(href: string) {
-  if (href === "/") return route.path === "/";
+let previousOverflow: string | null = null;
+let resumeLenis: (() => void) | null = null;
 
-  return route.path === href || route.path.startsWith(`${href}/`);
+function lockScroll() {
+  if (!import.meta.client || previousOverflow !== null) return;
+
+  previousOverflow = document.body.style.overflow;
+  document.body.style.overflow = "hidden";
+
+  const lenis = nuxtApp.$lenis as
+    | {
+        stop: () => void;
+        start: () => void;
+        isStopped?: boolean;
+      }
+    | undefined;
+
+  if (lenis && !lenis.isStopped) {
+    lenis.stop();
+    resumeLenis = () => lenis.start();
+  }
+}
+
+function unlockScroll() {
+  if (!import.meta.client || previousOverflow === null) return;
+
+  document.body.style.overflow = previousOverflow;
+  previousOverflow = null;
+
+  resumeLenis?.();
+  resumeLenis = null;
+}
+
+function openMenu() {
+  if (isMenuOpen.value) return;
+
+  lockScroll();
+  isMenuOpen.value = true;
+
+  menuButton.value?.focus({ preventScroll: true });
 }
 
 function closeMenu() {
+  if (!isMenuOpen.value) return;
+
+  menuButton.value?.focus({ preventScroll: true });
+
   isMenuOpen.value = false;
-  mobileOpenSection.value = null;
+  unlockScroll();
 }
 
 function toggleMenu() {
-  if (isMenuOpen.value) {
-    closeMenu();
-  } else {
-    activeDropdown.value = null;
-    isMenuOpen.value = true;
-  }
-}
-
-function toggleMobileSection(label: string) {
-  mobileOpenSection.value = mobileOpenSection.value === label ? null : label;
-}
-
-const activeDropdown = ref<string | null>(null);
-const lockedDropdown = ref<string | null>(null);
-
-function openDropdown(label: string) {
-  if (lockedDropdown.value === label) return;
-
-  activeDropdown.value = label;
-}
-
-function leaveDropdown(label: string) {
-  if (activeDropdown.value === label) {
-    activeDropdown.value = null;
-  }
-
-  if (lockedDropdown.value === label) {
-    lockedDropdown.value = null;
-  }
-}
-
-function closeDropdown(label: string) {
-  activeDropdown.value = null;
-  lockedDropdown.value = label;
-}
-
-function handleDropdownFocusOut(event: FocusEvent) {
-  const container = event.currentTarget;
-
-  if (
-    container instanceof HTMLElement &&
-    !container.contains(event.relatedTarget as Node | null)
-  ) {
-    activeDropdown.value = null;
-  }
+  isMenuOpen.value ? closeMenu() : openMenu();
 }
 
 function handleKeydown(event: KeyboardEvent) {
+  if (!isMenuOpen.value) return;
+
   if (event.key === "Escape") {
+    event.preventDefault();
     closeMenu();
-    activeDropdown.value = null;
+    return;
+  }
+
+  if (event.key !== "Tab" || !navbarRef.value) return;
+
+  const focusable = Array.from(
+    navbarRef.value.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), [tabindex="0"]',
+    ),
+  ).filter(
+    (element) =>
+      element.getClientRects().length > 0 && !element.closest("[inert]"),
+  );
+
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+
+  if (!first || !last) return;
+
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
   }
 }
 
-function handleOutsideClick(event: PointerEvent) {
-  if (
-    navbarRef.value &&
-    event.target instanceof Node &&
-    !navbarRef.value.contains(event.target)
-  ) {
-    closeMenu();
-    activeDropdown.value = null;
-    lockedDropdown.value = null;
-  }
-}
+watch(() => route.fullPath, closeMenu);
 
-function handleResize() {
-  if (window.innerWidth >= 1280) {
-    closeMenu();
-  }
-}
-
-watch(
-  () => route.fullPath,
-  () => {
-    closeMenu();
-    activeDropdown.value = null;
-  },
-);
-
-onMounted(() => {
-  window.addEventListener("keydown", handleKeydown);
-  window.addEventListener("pointerdown", handleOutsideClick);
-  window.addEventListener("resize", handleResize);
-});
-
-onUnmounted(() => {
-  window.removeEventListener("keydown", handleKeydown);
-  window.removeEventListener("pointerdown", handleOutsideClick);
-  window.removeEventListener("resize", handleResize);
-});
+onBeforeUnmount(unlockScroll);
 </script>
 
 <template>
-  <header ref="navbarRef" class="fixed inset-x-0 top-0 z-50 pt-3">
-    <div class="relative flex items-center justify-between gap-5 px-4 py-3">
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-0 -z-1 rounded-outer bg-bg/60 shadow-s backdrop-blur-md"
-      />
-
+  <header
+    ref="navbarRef"
+    class="pointer-events-none fixed inset-0 z-50"
+    :role="isMenuOpen ? 'dialog' : undefined"
+    :aria-modal="isMenuOpen ? true : undefined"
+    :aria-label="isMenuOpen ? 'Навигация по сайту' : undefined"
+    @keydown="handleKeydown"
+  >
+    <div
+      class="pointer-events-auto relative z-50 shrink-0 pt-3 transition-all backdrop-blur-md duration-500 rounded-outer flex items-center justify-between  py-3 px-6"
+      :class="isMenuOpen ? 'bg-transparent' : 'bg-neutral/80 shadow-md'"
+    >
       <!-- Logo -->
       <NuxtLink
         to="/"
         aria-label="TANAIS — Главная"
-        class="flex min-w-0 items-center gap-2.5"
+        class="flex shrink-0 items-center gap-2.5"
         @click="closeMenu"
       >
         <img
@@ -205,279 +128,105 @@ onUnmounted(() => {
           alt=""
           width="48"
           height="48"
-          class="size-11 shrink-0 object-contain sm:size-12"
+          class="size-10 shrink-0 object-contain sm:size-12"
         />
 
         <div class="flex flex-col">
           <span
-            class="font-heading text-base font-semibold leading-tight tracking-[0.12em] text-text sm:text-lg"
+            class="font-heading text-lg font-semibold leading-tight tracking-[0.12em] text-foreground"
           >
             TANAIS
           </span>
 
-          <span class="whitespace-nowrap text-xs leading-relaxed text-fg-muted">
+          <span class="hidden whitespace-nowrap text-xs text-muted sm:block">
             Центр психологической помощи
           </span>
         </div>
       </NuxtLink>
 
-      <!-- Desktop navigation -->
-      <nav
-        aria-label="Основная навигация"
-        class="hidden items-center gap-8 xl:flex"
-      >
-        <div
-          v-for="(item, index) in navItems"
-          :key="item.label"
-          class="group relative"
-          @mouseenter="item.children && openDropdown(item.label)"
-          @mouseleave="leaveDropdown(item.label)"
-          @focusin="item.children && (activeDropdown = item.label)"
-          @focusout="handleDropdownFocusOut"
-        >
-          <!-- With dropdown -->
-          <template v-if="item.children">
-            <NuxtLink
-              :to="item.href"
-              class="nav-link"
-              :class="
-                isActive(item.href)
-                  ? 'text-primary'
-                  : 'text-fg-muted hover:text-fg'
-              "
-              :aria-current="route.path === item.href ? 'page' : undefined"
-            >
-              {{ item.label }}
-
-              <Icon
-                name="tabler:chevron-down"
-                class="size-4 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
-              />
-            </NuxtLink>
-
-            <!-- Dropdown -->
-            <div
-              class="absolute left-1/2 top-full w-76 -translate-x-1/2 pt-3"
-              :class="
-                activeDropdown === item.label
-                  ? 'pointer-events-auto'
-                  : 'pointer-events-none'
-              "
-            >
-              <AnimatePresence :initial="false">
-                <div class="h-4" />
-                <motion.div
-                  v-if="activeDropdown === item.label"
-                  :id="`desktop-dropdown-${index}`"
-                  :key="item.label"
-                  :variants="fadeDown"
-                  initial="hidden"
-                  animate="visible"
-                  exit="hidden"
-                  :transition="motionTransition.fast"
-                  class="rounded-outer bg-bg/60 p-2 shadow-l backdrop-blur-md"
-                >
-                  <NuxtLink
-                    v-for="child in item.children"
-                    :key="child.href"
-                    :to="child.href"
-                    class="group/item flex items-center gap-3 rounded-xl px-3 py-3 transition-colors duration-200 hover:bg-bg-light"
-                    @click="closeDropdown(item.label)"
-                  >
-                    <div
-                      class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/5 text-primary"
-                    >
-                      <Icon :name="child.icon" class="size-4" />
-                    </div>
-
-                    <span
-                      class="text-sm text-fg-muted transition-colors duration-200 group-hover/item:text-fg"
-                    >
-                      {{ child.label }}
-                    </span>
-
-                    <Icon
-                      name="tabler:arrow-up-right"
-                      class="ml-auto size-4 text-primary/40 transition-colors duration-200 group-hover/item:text-primary"
-                    />
-                  </NuxtLink>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </template>
-
-          <!-- Simple link -->
-          <NuxtLink
-            v-else
-            :to="item.href"
-            @click="closeDropdown(item.label)"
-            class="nav-link"
-            :class="
-              isActive(item.href)
-                ? 'text-primary'
-                : 'text-fg-muted hover:text-fg'
-            "
-            :aria-current="route.path === item.href ? 'page' : undefined"
+      <!-- Actions -->
+      <div class="flex items-center gap-4 sm:gap-5">
+        <!-- Contacts -->
+        <div class="hidden flex-col lg:flex items-end">
+          <a
+            :href="contacts.phoneRaw ? `tel:${contacts.phoneRaw}` : undefined"
+            class="whitespace-nowrap text-base font-semibold text-foreground transition-colors hover:text-primary"
           >
-            {{ item.label }}
-          </NuxtLink>
-        </div>
-      </nav>
+            {{ contacts.phone }}
+          </a>
 
-      <!-- Desktop CTA -->
-      <NuxtLink
-        to="/contacts"
-        class="button button-primary group hidden shrink-0 xl:inline-flex"
-      >
-        Записаться
-
-        <Icon
-          name="tabler:arrow-up-right"
-          class="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-        />
-      </NuxtLink>
-
-      <!-- Mobile toggle -->
-      <button
-        type="button"
-        class="flex size-11 shrink-0 items-center justify-center rounded-full border border-primary text-primary transition-colors duration-200 hover:bg-primary/10 xl:hidden"
-        :aria-expanded="isMenuOpen"
-        aria-controls="mobile-navigation"
-        :aria-label="isMenuOpen ? 'Закрыть меню' : 'Открыть меню'"
-        @click="isMenuOpen = !isMenuOpen"
-      >
-        <span class="relative block h-4 w-5">
-          <span
-            class="absolute left-0 top-0 h-0.5 w-full rounded-full bg-current transition-all duration-300 ease-in-out"
-            :class="isMenuOpen ? 'top-1/2 -translate-y-1/2 rotate-45' : ''"
-          />
-          <span
-            class="absolute left-0 top-1/2 h-0.5 w-full -translate-y-1/2 rounded-full bg-current transition-all duration-300 ease-in-out"
-            :class="
-              isMenuOpen ? 'scale-x-0 opacity-0' : 'scale-x-100 opacity-100'
-            "
-          />
-          <span
-            class="absolute bottom-0 left-0 h-0.5 w-full rounded-full bg-current transition-all duration-300 ease-in-out"
-            :class="isMenuOpen ? 'bottom-1/2 translate-y-1/2 -rotate-45' : ''"
-          />
-        </span>
-      </button>
-
-      <!-- Mobile menu -->
-      <AnimatePresence :initial="false">
-        <motion.nav
-          v-if="isMenuOpen"
-          key="mobile-navigation"
-          :variants="fadeDown"
-          initial="hidden"
-          animate="visible"
-          exit="hidden"
-          :transition="motionTransition.fast"
-          id="mobile-navigation"
-          data-lenis-prevent
-          aria-label="Мобильная навигация"
-          class="absolute left-0 right-0 top-[calc(100%+12px)] max-h-[calc(100dvh-110px)] overflow-y-auto rounded-outer bg-bg/60 backdrop-blur-md p-3 shadow-l xl:hidden"
-        >
-          <div class="flex flex-col gap-1">
-            <div v-for="(item, index) in navItems" :key="item.label">
-              <!-- Mobile group -->
-              <template v-if="item.children">
-                <div
-                  class="flex items-center rounded-xl transition-colors hover:bg-bg-light"
-                >
-                  <NuxtLink
-                    :to="item.href"
-                    class="flex-1 px-4 py-3 text-sm font-medium"
-                    :class="
-                      isActive(item.href) ? 'text-primary' : 'text-fg-muted'
-                    "
-                    @click="closeMenu"
-                  >
-                    {{ item.label }}
-                  </NuxtLink>
-
-                  <button
-                    type="button"
-                    class="flex size-11 items-center justify-center rounded-xl text-text-muted hover:text-primary"
-                    :aria-expanded="mobileOpenSection === item.label"
-                    :aria-controls="`mobile-submenu-${index}`"
-                    :aria-label="`Развернуть: ${item.label}`"
-                    @click="toggleMobileSection(item.label)"
-                  >
-                    <Icon
-                      name="tabler:chevron-down"
-                      class="nav-chevron size-5 transition-transform duration-200"
-                      :class="
-                        mobileOpenSection === item.label
-                          ? 'rotate-180 text-primary'
-                          : ''
-                      "
-                    />
-                  </button>
-                </div>
-
-                <!-- Mobile submenu -->
-                <AnimatePresence :initial="false">
-                  <motion.div
-                    v-if="mobileOpenSection === item.label"
-                    :id="`mobile-submenu-${index}`"
-                    :key="item.label"
-                    :initial="{ height: 0, opacity: 0 }"
-                    :animate="{ height: 'auto', opacity: 1 }"
-                    :exit="{ height: 0, opacity: 0 }"
-                    :transition="motionTransition.fast"
-                    class="overflow-hidden"
-                  >
-                    <div class="ml-4 border-l border-primary pl-3">
-                      <NuxtLink
-                        v-for="child in item.children"
-                        :key="child.href"
-                        :to="child.href"
-                        class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-fg-muted transition-colors duration-200 hover:bg-bg-light hover:text-fg"
-                        @click="closeMenu"
-                      >
-                        <Icon
-                          :name="child.icon"
-                          class="size-4 shrink-0 text-primary"
-                        />
-
-                        {{ child.label }}
-                      </NuxtLink>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-              </template>
-
-              <!-- Mobile simple link -->
-              <NuxtLink
-                v-else
-                :to="item.href"
-                class="block rounded-xl px-4 py-3 text-sm font-medium transition-colors duration-200 hover:bg-bg-light"
-                :class="
-                  isActive(item.href)
-                    ? 'bg-bg-light text-primary'
-                    : 'text-fg-muted'
-                "
-                @click="closeMenu"
-              >
-                {{ item.label }}
-              </NuxtLink>
-            </div>
-          </div>
-
-          <!-- Mobile CTA -->
           <NuxtLink
             to="/contacts"
-            class="button mt-4 button-primary flex w-full justify-center"
+            class="max-w-56 truncate text-xs text-muted transition-colors hover:text-primary"
             @click="closeMenu"
           >
-            Записаться на консультацию
-
-            <Icon name="tabler:arrow-up-right" class="size-4" />
+            {{ contacts.address }}
           </NuxtLink>
-        </motion.nav>
-      </AnimatePresence>
+        </div>
+
+        <!-- CTA -->
+        <NuxtLink
+          to="/contacts"
+          class="button button-primary group hidden shrink-0 md:inline-flex"
+          @click="closeMenu"
+        >
+          Записаться
+
+          <Icon
+            name="tabler:arrow-up-right"
+            class="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          />
+        </NuxtLink>
+
+        <!-- Mobile phone -->
+        <a
+          v-if="contacts.phoneRaw"
+          :href="`tel:${contacts.phoneRaw}`"
+          aria-label="Позвонить в TANAIS"
+          class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary lg:hidden"
+        >
+          <Icon name="tabler:phone" class="size-5" />
+        </a>
+
+        <!-- Menu toggle -->
+        <button
+          ref="menuButton"
+          type="button"
+          :aria-expanded="isMenuOpen"
+          :aria-label="isMenuOpen ? 'Закрыть меню' : 'Открыть меню'"
+          aria-controls="fullscreen-navigation"
+          class="group flex shrink-0 cursor-pointer items-center gap-3 text-foreground transition-colors hover:text-primary"
+          @click="toggleMenu"
+        >
+          <!-- Label -->
+          <span class="hidden text-sm font-medium sm:block">
+            {{ isMenuOpen ? "Закрыть" : "Меню" }}
+          </span>
+
+          <!-- Animated burger -->
+          <span
+            class="relative flex size-11 items-center justify-center rounded-full border border-primary/50 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white"
+          >
+            <span class="relative block h-4 w-5">
+              <span
+                class="absolute left-0 top-1/2 h-px w-full rounded-full bg-current transition-transform duration-300"
+                :class="
+                  isMenuOpen ? '-translate-y-1/2 rotate-45' : '-translate-y-1'
+                "
+              />
+
+              <span
+                class="absolute left-0 top-1/2 h-px w-full rounded-full bg-current transition-transform duration-300"
+                :class="
+                  isMenuOpen ? '-translate-y-1/2 -rotate-45' : 'translate-y-1'
+                "
+              />
+            </span>
+          </span>
+        </button>
+      </div>
     </div>
   </header>
+
+  <LayoutNavigationMenu :open="isMenuOpen" @navigate="closeMenu" />
 </template>

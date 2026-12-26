@@ -15,10 +15,12 @@ useOrganizationSchema();
 <template>
   <HomeHeroSection />
   <HomeDirectionSection />
-  <HomeMechanismSection />
+  <HomeRecognitionSection />
+  <HomeAboutSection />
   <HomeProcessSection />
-  <HomeWhyusSecton />
-  <HomeFamilySection />
+  <HomeAdvantagesSection />
+  <HomeSpecialistsSection />
+  <HomeFaqSection />
   <SharedCtaSection
     title="Не обязательно уже знать,"
     gradient-title="какая помощь вам нужна."

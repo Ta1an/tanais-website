@@ -82,10 +82,10 @@ export default defineNuxtConfig({
 
     families: [
       {
-        name: "Onest",
+        name: "Lora",
         provider: "google",
         weights: ["400 700"],
-        styles: ["normal"],
+        styles: ["normal", "italic"],
       },
       {
         name: "Golos Text",

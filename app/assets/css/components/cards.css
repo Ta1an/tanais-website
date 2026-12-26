@@ -1,0 +1,9 @@
+@layer components {
+  .card {
+    @apply bg-neutral rounded-outer p-card shadow-md;
+  }
+
+  .card-hover {
+    @apply transition-[background-color,transform] duration-300 hover:-translate-y-0.5;
+  }
+}
