@@ -1,7 +1,7 @@
 <script setup lang="ts">
 type IconSize = "h3" | "h4";
 
-type IconVariant = "default" | "outline";
+type IconVariant = "default" | "light";
 
 withDefaults(
   defineProps<{
@@ -31,13 +31,13 @@ const sizes = {
 
 const variants = {
   default: "bg-primary/10 text-primary",
-  outline: "bg-light text-primary",
+  light: "bg-white/8 border-white/10 text-white/80",
 };
 </script>
 
 <template>
   <div
-    class="inline-flex shrink-0 items-center justify-center rounded-full shadow-sm"
+    class="inline-flex shrink-0 items-center justify-center rounded-full shadow-sm border"
     :class="[
       sizes[size].box,
       variants[variant],

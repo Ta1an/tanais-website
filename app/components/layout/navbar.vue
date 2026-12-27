@@ -165,18 +165,13 @@ onBeforeUnmount(unlockScroll);
         </div>
 
         <!-- CTA -->
-        <NuxtLink
+         <SharedButton
           to="/contacts"
-          class="button button-primary group hidden shrink-0 md:inline-flex"
-          @click="closeMenu"
+          icon="tabler:arrow-up-right"
+          icon-class="icon-diagonal"
         >
           Записаться
-
-          <Icon
-            name="tabler:arrow-up-right"
-            class="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-          />
-        </NuxtLink>
+        </SharedButton>
 
         <!-- Mobile phone -->
         <a

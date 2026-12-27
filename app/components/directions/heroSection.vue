@@ -9,7 +9,7 @@ const navigation = [
   {
     number: "01",
     title: "Игровая зависимость",
-    to: "/directions/gambling",
+    to: "/directions/addictions/gambling",
   },
   {
     number: "02",

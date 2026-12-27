@@ -10,7 +10,7 @@ type Props = {
     | "text"
     | "link"
     | "link-light";
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | "rounded";
   icon?: string;
   iconPosition?: "left" | "right";
   iconClass?: string;
@@ -18,6 +18,13 @@ type Props = {
   href?: string;
   type?: "button" | "submit" | "reset";
 };
+
+const props = withDefaults(defineProps<Props>(), {
+  variant: "primary",
+  size: "lg",
+  iconPosition: "right",
+  type: "button",
+});
 
 const buttonClasses = computed(() => {
   if (props.variant === "link") {
@@ -29,13 +36,6 @@ const buttonClasses = computed(() => {
   }
 
   return ["button", `button-${props.variant}`, `button-${props.size}`];
-});
-
-const props = withDefaults(defineProps<Props>(), {
-  variant: "primary",
-  size: "md",
-  iconPosition: "right",
-  type: "button",
 });
 
 const NuxtLink = resolveComponent("NuxtLink");

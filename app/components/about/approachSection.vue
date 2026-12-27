@@ -136,7 +136,7 @@ function previousItem() {
     >
       <!-- Desktop orbit -->
       <div
-        class="relative mx-auto hidden aspect-square w-full max-w-140 lg:block"
+        class="relative mx-auto hidden aspect-square w-full max-w-160 lg:block"
         role="group"
         aria-label="Элементы системного подхода"
       >
@@ -155,7 +155,7 @@ function previousItem() {
             stroke="currentColor"
             stroke-width="0.2"
             stroke-dasharray="0.8 1.4"
-            class="text-white/25"
+            class="text-white/20"
           />
 
           <!-- Inner orbit -->
@@ -188,7 +188,7 @@ function previousItem() {
         <!-- Center -->
         <div
           aria-hidden="true"
-          class="absolute left-1/2 top-1/2 flex aspect-square w-[27%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-2 rounded-full bg-neutral text-surface-dark"
+          class="absolute left-1/2 top-1/2 flex aspect-square w-[30%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-2 rounded-full bg-neutral text-foreground"
         >
           <Icon name="tabler:user" class="size-8 xl:size-10" />
 
@@ -208,11 +208,11 @@ function previousItem() {
             left: `${item.x}%`,
             top: `${item.y}%`,
           }"
-          class="absolute flex min-h-21 w-[29%] -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border px-2 py-3 text-center transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none xl:min-h-26"
+          class="absolute flex min-h-21 w-[30%] -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center justify-center gap-2 card border border-border text-center transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none xl:min-h-26"
           :class="
             activeIndex === index
-              ? 'border-neutral bg-neutral text-surface-dark'
-              : 'border-white/15 bg-surface-dark text-white/75 hover:border-white/50 hover:text-white'
+              ? 'border-neutral bg-neutral text-foreground'
+              : 'border-white/15 bg-secondary text-white/75 hover:border-white/50 hover:text-white'
           "
           @click="selectItem(index)"
         >
@@ -240,19 +240,19 @@ function previousItem() {
           type="button"
           :aria-pressed="activeIndex === index"
           aria-controls="approach-details"
-          class="flex min-w-0 cursor-pointer items-center gap-3 rounded-2xl border p-card-sm text-left transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none"
+          class="flex cursor-pointer items-center gap-3 card border p-card-sm text-left transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none"
           :class="
             activeIndex === index
-              ? 'border-neutral bg-neutral text-surface-dark'
+              ? 'border-neutral bg-neutral text-foreground'
               : 'border-white/15 bg-white/5 text-white/75'
           "
           @click="selectItem(index)"
         >
           <Icon :name="item.icon" class="size-6 shrink-0" aria-hidden="true" />
 
-          <span class="flex min-w-0 flex-1 flex-col gap-1">
+          <span class="flex flex-1 flex-col gap-1">
             <span class="text-xs tabular-nums opacity-60">
-              {{ item.number }} /
+              {{ item.number }}
             </span>
 
             <span class="text-sm font-medium">
@@ -271,11 +271,11 @@ function previousItem() {
       <!-- Active element -->
       <div
         id="approach-details"
-        class="flex min-w-0 flex-col gap-element rounded-outer border border-white/10 bg-white/5 p-card"
+        class="flex flex-col gap-element card border border-white/10 bg-white/5"
       >
         <!-- Panel heading -->
         <div
-          class="flex items-center justify-between gap-3 border-b border-white/10 pb-5"
+          class="flex items-center justify-between border-b border-white/10 pb-5"
         >
           <span
             class="text-xs font-medium uppercase tracking-wider text-white/60"
@@ -299,16 +299,10 @@ function previousItem() {
             class="flex flex-col items-start gap-element"
           >
             <!-- Icon -->
-            <div
-              class="flex size-16 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white"
-            >
-              <Icon :name="activeItem.icon" class="size-8" aria-hidden="true" />
-            </div>
+            <SharedIconBox :name="activeItem.icon" variant="light" />
 
             <!-- Title -->
-            <h3
-              class="font-heading text-2xl font-medium text-white sm:text-3xl xl:text-4xl"
-            >
+            <h3 class="text-white">
               {{ activeItem.title }}
             </h3>
 
@@ -330,34 +324,22 @@ function previousItem() {
         </div>
 
         <!-- Navigation -->
-        <div class="flex items-center justify-between gap-4">
-          <button
-            type="button"
-            aria-label="Предыдущий элемент"
-            class="group flex size-12 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-white hover:bg-white hover:text-surface-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        <div class="flex items-center justify-between">
+          <SharedButton
             @click="previousItem"
-          >
-            <Icon
-              name="tabler:arrow-left"
-              class="size-5 transition-transform motion-safe:group-hover:-translate-x-0.5"
-              aria-hidden="true"
-            />
-          </button>
+            size="rounded"
+            variant="outline-light"
+            icon="tabler:arrow-left"
+          ></SharedButton>
 
           <span class="text-xs text-white/50"> Исследуйте взаимосвязи </span>
 
-          <button
-            type="button"
-            aria-label="Следующий элемент"
-            class="group flex size-12 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-white hover:bg-white hover:text-surface-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          <SharedButton
             @click="nextItem"
-          >
-            <Icon
-              name="tabler:arrow-right"
-              class="size-5 transition-transform motion-safe:group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </button>
+            size="rounded"
+            variant="outline-light"
+            icon="tabler:arrow-right"
+          ></SharedButton>
         </div>
       </div>
     </motion.div>

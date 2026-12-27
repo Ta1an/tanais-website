@@ -2,7 +2,7 @@
   /* Base */
   .button {
     @apply inline-flex items-center justify-center
-    gap-2.5 rounded-full px-6 py-4
+    gap-2.5 rounded-full
     border border-transparent
     font-medium leading-none cursor-pointer
     shadow-sm hover:shadow-md
@@ -53,6 +53,13 @@
     @apply border-white/30 text-white
   hover:border-white
   focus-visible:outline-white;
+  }
+
+  .button-lg {
+    @apply px-6 py-4;
+  }
+  .button-rounded { 
+    @apply p-3;
   }
 
   /* States */

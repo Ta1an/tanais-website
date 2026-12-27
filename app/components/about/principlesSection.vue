@@ -31,7 +31,7 @@ const principles = [
 </script>
 
 <template>
-  <section>
+  <section class="flex flex-col gap-content">
     <motion.div
       :variants="stagger(0.1)"
       initial="hidden"
@@ -41,16 +41,13 @@ const principles = [
     >
       <div class="flex flex-col items-start gap-element">
         <motion.div :variants="fadeUp">
-          <Eyebrow text="От понимания к практике" />
+          <SharedEyebrow text="От понимания к практике" />
         </motion.div>
 
-        <motion.h3
-          :variants="fadeUp"
-          class="font-heading text-3xl font-medium lg:text-4xl"
-        >
+        <motion.h2 :variants="fadeUp">
           Как этот подход
           <span class="text-primary"> проявляется в работе. </span>
-        </motion.h3>
+        </motion.h2>
       </div>
 
       <motion.p :variants="fadeUp" class="max-w-lg lg:justify-self-end">
@@ -65,13 +62,13 @@ const principles = [
       initial="hidden"
       while-in-view="visible"
       :in-view-options="motionViewport.early"
-      class="grid gap-x-12 md:grid-cols-2 xl:gap-x-20"
+      class="grid gap-card md:grid-cols-2"
     >
       <motion.article
         v-for="(principle, index) in principles"
         :key="principle.id"
         :variants="fadeUp"
-        class="group flex min-w-0 flex-col gap-element border-t border-border py-6 sm:py-8 lg:py-10"
+        class="group flex  flex-col gap-element border-t border-border py-6"
       >
         <!-- Index and icon -->
         <div class="flex items-center justify-between">
