@@ -113,12 +113,12 @@ onBeforeUnmount(unlockScroll);
     @keydown="handleKeydown"
   >
     <div
-      class="pointer-events-auto relative z-50 shrink-0 pt-3 transition-all backdrop-blur-md duration-500 rounded-outer flex items-center justify-between  py-3 px-6"
+      class="pointer-events-auto relative z-50 shrink-0 pt-3 transition-all backdrop-blur-md duration-500 rounded-outer flex items-center justify-between py-3 px-6"
       :class="isMenuOpen ? 'bg-transparent' : 'bg-neutral/80 shadow-md'"
     >
       <!-- Logo -->
       <NuxtLink
-        to="/"
+        to="/#home"
         aria-label="TANAIS — Главная"
         class="flex shrink-0 items-center gap-2.5"
         @click="closeMenu"

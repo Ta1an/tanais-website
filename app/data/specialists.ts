@@ -3,9 +3,9 @@ export type Specialist = {
   name: string;
   role: string;
   specializations: string[];
+  description: string;
   image: string;
   featured?: boolean;
-  description?: string;
 };
 
 export const specialists: Specialist[] = [
@@ -13,30 +13,31 @@ export const specialists: Specialist[] = [
     id: "aigul",
     name: "Айгуль Магаматова",
     role: "Психолог",
-    specializations: [
-      "Нейропсихолог",
-      "Аддиктолог",
-    ],
+    specializations: ["Нейропсихолог", "Аддиктолог"],
+    description:
+      "Работа с зависимым поведением, тревожными состояниями, созависимостью и семейными кризисами.",
     image: "/img/team/aigul.jpg",
     featured: true,
-    description:
-      "Психологическая работа с зависимым поведением, " +
-      "личными переживаниями и отношениями с близкими.",
   },
   {
     id: "mamed",
     name: "Мамед Магаматов",
     role: "Нейрореабилитолог",
-    specializations: [
-      "Телесно-ориентированная работа",
-    ],
+    specializations: ["Телесно-ориентированная работа"],
+    description:
+      "Работа с телесной регуляцией и восстановительными процессами в рамках комплексного маршрута.",
     image: "/img/team/mamed.jpg",
   },
   {
     id: "dauren",
-    name: "Даурен",
+    name: "Даурен Керимбеков",
     role: "Специалист центра TANAIS",
-    specializations: [],
+    specializations: [
+      "Сопровождение клиентов",
+      "Поддержка при игровой зависимости",
+    ],
+    description:
+      "Имеет личный опыт столкновения с игровой зависимостью (лудоманией), благодаря которому понимает трудности, переживания и внутренние противоречия людей, оказавшихся в похожей ситуации. Осуществляет сопровождение клиентов и участвует в программах центра.",
     image: "/img/team/dauren.jpg",
   },
 ];

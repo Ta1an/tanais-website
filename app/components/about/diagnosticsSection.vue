@@ -3,14 +3,11 @@ import { motion } from "motion-v";
 
 import Eyebrow from "../shared/eyebrow.vue";
 
-import {
-  fadeScale,
-  fadeUp,
-  motionDuration,
-  motionEase,
-  motionViewport,
-  stagger,
-} from "~/utils/motion";
+import { fadeUp, motionViewport, stagger } from "~/utils/motion";
+
+const config = useRuntimeConfig();
+
+const diagnosticImage = `${config.app.baseURL}img/about/interier.jpg`;
 
 const diagnosticPoints = [
   {
@@ -44,86 +41,194 @@ const diagnosticPoints = [
     text: "Какие задачи приоритетны и с чего целесообразно начать дальнейшую работу.",
   },
 ];
-
-const numberVariants = {
-  hidden: {
-    opacity: 0,
-    x: -8,
-  },
-
-  visible: {
-    opacity: 1,
-    x: 0,
-
-    transition: {
-      duration: motionDuration.fast,
-      ease: motionEase.smooth,
-    },
-  },
-};
 </script>
 
 <template>
-  <section id="diagnostics">
-    <motion.div
-      class="card grid overflow-hidden rounded-4xl lg:grid-cols-[0.75fr_1.25fr]"
-      :variants="fadeScale"
-      initial="hidden"
-      while-in-view="visible"
-      :in-view-options="motionViewport.medium"
-    >
-      <!-- =====================================
-           LEFT
-      ====================================== -->
+  <section id="diagnostics" class="flex scroll-mt-32 flex-col gap-content">
+    <!-- Main composition -->
+    <div class="grid items-start gap-content lg:grid-cols-[0.95fr_1.05fr]">
+      <!-- Left column -->
       <motion.div
-        class="flex flex-col gap-6 sm:gap-8 border-b border-blue-300/10 p-10 lg:border-b-0 lg:border-r lg:p-14"
-        :variants="stagger(0.1, 0.05)"
+        :variants="stagger(0.1)"
+        initial="hidden"
+        while-in-view="visible"
+        :in-view-options="motionViewport.early"
+        class="flex min-w-0 flex-col items-start gap-element"
       >
+        <!-- Eyebrow -->
         <motion.div :variants="fadeUp">
           <Eyebrow text="Первый этап" />
         </motion.div>
 
+        <!-- Heading -->
         <motion.h2 :variants="fadeUp">
-          Первичный
+          Прежде чем искать решение,
 
-          <span class="gradient-text block"> разбор ситуации. </span>
+          <span class="italic text-primary"> важно понять ситуацию. </span>
         </motion.h2>
 
-        <motion.p class="max-w-xl leading-relaxed" :variants="fadeUp">
-          Это не попытка быстро присвоить человеку ярлык. Задача первой встречи
-          — получить достаточно информации, чтобы понимать структуру проблемы и
-          определить дальнейшие шаги.
+        <!-- Description -->
+        <motion.p :variants="fadeUp" class="max-w-xl">
+          Первичный разбор — это не попытка быстро присвоить человеку ярлык.
+          Задача первой встречи — разобраться в происходящем, понять структуру
+          проблемы и определить возможные дальнейшие шаги.
         </motion.p>
+
+        <!-- Photography -->
+        <motion.figure
+          :variants="fadeUp"
+          class="flex w-full flex-col gap-element-sm"
+        >
+          <div class="aspect-[4/3] overflow-hidden rounded-outer bg-neutral">
+            <img
+              :src="diagnosticImage"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              class="size-full object-cover"
+            />
+          </div>
+
+          <!-- Editorial caption -->
+          <figcaption
+            class="flex flex-wrap items-center justify-between gap-2 text-xs text-muted"
+          >
+            <span>Первичный разбор ситуации</span>
+
+            <span class="uppercase tracking-wider"> TANAIS / Practice </span>
+          </figcaption>
+        </motion.figure>
+
+        <!-- Editorial statement -->
+        <motion.div
+          :variants="fadeUp"
+          class="border-l-2 border-primary/40 py-2 pl-5 sm:pl-6"
+        >
+          <span
+            class="font-heading text-xl font-medium italic text-primary sm:text-2xl"
+          >
+            Не оценивать человека,
+            <br />
+            а понимать происходящее.
+          </span>
+        </motion.div>
       </motion.div>
 
-      <!-- =====================================
-           RIGHT
-      ====================================== -->
+      <!-- Right column -->
       <motion.div
-        class="grid gap-px overflow-hidden bg-blue-300/10 md:grid-cols-2"
-        :variants="stagger(0.08, 0.15)"
+        :variants="stagger(0.08)"
+        initial="hidden"
+        while-in-view="visible"
+        :in-view-options="motionViewport.early"
+        class="flex min-w-0 flex-col gap-element"
       >
-        <motion.article
-          v-for="point in diagnosticPoints"
-          :key="point.number"
-          class="relative bg-bg-dark/80 p-6 md:p-8"
+        <!-- List heading -->
+        <motion.div
           :variants="fadeUp"
+          class="flex items-center justify-between gap-4"
         >
-          <motion.span
-            class="text-lg font-medium tracking-[0.25em] text-primary"
-            :variants="numberVariants"
+          <span
+            class="text-xs font-medium uppercase tracking-wider text-primary"
           >
-            {{ point.number }}
-          </motion.span>
+            Что мы учитываем
+          </span>
 
-          <h4>
-            {{ point.title }}
-          </h4>
+          <span class="text-xs tabular-nums text-muted"> 06 / Аспекты </span>
+        </motion.div>
 
-          <p class="text-sm">
-            {{ point.text }}
+        <!-- Diagnostic aspects -->
+        <ol class="flex flex-col border-t border-border">
+          <motion.li
+            v-for="point in diagnosticPoints"
+            :key="point.number"
+            :variants="fadeUp"
+            class="group grid grid-cols-[auto_minmax(0,1fr)] items-start gap-5 border-b border-border py-6 sm:gap-6 lg:py-8"
+          >
+            <!-- Number -->
+            <span
+              class="mt-1 font-heading text-lg font-medium tabular-nums text-primary/60 sm:text-xl"
+            >
+              {{ point.number }}
+            </span>
+
+            <!-- Content -->
+            <div class="flex min-w-0 flex-col gap-element-sm">
+              <h3
+                class="font-heading text-xl font-medium tracking-tight sm:text-2xl"
+              >
+                {{ point.title }}
+              </h3>
+
+              <p class="max-w-lg">
+                {{ point.text }}
+              </p>
+            </div>
+          </motion.li>
+        </ol>
+
+        <!-- Additional note -->
+        <motion.div :variants="fadeUp" class="flex items-start gap-3">
+          <Icon
+            name="tabler:info-circle"
+            class="mt-0.5 size-5 shrink-0 text-primary"
+            aria-hidden="true"
+          />
+
+          <p class="max-w-lg text-sm">
+            Содержание первичного разбора зависит от запроса человека, его
+            состояния и индивидуальных обстоятельств.
           </p>
-        </motion.article>
+        </motion.div>
+      </motion.div>
+    </div>
+
+    <!-- First meeting outcome -->
+    <motion.div
+      :variants="stagger(0.1)"
+      initial="hidden"
+      while-in-view="visible"
+      :in-view-options="motionViewport.early"
+      class="grid items-center gap-element rounded-outer bg-primary/5 p-card lg:grid-cols-[1fr_auto]"
+    >
+      <!-- Content -->
+      <div class="flex flex-col items-start gap-element-sm">
+        <motion.span
+          :variants="fadeUp"
+          class="text-xs font-medium uppercase tracking-wider text-primary"
+        >
+          Цель первой встречи
+        </motion.span>
+
+        <motion.h3
+          :variants="fadeUp"
+          class="font-heading text-2xl font-medium sm:text-3xl lg:text-4xl"
+        >
+          Больше понимания.
+
+          <span class="italic text-primary"> Больше ясности. </span>
+        </motion.h3>
+
+        <motion.p :variants="fadeUp" class="max-w-2xl">
+          Определить, какие задачи требуют внимания, какой формат
+          психологической помощи может подойти человеку и с чего целесообразно
+          начать дальнейшую работу.
+        </motion.p>
+      </div>
+
+      <!-- Action -->
+      <motion.div :variants="fadeUp" class="w-full sm:w-fit">
+        <NuxtLink
+          to="/contacts"
+          class="button button-primary group w-full sm:w-fit"
+        >
+          Записаться на консультацию
+
+          <Icon
+            name="tabler:arrow-up-right"
+            class="size-4 shrink-0 transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
+        </NuxtLink>
       </motion.div>
     </motion.div>
   </section>

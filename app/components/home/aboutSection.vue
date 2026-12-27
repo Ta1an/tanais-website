@@ -29,7 +29,7 @@ const principles = [
 <template>
   <section
     id="about"
-    class="grid items-center lg:grid-cols-[1fr_1fr] gap-section"
+    class="grid items-center lg:grid-cols-[1fr_1fr] gap-content"
   >
     <!-- Team photo -->
     <motion.figure
@@ -37,7 +37,7 @@ const principles = [
       initial="hidden"
       while-in-view="visible"
       :in-view-options="motionViewport.early"
-      class="flex flex-col gap-4"
+      class="flex flex-col gap-element-sm"
     >
       <div
         class="aspect-4/3 overflow-hidden rounded-outer bg-neutral lg:aspect-square"
@@ -71,7 +71,7 @@ const principles = [
       initial="hidden"
       while-in-view="visible"
       :in-view-options="motionViewport.medium"
-      class="flex min-w-0 flex-col items-start gap-content"
+      class="flex min-w-0 flex-col items-start gap-element"
     >
       <motion.div :variants="fadeUp">
         <Eyebrow text="О центре" />
@@ -88,7 +88,7 @@ const principles = [
       </motion.p>
 
       <!-- Main description -->
-      <motion.div :variants="fadeUp" class="flex flex-col gap-4">
+      <motion.div :variants="fadeUp" class="flex flex-col gap-element-sm">
         <p>
           За каждой зависимостью стоит своя история. Поэтому для нас важно
           понимать не только само поведение, но и обстоятельства, переживания и
@@ -114,31 +114,18 @@ const principles = [
       <!-- Actions -->
       <motion.div
         :variants="fadeUp"
-        class="flex w-full flex-wrap items-center gap-3 sm:gap-4"
+        class="flex w-full flex-wrap items-center gap-element-sm"
       >
-        <NuxtLink
-          to="/about"
-          class="button button-primary group w-full sm:w-fit"
+        <SharedButton icon="tabler:arrow-up-right" icon-class="icon-diagonal"
+          >Познакомиться с центром</SharedButton
         >
-          Познакомиться с центром
 
-          <Icon
-            name="tabler:arrow-up-right"
-            class="size-4 shrink-0 transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
-          />
-        </NuxtLink>
-
-        <NuxtLink
-          to="/about#team"
-          class="group flex w-fit items-center gap-2 border-b border-primary/30 pb-1.5 text-sm font-medium text-primary transition-colors hover:border-primary"
+        <SharedButton
+          variant="link"
+          icon="tabler:arrow-right"
+          icon-class="icon-slide"
+          >Наша команда</SharedButton
         >
-          Наша команда
-
-          <Icon
-            name="tabler:arrow-right"
-            class="size-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1"
-          />
-        </NuxtLink>
       </motion.div>
     </motion.div>
 
@@ -148,13 +135,13 @@ const principles = [
       initial="hidden"
       while-in-view="visible"
       :in-view-options="motionViewport.early"
-      class="grid grid-cols-1 border-y-0 sm:border-y border-border py-8 sm:grid-cols-3 gap-card lg:col-span-2 lg:py-10"
+      class="grid grid-cols-1 border-y-0 sm:border-y border-border py-8 sm:grid-cols-3 gap-card lg:col-span-2 lg:py-8"
     >
       <motion.div
         v-for="(principle, index) in principles"
         :key="principle.id"
         :variants="fadeUp"
-        class="flex flex-col gap-4 sm:px-6 lg:px-10 border-t sm:border-t-0 sm:pt-0 pt-8"
+        class="flex flex-col gap-element-sm sm:px-6 lg:px-10 border-t sm:border-t-0 sm:pt-0 pt-8"
         :class="[
           index > 0 ? 'border-border  sm:border-l ' : 'sm:pl-0',
 

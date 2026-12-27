@@ -12,20 +12,25 @@ usePageSeo({
 
 <template>
   <AboutHeroSection />
-  <AboutWhoweareSection />
+  <AboutPhilosophySection />
   <AboutApproachSection />
+  <AboutPrinciplesSection />
   <AboutDiagnosticsSection />
-  <AboutTeam />
+  <AboutTeamSection />
   <SharedCtaSection
-    title="Если хотите понять,"
-    gradient-title="с чего начать — начните с разговора."
-    text="Расскажите, что происходит. Мы поможем определить подходящий формат первого обращения."
+    eyebrow="Начало изменений"
+    title="Давайте начнём"
+    title-highlight="с понимания."
+    text="Расскажите нам о своей ситуации. Вместе мы постараемся разобраться в происходящем и определить подходящий формат психологической помощи."
     :primary-button="{
-      text: 'Связаться с центром',
+      text: 'Записаться на консультацию',
+      to: '/contacts',
+      icon: 'tabler:arrow-up-right',
     }"
     :secondary-button="{
-      text: 'Посмотреть направления',
+      text: 'Направления помощи',
       to: '/directions',
+      icon: 'tabler:arrow-right',
     }"
   />
 </template>

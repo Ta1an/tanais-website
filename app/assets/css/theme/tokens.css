@@ -28,9 +28,10 @@
   /* Layout */
   --gutter: clamp(1rem, 5vw, 5rem);
   --y-padding: clamp(3rem, 5vw, 5rem);
-
   --x-padding: max(var(--gutter), calc((100% - 1560px) / 2));
-  --card-padding: min(2rem, 6%);
+
+  --card-padding: clamp(1rem, 6%, 2rem);
+  --card-padding-sm: clamp(0.75rem, 4%, 1.25rem);
 }
 
 @theme {

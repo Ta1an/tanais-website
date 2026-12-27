@@ -17,16 +17,16 @@ const team = computed(() =>
 </script>
 
 <template>
-  <section id="specialists" class="flex flex-col gap-10 sm:gap-12 lg:gap-16">
+  <section id="specialists" class="flex flex-col gap-content">
     <!-- Section heading -->
     <motion.div
       :variants="stagger(0.1)"
       initial="hidden"
       while-in-view="visible"
       :in-view-options="motionViewport.medium"
-      class="grid items-end gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16"
+      class="grid items-end lg:grid-cols-[1.2fr_0.8fr] gap-element"
     >
-      <div class="flex flex-col items-start gap-6">
+      <div class="flex flex-col items-start gap-element">
         <motion.div :variants="fadeUp">
           <Eyebrow text="Наши специалисты" />
         </motion.div>
@@ -37,7 +37,7 @@ const team = computed(() =>
         </motion.h2>
       </div>
 
-      <motion.p :variants="fadeUp" class="max-w-xl leading-relaxed text-muted">
+      <motion.p :variants="fadeUp">
         Знакомьтесь с командой центра TANAIS. Для нас важно создавать
         пространство, в котором человек может открыто говорить о своих
         переживаниях и трудностях.
@@ -47,7 +47,7 @@ const team = computed(() =>
     <!-- Featured specialist -->
     <div
       v-if="featuredSpecialist"
-      class="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 xl:gap-24"
+      class="grid items-center gap-content lg:grid-cols-[0.9fr_1.1fr]"
     >
       <!-- Main portrait -->
       <motion.figure
@@ -57,15 +57,13 @@ const team = computed(() =>
         :in-view-options="motionViewport.early"
         class="relative min-w-0"
       >
-        <div
-          class="aspect-square overflow-hidden rounded-outer bg-neutral "
-        >
+        <div class="aspect-square overflow-hidden rounded-outer bg-neutral">
           <img
             :src="featuredSpecialist.image"
             :alt="featuredSpecialist.name"
             loading="lazy"
             decoding="async"
-            class="size-full object-cover object-top"
+            class="size-full object-top object-cover"
           />
         </div>
 
@@ -89,12 +87,12 @@ const team = computed(() =>
         initial="hidden"
         while-in-view="visible"
         :in-view-options="motionViewport.medium"
-        class="flex min-w-0 flex-col items-start gap-6 lg:gap-8"
+        class="flex flex-col items-start gap-element"
       >
         <!-- Index -->
-        <motion.div :variants="fadeUp" class="flex items-center gap-3">
+        <motion.div :variants="fadeUp" class="flex items-center gap-2">
           <span class="text-xs font-medium tabular-nums text-primary">
-            01 /
+            01
           </span>
 
           <span class="text-xs font-medium uppercase tracking-wider text-muted">
@@ -103,10 +101,7 @@ const team = computed(() =>
         </motion.div>
 
         <!-- Name -->
-        <motion.h3
-          :variants="fadeUp"
-          class="font-heading text-[clamp(2rem,4vw,4rem)] font-medium leading-[1.15] tracking-tight text-foreground"
-        >
+        <motion.h3 :variants="fadeUp" class="text-[clamp(2rem,4vw,4rem)]">
           {{ featuredSpecialist.name }}
         </motion.h3>
 
@@ -128,7 +123,7 @@ const team = computed(() =>
         <motion.p
           v-if="featuredSpecialist.description"
           :variants="fadeUp"
-          class="max-w-xl border-t border-border pt-6 leading-relaxed text-muted lg:pt-8"
+          class="max-w-xl border-t border-border pt-6"
         >
           {{ featuredSpecialist.description }}
         </motion.p>
@@ -138,29 +133,21 @@ const team = computed(() =>
           :variants="fadeUp"
           class="flex w-full flex-wrap items-center gap-x-6 gap-y-4"
         >
-          <NuxtLink
-            to="/about#team"
-            class="button button-primary group w-full sm:w-fit"
-          >
-            Познакомиться ближе
-
-            <Icon
-              name="tabler:arrow-up-right"
-              class="size-4 shrink-0 transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
-            />
-          </NuxtLink>
-
-          <NuxtLink
+          <SharedButton
             to="/contacts"
-            class="group flex w-fit items-center gap-2 border-b border-primary/30 pb-1.5 text-sm font-medium text-primary transition-colors hover:border-primary"
+            icon="tabler:arrow-up-right"
+            icon-class="icon-diagonal"
+          >
+            Познакомится ближе
+          </SharedButton>
+          <SharedButton
+            to="/contacts"
+            variant="outline"
+            icon="tabler:arrow-right"
+            icon-class="icon-slide"
           >
             Записаться
-
-            <Icon
-              name="tabler:arrow-right"
-              class="size-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1"
-            />
-          </NuxtLink>
+          </SharedButton>
         </motion.div>
       </motion.div>
     </div>
@@ -168,7 +155,7 @@ const team = computed(() =>
     <!-- Team gallery -->
     <div
       v-if="team.length"
-      class="flex flex-col gap-8 border-t border-border pt-8 lg:gap-12 lg:pt-12"
+      class="flex flex-col gap-element border-t border-border pt-8"
     >
       <!-- Gallery header -->
       <motion.div
@@ -176,9 +163,9 @@ const team = computed(() =>
         initial="hidden"
         while-in-view="visible"
         :in-view-options="motionViewport.early"
-        class="flex flex-wrap items-center justify-between gap-4"
+        class="flex flex-wrap items-center justify-between"
       >
-        <h3 class="font-heading font-medium">Наша команда</h3>
+        <h3>Наша команда</h3>
 
         <span class="text-xs font-medium uppercase tracking-wider text-muted">
           Вместе / TANAIS
@@ -191,7 +178,7 @@ const team = computed(() =>
         initial="hidden"
         while-in-view="visible"
         :in-view-options="motionViewport.early"
-        class="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 xl:gap-x-12"
+        class="grid grid-cols-1 sm:grid-cols-2 gap-card"
       >
         <motion.article
           v-for="(specialist, index) in team"
@@ -212,49 +199,35 @@ const team = computed(() =>
                 :alt="specialist.name"
                 loading="lazy"
                 decoding="async"
-                class="size-full object-cover object-top transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.035]"
+                class="size-full object-cover object-top transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
               />
-
-              <!-- Index -->
-              <div
-                class="absolute left-4 top-4 rounded-full bg-neutral/90 px-3 py-2 backdrop-blur-md sm:left-5 sm:top-5"
-              >
-                <span class="text-xs font-medium tabular-nums text-foreground">
-                  {{ String(index + 2).padStart(2, "0") }} /
-                </span>
-              </div>
             </div>
 
             <!-- Information -->
-            <div class="flex flex-1 items-start justify-between gap-4">
-              <div class="flex min-w-0 flex-col gap-3">
+            <div class="flex flex-1 items-start justify-between">
+              <div class="flex flex-col gap-element-sm">
                 <h3
-                  class="font-heading text-2xl font-medium tracking-tight text-foreground transition-colors duration-300 group-hover:text-primary lg:text-3xl"
+                  class="transition-colors duration-300 group-hover:text-primary"
                 >
                   {{ specialist.name }}
                 </h3>
 
-                <p class="text-sm leading-relaxed text-primary">
+                <p class="text-primary">
                   {{ specialist.role }}
                 </p>
 
-                <p
-                  v-if="specialist.specializations.length"
-                  class="text-sm leading-relaxed text-muted"
-                >
+                <p v-if="specialist.specializations.length" class="text-sm">
                   {{ specialist.specializations.join(" · ") }}
                 </p>
               </div>
 
               <!-- Arrow -->
-              <div
-                class="flex size-11 shrink-0 items-center justify-center rounded-full border border-primary/20 text-primary transition-colors duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-white sm:size-12"
-              >
-                <Icon
-                  name="tabler:arrow-up-right"
-                  class="size-5 transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
-                />
-              </div>
+              <SharedIconBox
+                name="tabler:arrow-up-right"
+                hover
+                size="h3"
+                icon-animation="icon-diagonal"
+              />
             </div>
           </NuxtLink>
         </motion.article>
@@ -267,24 +240,20 @@ const team = computed(() =>
       initial="hidden"
       while-in-view="visible"
       :in-view-options="motionViewport.early"
-      class="flex flex-col items-start justify-between gap-6 border-y border-border py-6 sm:flex-row sm:items-center lg:py-8"
+      class="flex flex-col items-start justify-between gap-element border-y border-border sm:flex-row sm:items-center py-5"
     >
-      <p class="max-w-lg text-sm leading-relaxed text-muted">
+      <p class="text-sm">
         Знакомство со специалистом — важная часть первого шага к психологической
         помощи.
       </p>
 
-      <NuxtLink
+      <SharedButton
         to="/about#team"
-        class="button button-outline group w-full shrink-0 sm:w-fit"
+        variant="outline"
+        icon="tabler:arrow-up-right"
+        icon-class="icon-diagonal"
+        >Подробнее о команде</SharedButton
       >
-        Подробнее о команде
-
-        <Icon
-          name="tabler:arrow-up-right"
-          class="size-4 transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
-        />
-      </NuxtLink>
     </motion.div>
   </section>
 </template>

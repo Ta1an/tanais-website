@@ -1,0 +1,22 @@
+@utility icon-slide {
+  @apply group-hover:translate-x-1;
+  @apply group-focus-visible:translate-x-1;
+}
+
+@utility icon-down {
+   @apply group-hover:translate-y-1;
+  @apply group-focus-visible:translate-y-1;
+}
+
+@utility icon-scale {
+  @apply group-hover:scale-110;
+}
+
+@utility icon-diagonal {
+  @apply group-hover:translate-x-0.5;
+  @apply group-hover:-translate-y-0.5;
+}
+
+@utility icon-rotate {
+  @apply group-hover:rotate-45;
+}

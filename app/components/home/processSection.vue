@@ -124,16 +124,16 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section id="process" class="flex flex-col gap-section">
+  <section id="process" class="flex flex-col gap-content">
     <!-- Section heading -->
     <motion.div
       :variants="stagger(0.1)"
       initial="hidden"
       while-in-view="visible"
       :in-view-options="motionViewport.medium"
-      class="grid items-end gap-content lg:grid-cols-[1.2fr_0.8fr]"
+      class="grid items-end gap-element lg:grid-cols-[1.2fr_0.8fr]"
     >
-      <div class="flex flex-col items-start gap-content">
+      <div class="flex flex-col items-start gap-element">
         <motion.div :variants="fadeUp">
           <Eyebrow text="Как мы работаем" />
         </motion.div>
@@ -152,14 +152,12 @@ onBeforeUnmount(() => {
     </motion.div>
 
     <!-- Main composition -->
-    <div
-      class="grid items-start gap-section lg:grid-cols-[0.95fr_1.05fr]"
-    >
+    <div class="grid items-start gap-content lg:grid-cols-[0.95fr_1.05fr]">
       <!-- Sticky visual: desktop -->
-      <div class="hidden flex-col gap-5 lg:sticky lg:top-28 lg:flex">
+      <div class="hidden flex-col gap-element-sm lg:sticky lg:top-28 lg:flex">
         <!-- Image container -->
         <div
-          class="relative aspect-4/5 max-h-[65dvh] overflow-hidden rounded-outer bg-neutral"
+          class="relative aspect-4/5 max-h-[65dvh] overflow-hidden rounded-outer bg-neutral shadow-md"
         >
           <!-- Image layers -->
           <img
@@ -178,9 +176,9 @@ onBeforeUnmount(() => {
           />
 
           <!-- Image caption -->
-          <div class="absolute inset-x-0 bottom-0 p-5 xl:p-6">
+          <div class="absolute inset-x-0 bottom-0 p-5 shadow-md">
             <div
-              class="flex flex-col gap-2 rounded-2xl bg-neutral/90 p-5 backdrop-blur-md xl:p-6"
+              class="flex flex-col gap-2 rounded-inner bg-neutral/90 p-5 backdrop-blur-md"
             >
               <span
                 class="text-xs font-medium uppercase tracking-wider text-primary"
@@ -222,12 +220,12 @@ onBeforeUnmount(() => {
       </div>
 
       <!-- Timeline -->
-      <ol ref="timelineRef" class="flex min-w-0 flex-col">
+      <ol ref="timelineRef" class="flex flex-col">
         <li
           v-for="(step, index) in steps"
           :key="step.id"
           :data-process-step="index"
-          class="relative grid grid-cols-[auto_minmax(0,1fr)] gap-4 sm:gap-6 lg:gap-8"
+          class="relative grid grid-cols-[auto_minmax(0,1fr)] gap-element"
         >
           <!-- Timeline track -->
           <div class="relative flex justify-center">
@@ -244,7 +242,7 @@ onBeforeUnmount(() => {
 
             <!-- Step number -->
             <div
-              class="relative z-10 flex size-11 shrink-0 items-center justify-center rounded-full border font-heading text-sm font-medium transition-colors duration-500 sm:size-12 lg:size-14"
+              class="relative z-2 flex size-11 shrink-0 items-center justify-center rounded-full border font-heading text-sm font-medium transition-colors duration-500 sm:size-12 lg:size-14 shadow-sm"
               :class="
                 activeStep >= index
                   ? 'border-primary bg-primary text-white'
@@ -261,7 +259,7 @@ onBeforeUnmount(() => {
             initial="hidden"
             while-in-view="visible"
             :in-view-options="motionViewport.early"
-            class="flex min-w-0 flex-col items-start gap-5 pb-12 sm:pb-16 lg:min-h-80 lg:gap-6 lg:pb-20"
+            class="flex flex-col items-start gap-element pb-12 sm:pb-16 lg:min-h-80 lg:pb-20"
             :class="index === steps.length - 1 && 'lg:pb-0'"
           >
             <!-- Mobile image -->
@@ -287,34 +285,28 @@ onBeforeUnmount(() => {
             </motion.span>
 
             <!-- Title -->
-            <motion.h3
-              :variants="fadeUp"
-              class="font-heading font-medium tracking-tight text-foreground"
-            >
+            <motion.h3 :variants="fadeUp">
               {{ step.title }}
             </motion.h3>
 
             <!-- Description -->
-            <motion.p
-              :variants="fadeUp"
-              class="max-w-xl leading-relaxed text-muted"
-            >
+            <motion.p :variants="fadeUp" class="max-w-xl">
               {{ step.description }}
             </motion.p>
 
             <!-- Details -->
-            <motion.ul :variants="fadeUp" class="flex flex-col gap-3">
+            <motion.ul :variants="fadeUp" class="flex flex-col gap-element-sm">
               <li
                 v-for="point in step.points"
                 :key="point"
-                class="flex items-start gap-3"
+                class="flex items-center gap-2"
               >
                 <Icon
                   name="tabler:check"
-                  class="mt-0.5 size-4 shrink-0 text-primary"
+                  class="size-4 shrink-0 text-primary"
                 />
 
-                <span class="text-sm leading-relaxed text-foreground/80">
+                <span class="text-sm text-foreground/80">
                   {{ point }}
                 </span>
               </li>
@@ -330,31 +322,25 @@ onBeforeUnmount(() => {
       initial="hidden"
       while-in-view="visible"
       :in-view-options="motionViewport.medium"
-      class="flex flex-col items-start justify-between gap-6 border-y border-border py-8 lg:flex-row lg:items-center lg:gap-12 lg:py-10"
+      class="flex flex-col items-start justify-between border-y border-border py-8 lg:flex-row lg:items-center gap-element"
     >
       <div class="flex max-w-3xl items-start gap-4">
-        <Icon
-          name="tabler:info-circle"
-          class="mt-1 size-5 shrink-0 text-primary"
-        />
+        <Icon name="tabler:info-circle" class="size-5 shrink-0 text-primary" />
 
-        <p class="text-sm leading-relaxed text-muted">
+        <p class="text-sm">
           Продолжительность и формат психологической работы определяются
           индивидуально. У каждого человека свой темп и свой путь к изменениям.
         </p>
       </div>
 
-      <NuxtLink
+      <SharedButton
         to="/contacts"
-        class="button button-outline group w-full shrink-0 sm:w-fit"
+        variant="outline"
+        icon="tabler:arrow-right"
+        icon-class="icon-slide"
       >
         Сделать первый шаг
-
-        <Icon
-          name="tabler:arrow-up-right"
-          class="size-4 transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
-        />
-      </NuxtLink>
+      </SharedButton>
     </motion.div>
   </section>
 </template>

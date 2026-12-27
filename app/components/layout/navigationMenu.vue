@@ -54,13 +54,13 @@ function isActive(href: string) {
     :inert="!open"
     :aria-hidden="!open"
     data-lenis-prevent
-    class="fixed overflow-y-auto inset-0 z-40 flex flex-col bg-neutral text-foreground px-[calc(var(--x-padding)+1.5rem)] top-section"
+    class="fixed overflow-y-auto inset-0 z-40 flex flex-col bg-neutral text-foreground px-[calc(var(--x-padding)+1.5rem)] pt-section"
     :class="open ? 'pointer-events-auto' : 'pointer-events-none'"
   >
     <!-- Menu grid -->
-    <div class="grid grid-cols-1 gap-section lg:grid-cols-[1.25fr_0.75fr]">
+    <div class="grid grid-cols-1 gap-content lg:grid-cols-[1.25fr_0.75fr]">
       <!-- Main navigation -->
-      <nav aria-label="Основная навигация" class="flex flex-col gap-content">
+      <nav aria-label="Основная навигация" class="flex flex-col gap-element">
         <motion.span
           :initial="false"
           :animate="{
@@ -140,13 +140,13 @@ function isActive(href: string) {
           delay: open && !reducedMotion ? 0.35 : 0,
           ease,
         }"
-        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-content"
+        class="grid-template"
       >
         <!-- Directions -->
-        <div class="flex flex-col gap-3 sm:gap-4">
+        <div style="grid-area: directions" class="flex flex-col gap-element">
           <h4>Направления помощи</h4>
 
-          <div class="flex flex-col gap-3">
+          <div class="flex flex-col gap-element-sm">
             <NuxtLink
               v-for="item in directionLinks"
               :key="item.href"
@@ -165,8 +165,7 @@ function isActive(href: string) {
         </div>
 
         <!-- About -->
-        <div class="flex flex-col gap-content">
-            <div class="flex flex-col gap-4">
+        <div style="grid-area: about" class="flex flex-col gap-element">
           <span class="font-heading text-xl font-semibold"> О центре </span>
 
           <div class="flex flex-wrap gap-x-5 gap-y-3">
@@ -181,9 +180,9 @@ function isActive(href: string) {
             </NuxtLink>
           </div>
         </div>
-        
+
         <!-- Contacts -->
-        <div class="flex flex-col gap-3 sm:gap-4">
+        <div style="grid-area: contacts" class="flex flex-col gap-element">
           <h4>Связаться с нами</h4>
 
           <div class="flex flex-col gap-2">
@@ -228,21 +227,46 @@ function isActive(href: string) {
           </div>
 
           <!-- CTA -->
-          <NuxtLink
-            to="/contacts"
-            class="button button-primary group"
+          <SharedButton
             @click="emit('navigate')"
+            to="/contacts"
+            icon="tabler:arrow-up-right"
+            icon-class="icon-diagonal"
           >
-            Запись на консультацию
-
-            <Icon
-              name="tabler:arrow-up-right"
-              class="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            />
-          </NuxtLink>
-        </div>
+            Запись на консультацию</SharedButton
+          >
         </div>
       </motion.div>
     </div>
   </motion.div>
 </template>
+
+<style scoped>
+@reference "@/assets/css/main.css";
+.grid-template {
+  @apply grid gap-element;
+  grid-template-areas:
+    "directions"
+    "about"
+    "contacts";
+}
+
+@media (width >= 40rem) {
+  .grid-template {
+    @apply grid gap-element;
+    grid-template-areas:
+      "directions about"
+      "directions contacts";
+  }
+}
+
+@media (width >= 64rem) {
+  .grid-template {
+    @apply grid gap-element;
+    grid-template-areas:
+      "directions"
+      "about"
+      "contacts";
+  }
+}
+</style>

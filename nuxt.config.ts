@@ -63,7 +63,29 @@ export default defineNuxtConfig({
 
   css: ["@/assets/css/main.css"],
 
-  modules: ["@nuxt/icon", "@nuxt/fonts", "motion-v/nuxt", "@nuxtjs/sitemap"],
+  modules: [
+    "@nuxt/icon",
+    "@nuxt/fonts",
+    "motion-v/nuxt",
+    "@nuxtjs/sitemap",
+    "@nuxt/image",
+  ],
+
+  image: {
+    quality: 80,
+
+    format: ["webp"],
+
+    screens: {
+      sm: 640,
+      md: 768,
+      lg: 1024,
+      xl: 1280,
+      xxl: 1536,
+    },
+
+    densities: [1, 2],
+  },
 
   icon: {
     mode: "css",

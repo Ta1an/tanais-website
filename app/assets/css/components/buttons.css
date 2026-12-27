@@ -1,27 +1,63 @@
 @layer components {
+  /* Base */
   .button {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-4 font-medium 
-    shadow-sm hover:shadow-md leading-none transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4;
+    @apply inline-flex items-center justify-center
+    gap-2.5 rounded-full px-6 py-4
+    border border-transparent
+    font-medium leading-none cursor-pointer
+    shadow-sm hover:shadow-md
+    transition duration-300
+    focus-visible:outline-2
+    focus-visible:outline-offset-4
+    motion-reduce:transition-none;
   }
 
+  /* Variants */
   .button-primary {
-    @apply bg-primary text-white hover:bg-primary-hover focus-visible:outline-primary;
+    @apply bg-primary text-white
+    hover:bg-primary-hover
+    focus-visible:outline-primary;
   }
 
   .button-outline {
-    @apply border border-primary/40 bg-transparent text-primary hover:border-primary/60 hover:bg-primary/10 focus-visible:outline-primary;
+    @apply border-primary/40 bg-transparent text-primary
+    hover:border-primary/60 hover:bg-primary/10
+    focus-visible:outline-primary;
   }
 
   .button-light {
-    @apply bg-white text-primary hover:bg-white/85 focus-visible:outline-white;
+    @apply bg-white text-primary
+    hover:bg-white/85
+    focus-visible:outline-white;
   }
 
   .button-outline-light {
-    @apply border border-white/30 bg-transparent text-white transition-colors duration-300 hover:border-white/60 hover:bg-white/10  focus-visible:outline-white;
+    @apply border-white/30 bg-transparent text-white
+    hover:border-white/60 hover:bg-white/10
+    focus-visible:outline-white;
   }
 
+  .button-link {
+    @apply inline-flex w-fit items-center justify-center
+  gap-3 border-b border-primary/30 pb-2
+  font-medium text-primary cursor-pointer
+  transition-colors duration-300
+  hover:border-primary
+  focus-visible:outline-2
+  focus-visible:outline-offset-4
+  focus-visible:outline-primary
+  motion-reduce:transition-none;
+  }
+
+  .button-link-light {
+    @apply border-white/30 text-white
+  hover:border-white
+  focus-visible:outline-white;
+  }
+
+  /* States */
   .button:disabled,
   .button[aria-disabled="true"] {
-    @apply pointer-events-none cursor-not-allowed opacity-50;
+    @apply cursor-not-allowed opacity-50;
   }
 }

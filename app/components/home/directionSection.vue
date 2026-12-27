@@ -31,17 +31,17 @@ const directions = [
 </script>
 
 <template>
-  <section id="directions" class="flex flex-col gap-section">
+  <section id="directions" class="flex flex-col gap-content">
     <!-- Section heading -->
     <motion.div
       :variants="stagger(0.1)"
       initial="hidden"
       while-in-view="visible"
       :in-view-options="motionViewport.medium"
-      class="grid items-end lg:grid-cols-[1.2fr_0.8fr] gap-content"
+      class="grid items-end lg:grid-cols-[1.2fr_0.8fr] gap-element"
     >
       <!-- Heading -->
-      <div class="flex flex-col items-start gap-content">
+      <div class="flex flex-col items-start gap-element">
         <motion.div :variants="fadeUp">
           <Eyebrow text="Направления помощи" />
         </motion.div>
@@ -72,11 +72,10 @@ const directions = [
         v-for="direction in directions"
         :key="direction.id"
         :variants="fadeUp"
-        class="flex flex-col"
       >
         <NuxtLink
           :to="direction.to"
-          class="group flex h-full flex-col gap-4 sm:gap-5"
+          class="group flex h-full flex-col gap-element-sm"
         >
           <!-- Image -->
           <div
@@ -89,15 +88,13 @@ const directions = [
               height="600"
               loading="lazy"
               decoding="async"
-              class="size-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.035]"
+              class="size-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
             />
           </div>
 
           <!-- Editorial index -->
-          <div class="flex items-center justify-between gap-4">
-            <div
-              class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium"
-            >
+          <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center gap-2 text-sm font-medium">
               <span class="tabular-nums text-primary">
                 {{ direction.index }}
               </span>
@@ -108,26 +105,21 @@ const directions = [
             </div>
 
             <!-- Arrow -->
-            <div
-              class="flex size-11 shrink-0 items-center justify-center rounded-full border border-primary/20 text-primary transition-colors duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-white sm:size-12"
-            >
-              <Icon
-                name="tabler:arrow-up-right"
-                class="size-5 transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
-              />
-            </div>
+            <SharedIconBox
+              name="tabler:arrow-up-right"
+              hover
+              size="h4"
+              icon-animation="icon-diagonal"
+            />
           </div>
 
-          <!-- Main content -->
-          <div class="flex flex-col gap-4">
-            <h3>
-              {{ direction.title }}
-            </h3>
+          <h3>
+            {{ direction.title }}
+          </h3>
 
-            <p class="max-w-xl">
-              {{ direction.description }}
-            </p>
-          </div>
+          <p class="max-w-xl">
+            {{ direction.description }}
+          </p>
 
           <!-- Tags -->
           <div class="flex flex-wrap gap-2">
@@ -138,18 +130,6 @@ const directions = [
             >
               {{ tag }}
             </span>
-          </div>
-
-          <!-- Bottom link -->
-          <div
-            class="flex items-center gap-2 border-t border-border pt-5 text-sm font-medium text-primary"
-          >
-            Подробнее о направлении
-
-            <Icon
-              name="tabler:arrow-right"
-              class="size-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1"
-            />
           </div>
         </NuxtLink>
       </motion.article>
@@ -165,14 +145,10 @@ const directions = [
     >
       <NuxtLink
         to="/directions/addictions"
-        class="group flex flex-wrap items-center gap-4 py-6 sm:flex-nowrap sm:gap-5 lg:py-8"
+        class="group flex flex-wrap items-center sm:flex-nowrap gap-element-sm py-6"
       >
         <!-- Icon -->
-        <div
-          class="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white sm:size-14"
-        >
-          <Icon name="tabler:plus" class="size-6" />
-        </div>
+        <SharedIconBox name="tabler:plus" hover />
 
         <!-- Content -->
         <div class="flex flex-1 flex-col gap-2">
@@ -203,32 +179,23 @@ const directions = [
       initial="hidden"
       while-in-view="visible"
       :in-view-options="motionViewport.medium"
-      class="grid items-center gap-6 bg-primary/5 lg:grid-cols-[1fr_auto] card"
+      class="grid items-center gap-element bg-primary/5 lg:grid-cols-[1fr_auto] card"
     >
-      <div class="flex flex-col items-start gap-3">
-        <span class="text-xs font-medium uppercase tracking-wider text-primary">
-          Первый шаг
-        </span>
+      <div class="flex flex-col items-start gap-element-sm">
+        <h3>Не уверены, с чего начать?</h3>
 
-        <h3 class="font-heading font-medium">Не уверены, с чего начать?</h3>
-
-        <p class="max-w-xl text-sm leading-relaxed text-muted sm:text-base">
+        <p class="max-w-xl sm:text-base">
           Расскажите нам о вашей ситуации. Вместе определим, какой первый шаг
           может быть полезен именно вам.
         </p>
       </div>
 
-      <NuxtLink
+      <SharedButton
         to="/contacts"
-        class="button button-primary group w-full sm:w-fit"
+        icon="tabler:arrow-up-right"
+        icon-class="icon-diagonal"
+        >Обсудить ситуацию</SharedButton
       >
-        Обсудить ситуацию
-
-        <Icon
-          name="tabler:arrow-up-right"
-          class="size-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-        />
-      </NuxtLink>
     </motion.div>
   </section>
 </template>

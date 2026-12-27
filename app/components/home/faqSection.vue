@@ -73,7 +73,7 @@ const accordionTransition = computed(() =>
 <template>
   <section
     id="faq"
-    class="grid items-start gap-10 sm:gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 xl:gap-24"
+    class="grid items-start gap-content lg:grid-cols-[0.85fr_1.15fr]"
   >
     <!-- Left column -->
     <motion.div
@@ -81,7 +81,7 @@ const accordionTransition = computed(() =>
       initial="hidden"
       while-in-view="visible"
       :in-view-options="motionViewport.medium"
-      class="flex min-w-0 flex-col items-start gap-6 lg:sticky lg:top-28 lg:gap-8"
+      class="flex flex-col items-start gap-element lg:sticky lg:top-28"
     >
       <!-- Eyebrow -->
       <motion.div :variants="fadeUp">
@@ -95,7 +95,7 @@ const accordionTransition = computed(() =>
       </motion.h2>
 
       <!-- Description -->
-      <motion.p :variants="fadeUp" class="max-w-lg leading-relaxed text-muted">
+      <motion.p :variants="fadeUp" class="max-w-lg">
         Перед обращением за психологической помощью могут возникать сомнения.
         Собрали ответы на вопросы, которые помогут лучше понять наш подход и
         формат работы.
@@ -104,54 +104,36 @@ const accordionTransition = computed(() =>
       <!-- Contact card -->
       <motion.div
         :variants="fadeUp"
-        class="flex w-full flex-col items-start gap-5 rounded-outer border border-primary/10 bg-primary/5 p-6 sm:p-8"
+        class="flex w-full flex-col items-start gap-element-sm card"
       >
-        <div
-          class="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary"
-        >
-          <Icon name="tabler:message-circle" class="size-6" />
-        </div>
+        <SharedIconBox name="tabler:message-circle" />
 
-        <div class="flex flex-col gap-3">
-          <h3 class="font-heading font-medium">Не нашли свой ответ?</h3>
+        <h3 class="font-heading font-medium">Не нашли свой ответ?</h3>
 
-          <p class="max-w-sm text-sm leading-relaxed text-muted">
-            Вы всегда можете задать нам свой вопрос и обсудить то, что важно
-            именно для вас.
-          </p>
-        </div>
+        <p class="max-w-sm text-sm">
+          Вы всегда можете задать нам свой вопрос и обсудить то, что важно
+          именно для вас.
+        </p>
 
         <!-- WhatsApp -->
-        <a
+        <SharedButton
           v-if="contacts.whatsappRaw"
           :href="`https://wa.me/${contacts.whatsappRaw}`"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group flex w-fit items-center gap-3 border-b border-primary/30 pb-2 text-sm font-medium text-primary transition-colors hover:border-primary"
+          variant="link"
+          icon="tabler:brand-whatsapp"
+          >Написать в Whatsapp</SharedButton
         >
-          <Icon name="tabler:brand-whatsapp" class="size-5 shrink-0" />
-
-          Написать в WhatsApp
-
-          <Icon
-            name="tabler:arrow-up-right"
-            class="size-4 shrink-0 transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
-          />
-        </a>
 
         <!-- Contacts fallback -->
-        <NuxtLink
+        <SharedButton
           v-else
           to="/contacts"
-          class="group flex w-fit items-center gap-3 border-b border-primary/30 pb-2 text-sm font-medium text-primary transition-colors hover:border-primary"
+          variant="outline"
+          icon="tabler:arrow-right"
+          icon-class="icon-slide"
         >
           Связаться с нами
-
-          <Icon
-            name="tabler:arrow-up-right"
-            class="size-4 transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
-          />
-        </NuxtLink>
+        </SharedButton>
       </motion.div>
     </motion.div>
 
@@ -161,7 +143,7 @@ const accordionTransition = computed(() =>
       initial="hidden"
       while-in-view="visible"
       :in-view-options="motionViewport.early"
-      class="flex min-w-0 flex-col gap-8 lg:gap-10"
+      class="flex min-w-0 flex-col gap-element"
     >
       <!-- Categories -->
       <div
@@ -206,13 +188,13 @@ const accordionTransition = computed(() =>
           class="border-b border-border"
         >
           <!-- Question -->
-          <h3 class="m-0">
+          <h3>
             <button
               :id="`faq-question-${item.id}`"
               type="button"
               :aria-expanded="activeQuestion === item.id"
               :aria-controls="`faq-answer-${item.id}`"
-              class="group grid w-full cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 py-5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:gap-5 sm:py-6 lg:py-8"
+              class="group grid w-full cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-element-sm py-6 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
               @click="toggleQuestion(item.id)"
             >
               <!-- Index -->
@@ -292,7 +274,7 @@ const accordionTransition = computed(() =>
                   </span>
 
                   <!-- Answer -->
-                  <p class="text-sm leading-relaxed text-muted sm:text-base">
+                  <p class="text-sm leading-relaxed sm:text-base">
                     {{ item.answer }}
                   </p>
 
@@ -306,13 +288,13 @@ const accordionTransition = computed(() =>
       </div>
 
       <!-- Additional note -->
-      <div class="flex items-start gap-3">
+      <div class="flex items-center gap-3">
         <Icon
           name="tabler:info-circle"
-          class="mt-0.5 size-4 shrink-0 text-primary"
+          class="size-4 shrink-0 text-primary"
         />
 
-        <p class="max-w-xl text-xs leading-relaxed text-muted">
+        <p class="max-w-xl text-xs">
           Ответы носят информационный характер и не заменяют индивидуальную
           консультацию специалиста.
         </p>

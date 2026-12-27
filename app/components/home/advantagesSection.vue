@@ -6,7 +6,7 @@ import { fadeUp, stagger, motionViewport } from "~/utils/motion";
 <template>
   <section
     id="advantages"
-    class="relative isolate flex flex-col gap-10 overflow-hidden rounded-outer bg-primary/5"
+    class="relative isolate flex flex-col gap-content overflow-hidden bg-primary/5"
   >
     <!-- Section heading -->
     <motion.div
@@ -14,12 +14,12 @@ import { fadeUp, stagger, motionViewport } from "~/utils/motion";
       initial="hidden"
       while-in-view="visible"
       :in-view-options="motionViewport.medium"
-      class="grid items-end gap-6 lg:grid-cols-[1.2fr_0.8fr]"
+      class="grid items-end gap-element lg:grid-cols-[1.2fr_0.8fr]"
     >
-      <div class="flex flex-col items-start gap-6">
+      <div class="flex flex-col items-start gap-element">
         <!-- Eyebrow -->
         <motion.div :variants="fadeUp">
-          <Eyebrow text="О центре" />
+          <SharedEyebrow text="Почему мы" />
         </motion.div>
 
         <!-- Title -->
@@ -51,23 +51,23 @@ import { fadeUp, stagger, motionViewport } from "~/utils/motion";
         class="group flex flex-col justify-between gap-8 sm:col-span-2 card"
       >
         <!-- Card header -->
-        <div class="flex items-start justify-between gap-4">
+        <div class="flex items-start justify-between">
           <span class="text-xs font-medium uppercase tracking-wider">
             01 / Профессиональный опыт
           </span>
 
-          <Icon name="tabler:school" class="size-8 shrink-0" />
+          <Icon name="tabler:school" class="size-8 shrink-0 text-primary" />
         </div>
 
         <!-- Main content -->
-        <div class="flex flex-col gap-4">
+        <div class="flex flex-col gap-element">
           <span
             class="font-heading text-[clamp(3rem,7vw,6.5rem)] font-medium leading-none tracking-tight text-primary"
           >
             20 лет
           </span>
 
-          <h3 class="font-heading font-medium">Работы с зависимостями</h3>
+          <h3>Работы с зависимостями</h3>
 
           <p class="max-w-xl text-sm sm:text-base">
             Опыт руководителя центра в работе с зависимым поведением и его
@@ -79,7 +79,7 @@ import { fadeUp, stagger, motionViewport } from "~/utils/motion";
       <!-- 02 / Confidentiality -->
       <motion.article
         :variants="fadeUp"
-        class="group flex flex-col justify-between gap-10 card"
+        class="group flex flex-col justify-between card"
       >
         <div class="flex items-start justify-between">
           <span class="text-xs font-medium tabular-nums text-primary">
@@ -88,11 +88,11 @@ import { fadeUp, stagger, motionViewport } from "~/utils/motion";
 
           <Icon
             name="tabler:shield-check"
-            class="size-8 shrink-0 text-primary transition-transform duration-500 motion-safe:group-hover:scale-110"
+            class="size-8 shrink-0 text-primary"
           />
         </div>
 
-        <div class="flex flex-col gap-4">
+        <div class="flex flex-col gap-element-sm">
           <h3>Конфиденциальность</h3>
 
           <p class="text-sm">
@@ -105,18 +105,15 @@ import { fadeUp, stagger, motionViewport } from "~/utils/motion";
       <!-- 03 / Outpatient format -->
       <motion.article
         :variants="fadeUp"
-        class="group flex flex-col justify-between gap-10 card"
+        class="group flex flex-col justify-between card"
       >
         <div class="flex items-start justify-between">
           <span class="text-xs font-medium tabular-nums"> 03 / </span>
 
-          <Icon
-            name="tabler:home-heart"
-            class="size-8 shrink-0 text-white/80 transition-transform duration-500 motion-safe:group-hover:scale-110"
-          />
+          <Icon name="tabler:home-heart" class="size-8 shrink-0 text-primary" />
         </div>
 
-        <div class="flex flex-col gap-4">
+        <div class="flex flex-col gap-element-sm">
           <h3>Без изоляции</h3>
 
           <p class="text-sm">
@@ -136,10 +133,13 @@ import { fadeUp, stagger, motionViewport } from "~/utils/motion";
           <div class="flex items-start justify-between">
             <span class="text-xs font-medium tabular-nums"> 04 / </span>
 
-            <Icon name="tabler:heart-handshake" class="size-8 shrink-0" />
+            <Icon
+              name="tabler:heart-handshake"
+              class="size-8 shrink-0 text-primary"
+            />
           </div>
 
-          <div class="flex flex-col gap-4">
+          <div class="flex flex-col gap-element-sm">
             <h3>У каждого свой путь</h3>
 
             <p class="text-sm">
@@ -150,13 +150,13 @@ import { fadeUp, stagger, motionViewport } from "~/utils/motion";
         </div>
 
         <!-- Photo -->
-        <div class="relative aspect-[5/3] overflow-hidden md:aspect-auto">
+        <div class="relative aspect-4/3 overflow-hidden">
           <img
             src="/img/advantages/approach.jpg"
             alt=""
             loading="lazy"
             decoding="async"
-            class="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
+            class="absolute inset-0 size-full object-cover"
           />
         </div>
       </motion.article>
@@ -168,23 +168,11 @@ import { fadeUp, stagger, motionViewport } from "~/utils/motion";
       initial="hidden"
       while-in-view="visible"
       :in-view-options="motionViewport.early"
-      class="flex flex-col items-start justify-between gap-6 border-t border-white/15 pt-6 sm:flex-row sm:items-center lg:pt-8"
+      class="flex flex-col items-start justify-between gap-6 border-t border-border pt-6 sm:flex-row sm:items-center lg:pt-8"
     >
-      <p class="text-sm leading-relaxed text-white/75">
-        Уважение к человеку на каждом этапе работы.
-      </p>
+      <p class="text-sm">Уважение к человеку на каждом этапе работы.</p>
 
-      <NuxtLink
-        to="/about"
-        class="group flex w-fit shrink-0 items-center gap-3 border-b border-white/40 pb-2 text-sm font-medium text-white transition-colors hover:border-white"
-      >
-        Подробнее о центре
-
-        <Icon
-          name="tabler:arrow-up-right"
-          class="size-4 transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
-        />
-      </NuxtLink>
+      <SharedButton variant="link" icon="tabler:arrow-right" icon-class="icon-slide">Подробнее о центре</SharedButton>
     </motion.div>
   </section>
 </template>

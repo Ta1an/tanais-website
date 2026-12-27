@@ -21,14 +21,15 @@ const centerFacts = [
 
 <template>
   <section
-    class="top-section grid grid-cols-1 items-center gap-section lg:grid-cols-[1.1fr_0.9fr]"
+    id="home"
+    class="pt-section grid grid-cols-1 items-center gap-content lg:grid-cols-[1.1fr_0.9fr]"
   >
     <!-- Content -->
     <motion.div
       :variants="stagger(0.12, 0.08)"
       initial="hidden"
       animate="visible"
-      class="flex min-w-0 flex-col items-start gap-content"
+      class="flex flex-col items-start gap-element"
     >
       <!-- Eyebrow -->
       <motion.div :variants="fadeUp">
@@ -51,35 +52,30 @@ const centerFacts = [
       <!-- Actions -->
       <motion.div
         :variants="fadeUp"
-        class="flex w-full flex-wrap items-center gap-3 sm:gap-4"
+        class="flex w-full flex-wrap items-center gap-element-sm"
       >
-        <NuxtLink
+        <SharedButton
           to="/contacts"
-          class="button button-primary group w-full sm:w-auto"
+          icon="tabler:arrow-up-right"
+          icon-class="icon-diagonal"
         >
           Обсудить ситуацию
-
-          <Icon
-            name="tabler:arrow-up-right"
-            class="size-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-          />
-        </NuxtLink>
-
-        <NuxtLink
+        </SharedButton>
+        <SharedButton
           to="/directions"
-          class="button button-outline group w-full sm:w-auto"
+          variant="outline"
+          icon="tabler:arrow-right"
+          icon-class="icon-slide"
         >
-          Направления помощи
-
-          <Icon
-            name="tabler:arrow-right"
-            class="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1"
-          />
-        </NuxtLink>
+          Посмотреть направления
+        </SharedButton>
       </motion.div>
 
       <!-- Trust indicators -->
-      <motion.div :variants="fadeUp" class="flex flex-wrap items-center gap-6">
+      <motion.div
+        :variants="fadeUp"
+        class="flex flex-wrap items-center gap-element-sm"
+      >
         <div class="flex items-center gap-1 text-sm text-muted">
           <Icon
             name="tabler:shield-check"
@@ -105,17 +101,21 @@ const centerFacts = [
       :variants="fadeUp"
       initial="hidden"
       animate="visible"
-      class="flex min-w-0 flex-col gap-4"
+      class="flex min-w-0 flex-col gap-element-sm"
     >
       <div
         class="aspect-4/3 overflow-hidden rounded-outer lg:aspect-square shadow-md"
       >
         <img
-          src="/img/hero-image.jpg"
+          src="/img/home/hero.jpg"
           alt="Специалист TANAIS во время психологической консультации"
-          fetchpriority="high"
+          format="webp"
+          width="1600"
+          height="1200"
+          sizes="100vw lg:50vw xl:640px"
+          quality="85"
           loading="eager"
-          decoding="async"
+          fetchpriority="high"
           class="size-full object-cover"
         />
       </div>
@@ -139,13 +139,13 @@ const centerFacts = [
       :variants="stagger(0.1, 0)"
       initial="hidden"
       animate="visible"
-      class="grid grid-cols-1 gap-card lg:col-span-2 sm:border-y border-y-0 border-border sm:grid-cols-3 py-10"
+      class="grid grid-cols-1 gap-card lg:col-span-2 sm:border-y border-y-0 border-border sm:grid-cols-3 py-8"
     >
       <motion.div
         v-for="(fact, index) in centerFacts"
         :key="fact.title"
         :variants="fadeUp"
-        class="flex min-w-0 flex-col gap-3 sm:gap-4 sm:px-6 lg:px-10 border-t pt-6 sm:border-t-0 sm:pt-0"
+        class="flex flex-col gap-element-sm sm:px-6 lg:px-10 border-t pt-6 sm:border-t-0 sm:pt-0"
         :class="[
           index > 0 ? 'border-border sm:border-l' : 'sm:pl-0',
 
@@ -153,14 +153,14 @@ const centerFacts = [
         ]"
       >
         <!-- Fact -->
-        <div class="flex flex-col gap-2">
+        <div class="flex flex-col gap-element-sm">
           <span
-            class="font-heading text-2xl font-semibold leading-tight tracking-tight text-foreground lg:text-3xl xl:text-4xl"
+            class="font-heading font-semibold text-foreground text-[clamp(1.5rem,2vw,2.5rem)]"
           >
             {{ fact.title }}
           </span>
 
-          <p class="max-w-xs text-sm leading-relaxed text-muted">
+          <p class="text-sm">
             {{ fact.description }}
           </p>
         </div>

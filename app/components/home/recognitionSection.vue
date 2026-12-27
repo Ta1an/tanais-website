@@ -37,7 +37,7 @@ const situations = [
 <template>
   <section
     id="recognition"
-    class="grid items-start gap-section lg:grid-cols-[0.9fr_1.1fr] bg-primary/5"
+    class="grid items-start gap-content lg:grid-cols-[0.9fr_1.1fr] bg-primary/5"
   >
     <!-- Left column -->
     <motion.div
@@ -45,7 +45,7 @@ const situations = [
       initial="hidden"
       while-in-view="visible"
       :in-view-options="motionViewport.medium"
-      class="flex min-w-0 flex-col items-start gap-content"
+      class="flex flex-col items-start gap-element"
     >
       <!-- Eyebrow -->
       <motion.div :variants="fadeUp">
@@ -78,22 +78,19 @@ const situations = [
 
       <!-- CTA -->
       <motion.div :variants="fadeUp">
-        <NuxtLink
+        <SharedButton
           to="/contacts"
-          class="group flex w-fit items-center gap-3 border-b border-primary/30 pb-2 text-sm font-medium text-primary transition-colors duration-300 hover:border-primary"
+          variant="link"
+          icon="tabler:arrow-up-right"
+          icon-class="size-4 icon-diagonal"
         >
           Поговорить со специалистом
-
-          <Icon
-            name="tabler:arrow-up-right"
-            class="size-4 shrink-0 transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
-          />
-        </NuxtLink>
+        </SharedButton>
       </motion.div>
     </motion.div>
 
     <!-- Right column -->
-    <div class="flex flex-col gap-content">
+    <div class="flex flex-col gap-element">
       <motion.article
         v-for="situation in situations"
         :key="situation.id"
@@ -101,7 +98,7 @@ const situations = [
         initial="hidden"
         while-in-view="visible"
         :in-view-options="motionViewport.early"
-        class="flex flex-col gap-5 sm:gap-6"
+        class="flex flex-col gap-element-sm"
       >
         <!-- Group index -->
         <motion.div :variants="fadeUp" class="flex items-center gap-3">
@@ -125,7 +122,7 @@ const situations = [
             v-for="item in situation.items"
             :key="item"
             :variants="fadeUp"
-            class="flex items-start gap-4 border-t border-primary/10 py-4 last:border-b sm:gap-5 sm:py-5"
+            class="flex items-start gap-element-sm border-t border-primary/10 py-4 last:border-b sm:py-5"
           >
             <Icon
               name="tabler:minus"

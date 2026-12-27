@@ -2,187 +2,158 @@
 import { motion } from "motion-v";
 
 import Eyebrow from "../shared/eyebrow.vue";
-
-import { fadeUp, motionDuration, motionEase, stagger } from "~/utils/motion";
-
-const imageVariants = {
-  hidden: {
-    opacity: 0,
-    scale: 0.97,
-    x: 20,
-  },
-
-  visible: {
-    opacity: 1,
-    scale: 1,
-    x: 0,
-
-    transition: {
-      duration: motionDuration.slow,
-      delay: 0.2,
-      ease: motionEase.smooth,
-    },
-  },
-};
-
-const imageContentVariants = {
-  hidden: {
-    opacity: 0,
-    y: 14,
-  },
-
-  visible: {
-    opacity: 1,
-    y: 0,
-
-    transition: {
-      duration: motionDuration.normal,
-      delay: 0.55,
-      ease: motionEase.smooth,
-    },
-  },
-};
-
-const lineVariants = {
-  hidden: {
-    opacity: 0,
-    scaleX: 0,
-  },
-
-  visible: {
-    opacity: 1,
-    scaleX: 1,
-
-    transition: {
-      duration: motionDuration.normal,
-      delay: 0.45,
-      ease: motionEase.smooth,
-    },
-  },
-};
+import { fadeUp, stagger } from "~/utils/motion";
 
 const config = useRuntimeConfig();
 
-const aboutImage = `${config.app.baseURL}img/about.jpg`;
+const aboutImage = `${config.app.baseURL}img/about/team.jpg`;
+
+const facts = [
+  {
+    title: "20 лет",
+    description: "Опыт руководителя в работе с зависимостями",
+  },
+  {
+    title: "Командный подход",
+    description: "Совместная работа специалистов",
+  },
+  {
+    title: "Конфиденциальность",
+    description: "Уважение к человеку и его личной истории",
+  },
+];
 </script>
 
 <template>
-  <section
-    class="top-section grid min-h-svh grid-cols-1 items-center gap-10 lg:grid-cols-[0.75fr_1fr]"
-  >
-    <!-- =====================================
-         LEFT
-    ====================================== -->
+  <section class="pt-section flex flex-col gap-content">
+    <!-- Section heading -->
     <motion.div
-      class="flex flex-col gap-6 sm:gap-8"
       :variants="stagger(0.1, 0.1)"
       initial="hidden"
       animate="visible"
+      class="flex flex-col items-center justify-center gap-element text-center"
     >
       <motion.div :variants="fadeUp">
-        <Eyebrow text="О центре" />
+        <Eyebrow text="О центре TANAIS" />
       </motion.div>
 
-      <motion.h1 class="max-w-180" :variants="fadeUp">
-        TANAIS —
+      <motion.h1 :variants="fadeUp">
+        Понимание человека —
 
-        <span class="gradient-text"> пространство для понимания </span>
-
-        и изменений.
+        <span class="block italic text-primary"> основа нашей работы. </span>
       </motion.h1>
 
-      <motion.p class="max-w-3xl" :variants="fadeUp">
-        Мы работаем с зависимым поведением, тревожными состояниями,
-        созависимостью, семейными и личностными кризисами. В центре внимания —
-        не только симптом, а система процессов, которая поддерживает состояние.
+      <motion.p :variants="fadeUp" class="max-w-2xl">
+        Центр психологической помощи, где за каждым переживанием мы стремимся
+        увидеть человека, его историю и обстоятельства.
       </motion.p>
-
-      <!-- Actions -->
-      <motion.div class="flex flex-wrap gap-3 sm:gap-4" :variants="fadeUp">
-        <NuxtLink to="/directions" class="button button-primary">
-          Направления работы
-
-          <Icon name="tabler:arrow-right" class="size-5" />
-        </NuxtLink>
-
-        <NuxtLink to="/contacts" class="button button-outline">
-          Связаться с центром
-        </NuxtLink>
-      </motion.div>
-
-      <!-- Trust -->
-      <motion.div
-        class="flex flex-wrap items-center gap-3 text-sm text-text-muted/65"
-        :variants="stagger(0.07)"
-      >
-        <motion.span class="flex items-center gap-2" :variants="fadeUp">
-          <Icon name="tabler:award" class="size-4 text-primary" />
-
-          20 лет практики
-        </motion.span>
-
-        <motion.span class="flex items-center gap-2" :variants="fadeUp">
-          <Icon name="tabler:users-group" class="size-4 text-primary" />
-
-          Командный подход
-        </motion.span>
-
-        <motion.span class="flex items-center gap-2" :variants="fadeUp">
-          <Icon name="tabler:lock" class="size-4 text-primary" />
-
-          Конфиденциально
-        </motion.span>
-      </motion.div>
     </motion.div>
 
-    <!-- =====================================
-         RIGHT
-    ====================================== -->
+    <!-- Main composition -->
     <motion.div
-      class="relative grid overflow-hidden rounded-3xl border border-blue-300/25 bg-slate-900/40 shadow-(--glow-m)"
-      :variants="imageVariants"
+      :variants="stagger(0.15, 0.2)"
       initial="hidden"
       animate="visible"
+      class="grid items-center md:grid-cols-[0.9fr_1.1fr] gap-content"
     >
-      <!-- Image -->
-      <motion.img
-        :src="aboutImage"
-        alt="Команда центра TANAIS"
-        class="col-[1/2] row-[1/2] size-full object-cover object-center"
-        :initial="{
-          scale: 1.04,
-        }"
-        :animate="{
-          scale: 1,
-        }"
-        :transition="{
-          duration: 1.2,
-          delay: 0.2,
-          ease: motionEase.smooth,
-        }"
-      />
-
-      <!-- Gradient -->
-      <div
-        class="col-[1/2] z-11 row-[1/2] bg-linear-to-t from-black/40 via-black/10 via-45% to-transparent"
-      />
-
-      <!-- Content -->
-      <motion.div
-        class="col-[1/2] z-12 row-[1/2] self-end p-8 md:p-10"
-        :variants="imageContentVariants"
-        initial="hidden"
-        animate="visible"
+      <!-- Team photography -->
+      <motion.figure
+        :variants="fadeUp"
+        class="flex min-w-0 flex-col gap-element-sm"
       >
-        <div
-          class="text-sm font-semibold uppercase tracking-[0.18em] text-white"
-        >
-          Команда TANAIS
+        <div class="relative overflow-hidden rounded-outer bg-neutral">
+          <img
+            :src="aboutImage"
+            alt="Команда центра психологической помощи TANAIS"
+            fetchpriority="high"
+            loading="eager"
+            decoding="async"
+            class="aspect-2/3 w-full object-contain"
+          />
         </div>
 
-        <p class="mt-2 text-sm text-neutral-200">
-          Специалисты, объединённые одним подходом
-        </p>
+        <figcaption
+          class="flex flex-wrap items-center justify-between gap-2 text-xs text-muted"
+        >
+          <span class="flex items-center gap-2">
+            <span class="size-1.5 rounded-full bg-primary" />
+
+            Команда TANAIS
+          </span>
+
+          <span>Алматы, Казахстан</span>
+        </figcaption>
+      </motion.figure>
+
+      <!-- About content -->
+      <motion.div
+        :variants="stagger(0.1)"
+        class="flex min-w-0 flex-col items-start gap-element"
+      >
+        <motion.span
+          :variants="fadeUp"
+          class="text-xs font-medium uppercase tracking-widest text-primary"
+        >
+          TANAIS / Алматы
+        </motion.span>
+
+        <motion.h2 :variants="fadeUp">
+          За каждой историей
+          <span class="text-primary"> стоит человек. </span>
+        </motion.h2>
+
+        <motion.p :variants="fadeUp" class="max-w-xl">
+          Мы работаем с зависимым поведением, созависимостью, тревожными
+          состояниями, семейными и личностными кризисами.
+        </motion.p>
+
+        <motion.p :variants="fadeUp" class="max-w-xl">
+          В центре нашего внимания — не только проявления проблемы, но и система
+          процессов, которая поддерживает состояние человека.
+        </motion.p>
+
+        <!-- Center facts -->
+        <motion.div :variants="stagger(0.08)" class="flex w-full flex-col">
+          <motion.div
+            v-for="(fact, index) in facts"
+            :key="fact.title"
+            :variants="fadeUp"
+            class="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-element border-border border-b py-6"
+            :class="index == 0 ? 'border-t' : ''"
+          >
+            <!-- Index -->
+            <span class="text-xs font-medium tabular-nums text-primary">
+              {{ String(index + 1).padStart(2, "0") }}
+            </span>
+
+            <!-- Information -->
+            <div class="flex flex-col gap-element-sm">
+              <h3>
+                {{ fact.title }}
+              </h3>
+
+              <p class="text-sm">
+                {{ fact.description }}
+              </p>
+            </div>
+          </motion.div>
+        </motion.div>
+
+        <!-- Actions -->
+        <motion.div
+          :variants="fadeUp"
+          class="flex w-full flex-wrap items-center gap-element-sm"
+        >
+          <SharedButton icon="tabler:arrow-up-right" icon-class="icon-diagonal"
+            >Обсудить ситуацию</SharedButton
+          >
+          <SharedButton
+            variant="outline"
+            icon="tabler:arrow-right"
+            icon-class="icon-slide"
+            >Наш подход</SharedButton
+          >
+        </motion.div>
       </motion.div>
     </motion.div>
   </section>

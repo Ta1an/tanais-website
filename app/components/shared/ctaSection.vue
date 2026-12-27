@@ -70,16 +70,12 @@ const highlightedTitle = computed(
 <template>
   <section
     :id="sectionId"
-    class="relative isolate flex flex-col gap-section overflow-hidden"
+    class="relative isolate flex flex-col gap-сontent overflow-hidden"
   >
     <!-- Main composition -->
     <div
       class="grid items-center gap-content bg-secondary card py-(--y-padding)"
-      :class="
-        image
-          ? 'lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 xl:gap-20'
-          : 'mx-auto w-full'
-      "
+      :class="image ? 'lg:grid-cols-[1.15fr_0.85fr]' : 'mx-auto w-full'"
     >
       <!-- Content -->
       <motion.div
@@ -87,7 +83,7 @@ const highlightedTitle = computed(
         initial="hidden"
         while-in-view="visible"
         :in-view-options="motionViewport.medium"
-        class="flex min-w-0 flex-col gap-content"
+        class="flex flex-col gap-element"
         :class="image ? 'items-start text-left' : 'items-center text-center'"
       >
         <!-- Eyebrow -->
@@ -112,11 +108,11 @@ const highlightedTitle = computed(
         <!-- Actions -->
         <motion.div
           :variants="fadeUp"
-          class="flex w-full flex-wrap items-center gap-3 sm:gap-4"
+          class="flex w-full flex-wrap items-center gap-element-sm"
           :class="!image && 'justify-center'"
         >
           <!-- Primary button -->
-          <NuxtLink
+          <SharedButton
             :to="primaryButton.to ?? '/contacts'"
             :target="primaryButton.target"
             :rel="
@@ -124,18 +120,15 @@ const highlightedTitle = computed(
                 ? 'noopener noreferrer'
                 : undefined
             "
-            class="button button-light group w-full sm:w-fit"
+            variant="light"
+            :icon="primaryButton.icon ?? 'tabler:arrow-up-right'"
+            :icon-class="primaryButton.icon ?? 'icon-diagonal'"
           >
             {{ primaryButton.text }}
-
-            <Icon
-              :name="primaryButton.icon ?? 'tabler:arrow-up-right'"
-              class="size-4 shrink-0 transition-transform duration-300 motion-safe:group-hover:translate-x-0.5"
-            />
-          </NuxtLink>
+          </SharedButton>
 
           <!-- Secondary button -->
-          <NuxtLink
+          <SharedButton
             v-if="secondaryButton"
             :to="secondaryButton.to ?? '/contacts'"
             :target="secondaryButton.target"
@@ -144,16 +137,10 @@ const highlightedTitle = computed(
                 ? 'noopener noreferrer'
                 : undefined
             "
-            class="button button-outline-light group w-full sm:w-fit"
+            variant="outline-light"
           >
-            <Icon
-              v-if="secondaryButton.icon"
-              :name="secondaryButton.icon"
-              class="size-5 shrink-0"
-            />
-
             {{ secondaryButton.text }}
-          </NuxtLink>
+          </SharedButton>
         </motion.div>
       </motion.div>
 
