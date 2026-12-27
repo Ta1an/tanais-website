@@ -124,7 +124,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section id="process" class="flex flex-col gap-content">
+  <section id="process" class="flex flex-col gap-content bg-surface">
     <!-- Section heading -->
     <motion.div
       :variants="stagger(0.1)"

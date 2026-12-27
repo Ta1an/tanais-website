@@ -37,7 +37,7 @@ const situations = [
 <template>
   <section
     id="recognition"
-    class="grid items-start gap-content lg:grid-cols-[0.9fr_1.1fr] bg-primary/5"
+    class="grid items-start gap-content lg:grid-cols-[0.9fr_1.1fr] bg-surface"
   >
     <!-- Left column -->
     <motion.div

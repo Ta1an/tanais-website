@@ -3,7 +3,7 @@
   --dark: oklch(93% 0.01 271);
   --neutral: oklch(96% 0.01 271);
   --light: oklch(100% 0 0);
-  --surface: oklch(98% 0 0);
+  --surface: oklch(45% 0.1 250 / 0.05);
 
   /* Typography */
   --foreground: oklch(28% 0.05 251);

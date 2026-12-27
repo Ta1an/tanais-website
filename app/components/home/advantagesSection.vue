@@ -6,7 +6,7 @@ import { fadeUp, stagger, motionViewport } from "~/utils/motion";
 <template>
   <section
     id="advantages"
-    class="relative isolate flex flex-col gap-content overflow-hidden bg-primary/5"
+    class="relative isolate flex flex-col gap-content overflow-hidden bg-secondary"
   >
     <!-- Section heading -->
     <motion.div
@@ -23,15 +23,15 @@ import { fadeUp, stagger, motionViewport } from "~/utils/motion";
         </motion.div>
 
         <!-- Title -->
-        <motion.h2 :variants="fadeUp">
+        <motion.h2 :variants="fadeUp" class="text-white">
           Помощь, в основе которой —
 
-          <span class="text-primary"> доверие. </span>
+          <span class="text-white/65"> доверие. </span>
         </motion.h2>
       </div>
 
       <!-- Description -->
-      <motion.p :variants="fadeUp" class="max-w-xl">
+      <motion.p :variants="fadeUp" class="max-w-xl text-white/80">
         Мы уделяем внимание не только тому, с чем обращается человек, но и тому,
         в каких условиях происходят его изменения.
       </motion.p>
@@ -48,28 +48,30 @@ import { fadeUp, stagger, motionViewport } from "~/utils/motion";
       <!-- 01 / Experience -->
       <motion.article
         :variants="fadeUp"
-        class="group flex flex-col justify-between gap-8 sm:col-span-2 card"
+        class="group flex flex-col justify-between border border-white/10 bg-white/8 sm:col-span-2 card"
       >
         <!-- Card header -->
         <div class="flex items-start justify-between">
-          <span class="text-xs font-medium uppercase tracking-wider">
+          <span
+            class="text-xs font-medium uppercase tracking-wider text-white/70"
+          >
             01 / Профессиональный опыт
           </span>
 
-          <Icon name="tabler:school" class="size-8 shrink-0 text-primary" />
+          <Icon name="tabler:school" class="size-8 shrink-0 text-white/80" />
         </div>
 
         <!-- Main content -->
         <div class="flex flex-col gap-element">
           <span
-            class="font-heading text-[clamp(3rem,7vw,6.5rem)] font-medium leading-none tracking-tight text-primary"
+            class="font-heading text-[clamp(3rem,7vw,5.5rem)] font-medium leading-none tracking-tight text-white"
           >
             20 лет
           </span>
 
-          <h3>Работы с зависимостями</h3>
+          <h3 class="text-white">Работы с зависимостями</h3>
 
-          <p class="max-w-xl text-sm sm:text-base">
+          <p class="max-w-xl text-sm sm:text-base text-white/80">
             Опыт руководителя центра в работе с зависимым поведением и его
             влиянием на жизнь человека и его близких.
           </p>
@@ -105,18 +107,23 @@ import { fadeUp, stagger, motionViewport } from "~/utils/motion";
       <!-- 03 / Outpatient format -->
       <motion.article
         :variants="fadeUp"
-        class="group flex flex-col justify-between card"
+        class="group flex flex-col justify-between card border border-white/10 bg-white/8"
       >
         <div class="flex items-start justify-between">
-          <span class="text-xs font-medium tabular-nums"> 03 / </span>
+          <span class="text-xs font-medium tabular-nums text-white/70">
+            03 /
+          </span>
 
-          <Icon name="tabler:home-heart" class="size-8 shrink-0 text-primary" />
+          <Icon
+            name="tabler:home-heart"
+            class="size-8 shrink-0 text-white/80"
+          />
         </div>
 
         <div class="flex flex-col gap-element-sm">
-          <h3>Без изоляции</h3>
+          <h3 class="text-white">Без изоляции</h3>
 
-          <p class="text-sm">
+          <p class="text-sm text-white/80">
             Амбулаторный формат психологической помощи без необходимости
             отрываться от привычной жизненной среды.
           </p>
@@ -126,23 +133,23 @@ import { fadeUp, stagger, motionViewport } from "~/utils/motion";
       <!-- 04 / Individual approach -->
       <motion.article
         :variants="fadeUp"
-        class="group grid min-h-72 overflow-hidden card p-0 sm:col-span-2 md:grid-cols-[1fr_0.85fr]"
+        class="group grid min-h-72 overflow-hidden card p-0 border border-white/10 bg-white/8 sm:col-span-2 md:grid-cols-[1fr_0.85fr]"
       >
         <!-- Content -->
         <div class="flex flex-col justify-between p-card">
           <div class="flex items-start justify-between">
-            <span class="text-xs font-medium tabular-nums"> 04 / </span>
+            <span class="text-xs font-medium tabular-nums text-white/70"> 04 / </span>
 
             <Icon
               name="tabler:heart-handshake"
-              class="size-8 shrink-0 text-primary"
+              class="size-8 shrink-0 text-white/80"
             />
           </div>
 
           <div class="flex flex-col gap-element-sm">
-            <h3>У каждого свой путь</h3>
+            <h3 class="text-white">У каждого свой путь</h3>
 
-            <p class="text-sm">
+            <p class="text-sm text-white/80">
               Индивидуальный подход с учётом особенностей человека, его
               жизненных обстоятельств и отношений с близкими.
             </p>
@@ -168,11 +175,16 @@ import { fadeUp, stagger, motionViewport } from "~/utils/motion";
       initial="hidden"
       while-in-view="visible"
       :in-view-options="motionViewport.early"
-      class="flex flex-col items-start justify-between gap-6 border-t border-border pt-6 sm:flex-row sm:items-center lg:pt-8"
+      class="flex flex-col items-start justify-between gap-6 border-t border-border pt-6 sm:flex-row sm:items-center"
     >
-      <p class="text-sm">Уважение к человеку на каждом этапе работы.</p>
+      <p class="text-sm text-white/75">Уважение к человеку на каждом этапе работы.</p>
 
-      <SharedButton variant="link" icon="tabler:arrow-right" icon-class="icon-slide">Подробнее о центре</SharedButton>
+      <SharedButton
+        variant="outline-light"
+        icon="tabler:arrow-right"
+        icon-class="icon-slide"
+        >Подробнее о центре</SharedButton
+      >
     </motion.div>
   </section>
 </template>
