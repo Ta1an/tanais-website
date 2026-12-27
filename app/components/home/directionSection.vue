@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { motion } from "motion-v";
 import { fadeUp, motionViewport, stagger } from "~/utils/motion";
+import { useAssetUrl } from "~/composables/useAssetUrl";
 
 import Eyebrow from "../shared/eyebrow.vue";
+const assetUrl = useAssetUrl();
 
 const directions = [
   {
@@ -82,7 +84,7 @@ const directions = [
             class="relative aspect-video overflow-hidden rounded-outer bg-neutral shadow-md"
           >
             <img
-              :src="direction.image"
+              :src="assetUrl(direction.image)"
               alt=""
               width="1000"
               height="600"
