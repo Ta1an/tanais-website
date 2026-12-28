@@ -165,19 +165,6 @@ const linkGroups = [
             </NuxtLink>
           </div>
         </div>
-
-        <!-- CTA -->
-        <NuxtLink
-          to="/contacts"
-          class="button button-primary group w-fit max-w-full"
-        >
-          Записаться на консультацию
-
-          <Icon
-            name="tabler:arrow-up-right"
-            class="size-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-          />
-        </NuxtLink>
       </div>
     </div>
 

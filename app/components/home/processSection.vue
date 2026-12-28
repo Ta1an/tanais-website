@@ -4,7 +4,9 @@ import { motion } from "motion-v";
 
 import { fadeUp, stagger, motionViewport } from "~/utils/motion";
 
-import Eyebrow from "../shared/eyebrow.vue";
+import { useAssetUrl } from "@/composables/useAssetUrl";
+
+const assetUrl = useAssetUrl();
 
 const steps = [
   {
@@ -124,7 +126,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section id="process" class="flex flex-col gap-content bg-surface">
+  <section id="process" class="bg-surface">
     <!-- Section heading -->
     <motion.div
       :variants="stagger(0.1)"
@@ -135,7 +137,7 @@ onBeforeUnmount(() => {
     >
       <div class="flex flex-col items-start gap-element">
         <motion.div :variants="fadeUp">
-          <Eyebrow text="Как мы работаем" />
+          <SharedEyebrow text="Как мы работаем" />
         </motion.div>
 
         <motion.h2 :variants="fadeUp">
@@ -163,7 +165,7 @@ onBeforeUnmount(() => {
           <img
             v-for="(step, index) in steps"
             :key="step.id"
-            :src="step.image"
+            :src="assetUrl(step.image)"
             alt=""
             loading="lazy"
             decoding="async"
@@ -315,32 +317,5 @@ onBeforeUnmount(() => {
         </li>
       </ol>
     </div>
-
-    <!-- Closing statement -->
-    <motion.div
-      :variants="fadeUp"
-      initial="hidden"
-      while-in-view="visible"
-      :in-view-options="motionViewport.medium"
-      class="flex flex-col items-start justify-between border-y border-border py-8 lg:flex-row lg:items-center gap-element"
-    >
-      <div class="flex max-w-3xl items-start gap-4">
-        <Icon name="tabler:info-circle" class="size-5 shrink-0 text-primary" />
-
-        <p class="text-sm">
-          Продолжительность и формат психологической работы определяются
-          индивидуально. У каждого человека свой темп и свой путь к изменениям.
-        </p>
-      </div>
-
-      <SharedButton
-        to="/contacts"
-        variant="outline"
-        icon="tabler:arrow-right"
-        icon-class="icon-slide"
-      >
-        Сделать первый шаг
-      </SharedButton>
-    </motion.div>
   </section>
 </template>

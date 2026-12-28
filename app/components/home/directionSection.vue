@@ -3,7 +3,6 @@ import { motion } from "motion-v";
 import { fadeUp, motionViewport, stagger } from "~/utils/motion";
 import { useAssetUrl } from "~/composables/useAssetUrl";
 
-import Eyebrow from "../shared/eyebrow.vue";
 const assetUrl = useAssetUrl();
 
 const directions = [
@@ -33,7 +32,7 @@ const directions = [
 </script>
 
 <template>
-  <section id="directions" class="flex flex-col gap-content">
+  <section id="directions">
     <!-- Section heading -->
     <motion.div
       :variants="stagger(0.1)"
@@ -45,7 +44,7 @@ const directions = [
       <!-- Heading -->
       <div class="flex flex-col items-start gap-element">
         <motion.div :variants="fadeUp">
-          <Eyebrow text="Направления помощи" />
+          <SharedEyebrow text="Направления помощи" />
         </motion.div>
 
         <motion.h2 :variants="fadeUp">
@@ -162,42 +161,18 @@ const directions = [
         </div>
 
         <!-- Link -->
-        <div
-          class="flex shrink-0 items-center gap-2 text-sm font-medium text-primary"
+        <span
+          class="button-link focus-visible:outline-0 focus-visible:outline-primary"
         >
-          <span class="hidden sm:inline"> Все направления зависимости </span>
+          Все зависимости
 
           <Icon
             name="tabler:arrow-up-right"
-            class="size-5 transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+            class="size-5 shrink-0 transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+            aria-hidden="true"
           />
-        </div>
+        </span>
       </NuxtLink>
-    </motion.div>
-
-    <!-- Consultation CTA -->
-    <motion.div
-      :variants="fadeUp"
-      initial="hidden"
-      while-in-view="visible"
-      :in-view-options="motionViewport.medium"
-      class="grid items-center gap-element bg-primary/5 lg:grid-cols-[1fr_auto] card"
-    >
-      <div class="flex flex-col items-start gap-element-sm">
-        <h3>Не уверены, с чего начать?</h3>
-
-        <p class="max-w-xl sm:text-base">
-          Расскажите нам о вашей ситуации. Вместе определим, какой первый шаг
-          может быть полезен именно вам.
-        </p>
-      </div>
-
-      <SharedButton
-        to="/contacts"
-        icon="tabler:arrow-up-right"
-        icon-class="icon-diagonal"
-        >Обсудить ситуацию</SharedButton
-      >
     </motion.div>
   </section>
 </template>

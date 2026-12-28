@@ -81,7 +81,7 @@ const situations = [
       initial="hidden"
       while-in-view="visible"
       :in-view-options="motionViewport.early"
-      class="flex min-w-0 flex-col border-t border-border"
+      class="flex flex-col border-t border-border"
     >
       <motion.article
         v-for="situation in situations"
@@ -91,24 +91,14 @@ const situations = [
       >
         <NuxtLink
           :to="situation.to"
-          class="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3 py-6 sm:gap-5 lg:py-8"
+          class="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-start py-6 gap-element lg:py-8"
         >
           <!-- Icon -->
-          <div
-            class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/5 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white sm:size-12"
-          >
-            <Icon
-              :name="situation.icon"
-              class="size-5 sm:size-6"
-              aria-hidden="true"
-            />
-          </div>
+          <SharedIconBox :name="situation.icon" size="h4" hover />
 
           <!-- Content -->
-          <div class="flex min-w-0 flex-col gap-element-sm">
-            <h3
-              class="font-heading text-lg font-medium transition-colors group-hover:text-primary sm:text-xl lg:text-2xl"
-            >
+          <div class="flex flex-col gap-element-sm">
+            <h3>
               {{ situation.title }}
             </h3>
 
@@ -124,7 +114,7 @@ const situations = [
           <!-- Arrow -->
           <Icon
             name="tabler:arrow-up-right"
-            class="mt-1 size-5 shrink-0 text-primary transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+            class="size-5 shrink-0 text-primary transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
             aria-hidden="true"
           />
         </NuxtLink>

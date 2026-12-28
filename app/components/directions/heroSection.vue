@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { motion } from "motion-v";
 
-import Eyebrow from "../shared/eyebrow.vue";
-
 import { fadeUp, stagger } from "~/utils/motion";
 
 const navigation = [
@@ -21,21 +19,6 @@ const navigation = [
 
 <template>
   <section class="pt-section flex flex-col gap-content">
-    <!-- Editorial header -->
-    <motion.div
-      :variants="fadeUp"
-      initial="hidden"
-      animate="visible"
-      class="flex flex-wrap items-center justify-between gap-element-sm border-b border-border pb-6"
-    >
-      <Eyebrow text="Направления помощи" />
-
-      <span class="text-xs font-medium uppercase tracking-wider text-muted">
-        TANAIS / Directions
-      </span>
-    </motion.div>
-
-    <!-- Main composition -->
     <motion.div
       :variants="stagger(0.12, 0.1)"
       initial="hidden"
@@ -43,7 +26,10 @@ const navigation = [
       class="grid items-center gap-content lg:grid-cols-[1.4fr_0.6fr]"
     >
       <!-- Main content -->
-      <div class="flex min-w-0 flex-col gap-element">
+      <div class="flex flex-col gap-element">
+        <motion.div :variants="fadeUp" initial="hidden" animate="visible">
+          <SharedEyebrow text="Направления помощи" />
+        </motion.div>
         <motion.h1 :variants="fadeUp">
           У каждой ситуации —
 
@@ -63,7 +49,7 @@ const navigation = [
       <motion.nav
         :variants="stagger(0.08)"
         aria-label="Навигация по направлениям помощи"
-        class="flex min-w-0 flex-col gap-element-sm"
+        class="flex flex-col gap-element-sm"
       >
         <motion.span
           :variants="fadeUp"
@@ -96,37 +82,6 @@ const navigation = [
           </motion.a>
         </div>
       </motion.nav>
-    </motion.div>
-
-    <!-- Section footer -->
-    <motion.div
-      :variants="fadeUp"
-      initial="hidden"
-      animate="visible"
-      class="flex flex-wrap items-center justify-between gap-element-sm border-t border-border pt-5"
-    >
-      <div class="flex items-center gap-2 text-xs text-muted">
-        <Icon
-          name="tabler:map-pin"
-          class="size-4 text-primary"
-          aria-hidden="true"
-        />
-
-        Психологическая помощь в Алматы
-      </div>
-
-      <a
-        href="#directions-catalog"
-        class="group flex items-center gap-3 text-sm font-medium text-primary"
-      >
-        Все направления
-
-        <Icon
-          name="tabler:arrow-down"
-          class="size-4 transition-transform duration-300 motion-safe:group-hover:translate-y-1"
-          aria-hidden="true"
-        />
-      </a>
     </motion.div>
   </section>
 </template>

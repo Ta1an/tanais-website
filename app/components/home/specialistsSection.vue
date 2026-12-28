@@ -5,7 +5,10 @@ import { motion } from "motion-v";
 import { fadeUp, stagger, motionViewport } from "~/utils/motion";
 
 import { specialists } from "~/data/specialists";
-import Eyebrow from "../shared/eyebrow.vue";
+
+import { useAssetUrl } from "@/composables/useAssetUrl";
+
+const assetUrl = useAssetUrl();
 
 const featuredSpecialist = computed(
   () => specialists.find((item) => item.featured) ?? specialists[0],
@@ -17,7 +20,7 @@ const team = computed(() =>
 </script>
 
 <template>
-  <section id="specialists" class="flex flex-col gap-content">
+  <section id="specialists" class="gap-content">
     <!-- Section heading -->
     <motion.div
       :variants="stagger(0.1)"
@@ -28,7 +31,7 @@ const team = computed(() =>
     >
       <div class="flex flex-col items-start gap-element">
         <motion.div :variants="fadeUp">
-          <Eyebrow text="Наши специалисты" />
+          <SharedEyebrow text="Наши специалисты" />
         </motion.div>
 
         <motion.h2 :variants="fadeUp">
@@ -59,7 +62,7 @@ const team = computed(() =>
       >
         <div class="aspect-square overflow-hidden rounded-outer bg-neutral">
           <img
-            :src="featuredSpecialist.image"
+            :src="assetUrl(featuredSpecialist.image)"
             :alt="featuredSpecialist.name"
             loading="lazy"
             decoding="async"

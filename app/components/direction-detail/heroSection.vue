@@ -2,8 +2,6 @@
 import { computed } from "vue";
 import { motion } from "motion-v";
 
-import Eyebrow from "~/components/shared/eyebrow.vue";
-
 import { fadeUp, fadeScale, stagger } from "~/utils/motion";
 
 import type { HeroConfig } from "~/types/direction-detail";
@@ -27,21 +25,7 @@ const callouts = computed(() =>
 </script>
 
 <template>
-  <section class="pt-section flex flex-col gap-content">
-    <!-- Editorial heading -->
-    <motion.div
-      :variants="fadeUp"
-      initial="hidden"
-      animate="visible"
-      class="flex flex-wrap items-center justify-between gap-element-sm border-b border-border pb-6"
-    >
-      <Eyebrow :text="hero.eyebrow" />
-
-      <span class="text-xs uppercase tracking-wider text-muted">
-        TANAIS / Psychology
-      </span>
-    </motion.div>
-
+  <section class="pt-section">
     <!-- Main composition -->
     <div class="grid items-center gap-content lg:grid-cols-[1.1fr_0.9fr]">
       <!-- Content -->
@@ -49,8 +33,11 @@ const callouts = computed(() =>
         :variants="stagger(0.1, 0.1)"
         initial="hidden"
         animate="visible"
-        class="flex min-w-0 flex-col items-start gap-element"
+        class="flex flex-col items-start gap-element"
       >
+        <motion.div :variants="fadeUp">
+          <SharedEyebrow :text="hero.eyebrow" />
+        </motion.div>
         <motion.h1 :variants="fadeUp">
           {{ hero.title }}
 

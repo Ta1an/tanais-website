@@ -31,7 +31,7 @@ const principles = [
 </script>
 
 <template>
-  <section class="flex flex-col gap-content">
+  <section>
     <motion.div
       :variants="stagger(0.1)"
       initial="hidden"
@@ -68,7 +68,7 @@ const principles = [
         v-for="(principle, index) in principles"
         :key="principle.id"
         :variants="fadeUp"
-        class="group flex  flex-col gap-element border-t border-border py-6"
+        class="group flex flex-col gap-element border-t border-border py-6"
       >
         <!-- Index and icon -->
         <div class="flex items-center justify-between">
@@ -76,11 +76,7 @@ const principles = [
             {{ String(index + 1).padStart(2, "0") }} /
           </span>
 
-          <div
-            class="flex size-12 items-center justify-center rounded-full bg-primary/5 text-primary transition-colors duration-300 group-hover:bg-primary/10"
-          >
-            <Icon :name="principle.icon" class="size-6" aria-hidden="true" />
-          </div>
+          <SharedIconBox :name="principle.icon" size="h4" />
         </div>
 
         <!-- Content -->
@@ -94,33 +90,6 @@ const principles = [
           </p>
         </div>
       </motion.article>
-    </motion.div>
-
-    <!-- Transition to diagnostics -->
-    <motion.div
-      :variants="fadeUp"
-      initial="hidden"
-      while-in-view="visible"
-      :in-view-options="motionViewport.early"
-      class="flex flex-wrap items-center justify-between gap-element border-t border-border pt-6"
-    >
-      <p class="max-w-xl text-sm">
-        Чтобы понять, какие процессы имеют значение в конкретной ситуации, мы
-        начинаем с первичного разбора.
-      </p>
-
-      <a
-        href="#diagnostics"
-        class="group flex items-center gap-3 text-sm font-medium text-primary"
-      >
-        Как проходит первичный разбор
-
-        <Icon
-          name="tabler:arrow-down"
-          class="size-5 shrink-0 transition-transform duration-300 motion-safe:group-hover:translate-y-1"
-          aria-hidden="true"
-        />
-      </a>
     </motion.div>
   </section>
 </template>

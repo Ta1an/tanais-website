@@ -68,28 +68,19 @@ const addictions = [
         :id="item.id"
         :key="item.id"
         :variants="fadeUp"
-        class="grid scroll-mt-32 items-start gap-element border-b border-border py-8 md:grid-cols-[auto_minmax(0,1fr)] lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:py-10"
+        class="grid scroll-mt-32 items-center gap-element border-b border-border py-8 md:grid-cols-[auto_minmax(0,1fr)] lg:grid-cols-[auto_minmax(0,1fr)_auto]"
       >
-        <!-- Icon -->
-        <div
-          class="flex size-18 shrink-0 items-center justify-center rounded-2xl bg-primary/5 text-primary sm:size-24"
-        >
-          <Icon
-            :name="item.icon"
-            class="size-9 sm:size-11"
-            aria-hidden="true"
-          />
-        </div>
+        <SharedIconBox :name="item.icon" />
 
         <!-- Content -->
         <div class="flex min-w-0 flex-col items-start gap-element-sm">
           <span
             class="text-xs font-medium uppercase tracking-wider text-primary"
           >
-            {{ item.number }} / {{ item.subtitle }}
+            {{ item.number }} {{ item.subtitle }}
           </span>
 
-          <h3 class="font-heading text-2xl font-medium sm:text-3xl">
+          <h3>
             {{ item.title }}
           </h3>
 
@@ -99,18 +90,13 @@ const addictions = [
         </div>
 
         <!-- Link -->
-        <NuxtLink
-          to="/contacts"
-          class="group flex w-fit items-center gap-3 text-sm font-medium text-primary md:col-start-2 lg:col-start-3 lg:self-center"
+        <SharedButton
+          icon-class="icon-diagonal"
+          icon="tabler:arrow-up-right"
+          variant="link"
         >
           Обсудить ситуацию
-
-          <Icon
-            name="tabler:arrow-up-right"
-            class="size-5 shrink-0 transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
-            aria-hidden="true"
-          />
-        </NuxtLink>
+        </SharedButton>
       </motion.article>
     </motion.div>
 

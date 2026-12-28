@@ -138,7 +138,9 @@ import { fadeUp, stagger, motionViewport } from "~/utils/motion";
         <!-- Content -->
         <div class="flex flex-col justify-between p-card">
           <div class="flex items-start justify-between">
-            <span class="text-xs font-medium tabular-nums text-white/70"> 04 / </span>
+            <span class="text-xs font-medium tabular-nums text-white/70">
+              04 /
+            </span>
 
             <Icon
               name="tabler:heart-handshake"
@@ -167,24 +169,6 @@ import { fadeUp, stagger, motionViewport } from "~/utils/motion";
           />
         </div>
       </motion.article>
-    </motion.div>
-
-    <!-- Section bottom -->
-    <motion.div
-      :variants="fadeUp"
-      initial="hidden"
-      while-in-view="visible"
-      :in-view-options="motionViewport.early"
-      class="flex flex-col items-start justify-between gap-6 border-t border-border pt-6 sm:flex-row sm:items-center"
-    >
-      <p class="text-sm text-white/75">Уважение к человеку на каждом этапе работы.</p>
-
-      <SharedButton
-        variant="outline-light"
-        icon="tabler:arrow-right"
-        icon-class="icon-slide"
-        >Подробнее о центре</SharedButton
-      >
     </motion.div>
   </section>
 </template>

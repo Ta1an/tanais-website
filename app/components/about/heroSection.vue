@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import { motion } from "motion-v";
-
-import Eyebrow from "../shared/eyebrow.vue";
 import { fadeUp, stagger } from "~/utils/motion";
 
 const config = useRuntimeConfig();
@@ -25,7 +23,7 @@ const facts = [
 </script>
 
 <template>
-  <section class="pt-section flex flex-col gap-content">
+  <section class="pt-section">
     <!-- Section heading -->
     <motion.div
       :variants="stagger(0.1, 0.1)"
@@ -34,7 +32,7 @@ const facts = [
       class="flex flex-col items-center justify-center gap-element text-center"
     >
       <motion.div :variants="fadeUp">
-        <Eyebrow text="О центре TANAIS" />
+        <SharedEyebrow text="О центре TANAIS" />
       </motion.div>
 
       <motion.h1 :variants="fadeUp">

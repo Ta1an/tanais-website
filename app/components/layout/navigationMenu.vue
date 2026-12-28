@@ -54,13 +54,13 @@ function isActive(href: string) {
     :inert="!open"
     :aria-hidden="!open"
     data-lenis-prevent
-    class="fixed overflow-y-auto inset-0 z-40 flex flex-col bg-neutral text-foreground px-[calc(var(--x-padding)+1.5rem)] pt-section"
+    class="fixed overflow-y-scroll md:overflow-y-hidden inset-0 z-40 flex flex-col bg-neutral text-foreground px-[calc(var(--x-padding)+1.5rem)] pt-section"
     :class="open ? 'pointer-events-auto' : 'pointer-events-none'"
   >
     <!-- Menu grid -->
     <div class="grid grid-cols-1 gap-content lg:grid-cols-[1.25fr_0.75fr]">
       <!-- Main navigation -->
-      <nav aria-label="Основная навигация" class="flex flex-col gap-element">
+      <nav aria-label="Основная навигация" class="flex flex-col gap-element-sm">
         <motion.span
           :initial="false"
           :animate="{
@@ -98,7 +98,7 @@ function isActive(href: string) {
                   ? 'page'
                   : undefined
               "
-              class="group inline-flex items-start gap-3 transition-colors duration-300"
+              class="group inline-flex items-center gap-5 transition-colors duration-300"
               :class="
                 isActive(item.href)
                   ? 'text-primary'
@@ -106,14 +106,9 @@ function isActive(href: string) {
               "
               @click="emit('navigate')"
             >
-              <!-- Index -->
-              <span class="shrink-0 text-xs tabular-nums text-muted">
-                {{ String(index + 1).padStart(2, "0") }}
-              </span>
-
               <!-- Label -->
               <span
-                class="font-heading text-[clamp(2rem,5vw,5rem)] font-medium leading-[1.3] tracking-tight transition-transform duration-500 lg:group-hover:translate-x-2"
+                class="font-heading text-[clamp(2rem,4.5vw,4.5rem)] font-medium leading-[1.3] tracking-tight transition-transform duration-500 lg:group-hover:translate-x-1"
               >
                 {{ item.label }}
               </span>
@@ -121,7 +116,7 @@ function isActive(href: string) {
               <!-- Hover arrow -->
               <Icon
                 name="tabler:arrow-up-right"
-                class="size-5 shrink-0 text-primary transition-all duration-300 lg:size-7 lg:translate-y-1 opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100"
+                class="size-6 shrink-0 text-primary transition-all duration-300 lg:size-7 lg:translate-y-1 opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100"
               />
             </NuxtLink>
           </motion.div>

@@ -86,19 +86,14 @@ function previousItem() {
 </script>
 
 <template>
-  <section
-    id="approach"
-    class="flex scroll-mt-28 flex-col gap-content bg-secondary"
-  >
-    <!-- System map panel -->
-
+  <section id="approach" class="bg-secondary">
     <!-- Section heading -->
     <motion.div
       :variants="stagger(0.1)"
       initial="hidden"
       while-in-view="visible"
       :in-view-options="motionViewport.medium"
-      class="grid items-end gap-element lg:grid-cols-[1.2fr_0.8fr]"
+        class="grid items-end gap-element lg:grid-cols-[1.2fr_0.8fr]"
     >
       <div class="flex flex-col items-start gap-element">
         <!-- Eyebrow -->
@@ -208,12 +203,10 @@ function previousItem() {
             left: `${item.x}%`,
             top: `${item.y}%`,
           }"
-          class="absolute flex min-h-21 w-[30%] -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center justify-center gap-2 card border border-border text-center transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none xl:min-h-26"
-          :class="
-            activeIndex === index
-              ? 'border-neutral bg-neutral text-foreground'
-              : 'border-white/15 bg-secondary text-white/75 hover:border-white/50 hover:text-white'
-          "
+          class="absolute w-[30%] -translate-x-1/2 -translate-y-1/2 flex-col button card p-card-sm text-foreground"
+          :class="{
+            'bg-secondary border-white/15 text-white/75': activeIndex !== index,
+          }"
           @click="selectItem(index)"
         >
           <Icon
@@ -240,12 +233,10 @@ function previousItem() {
           type="button"
           :aria-pressed="activeIndex === index"
           aria-controls="approach-details"
-          class="flex cursor-pointer items-center gap-3 card border p-card-sm text-left transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none"
-          :class="
-            activeIndex === index
-              ? 'border-neutral bg-neutral text-foreground'
-              : 'border-white/15 bg-white/5 text-white/75'
-          "
+          class="text-left button card p-card-sm text-foreground"
+          :class="{
+            'border-white/15 bg-white/5 text-white/75': activeIndex !== index,
+          }"
           @click="selectItem(index)"
         >
           <Icon :name="item.icon" class="size-6 shrink-0" aria-hidden="true" />
@@ -290,30 +281,30 @@ function previousItem() {
         </div>
 
         <!-- Dynamic content -->
-        <div aria-live="polite" aria-atomic="true" class="lg:min-h-72">
-          <motion.div
-            :key="activeItem.id"
-            :initial="{ opacity: 0, y: 8 }"
-            :animate="{ opacity: 1, y: 0 }"
-            :transition="{ duration: 0.3 }"
-            class="flex flex-col items-start gap-element"
-          >
-            <!-- Icon -->
-            <SharedIconBox :name="activeItem.icon" variant="light" />
 
-            <!-- Title -->
-            <h3 class="text-white">
-              {{ activeItem.title }}
-            </h3>
+        <motion.div
+          :key="activeItem.id"
+          aria-live="polite"
+          aria-atomic="true"
+          :initial="{ opacity: 0, y: 8 }"
+          :animate="{ opacity: 1, y: 0 }"
+          :transition="{ duration: 0.3 }"
+          class="flex flex-col items-start gap-element lg:min-h-72"
+        >
+          <!-- Icon -->
+          <SharedIconBox :name="activeItem.icon" variant="light" />
 
-            <!-- Description -->
-            <p class="text-white/75">
-              {{ activeItem.description }}
-            </p>
-          </motion.div>
-        </div>
+          <!-- Title -->
+          <h3 class="text-white">
+            {{ activeItem.title }}
+          </h3>
 
-        <!-- Progress -->
+          <!-- Description -->
+          <p class="text-white/75">
+            {{ activeItem.description }}
+          </p>
+        </motion.div>
+
         <div class="flex gap-1.5" aria-hidden="true">
           <span
             v-for="(item, index) in mechanism"

@@ -2,8 +2,6 @@
 import { motion } from "motion-v";
 import { fadeUp, stagger, motionViewport } from "~/utils/motion";
 
-import Eyebrow from "../shared/eyebrow.vue";
-
 const situations = [
   {
     id: "personal",
@@ -35,108 +33,109 @@ const situations = [
 </script>
 
 <template>
-  <section
-    id="recognition"
-    class="grid items-start gap-content lg:grid-cols-[0.9fr_1.1fr] bg-surface"
-  >
-    <!-- Left column -->
-    <motion.div
-      :variants="stagger(0.1)"
-      initial="hidden"
-      while-in-view="visible"
-      :in-view-options="motionViewport.medium"
-      class="flex flex-col items-start gap-element"
-    >
-      <!-- Eyebrow -->
-      <motion.div :variants="fadeUp">
-        <Eyebrow text="Когда стоит обратиться" />
-      </motion.div>
-
-      <!-- Heading -->
-      <motion.h2 :variants="fadeUp">
-        Иногда важно остановиться
-        <span class="text-primary"> и услышать себя. </span>
-      </motion.h2>
-
-      <!-- Description -->
-      <motion.p :variants="fadeUp" class="max-w-lg">
-        Не всегда легко понять, в какой момент ситуация требует внимания.
-        Особенно когда происходящее постепенно становится привычной частью
-        жизни. Возможно, некоторые из этих переживаний вам знакомы.
-      </motion.p>
-
-      <!-- Editorial note -->
+  <section id="recognition" class="bg-surface">
+    <div class="grid items-start gap-content lg:grid-cols-[0.9fr_1.1fr]">
+      <!-- Left column -->
       <motion.div
-        :variants="fadeUp"
-        class="border-l-2 border-primary/50 py-1 pl-5 sm:pl-6"
-      >
-        <p class="max-w-md font-heading font-medium italic text-foreground">
-          Не обязательно ждать, пока ситуация станет критической, чтобы
-          обратиться за поддержкой.
-        </p>
-      </motion.div>
-
-      <!-- CTA -->
-      <motion.div :variants="fadeUp">
-        <SharedButton
-          to="/contacts"
-          variant="link"
-          icon="tabler:arrow-up-right"
-          icon-class="size-4 icon-diagonal"
-        >
-          Поговорить со специалистом
-        </SharedButton>
-      </motion.div>
-    </motion.div>
-
-    <!-- Right column -->
-    <div class="flex flex-col gap-element">
-      <motion.article
-        v-for="situation in situations"
-        :key="situation.id"
-        :variants="stagger(0.065)"
+        :variants="stagger(0.1)"
         initial="hidden"
         while-in-view="visible"
-        :in-view-options="motionViewport.early"
-        class="flex flex-col gap-element-sm"
+        :in-view-options="motionViewport.medium"
+        class="flex flex-col items-start gap-element"
       >
-        <!-- Group index -->
-        <motion.div :variants="fadeUp" class="flex items-center gap-3">
-          <span class="text-sm font-medium tabular-nums text-primary">
-            {{ situation.index }}
-          </span>
-
-          <span class="text-sm font-medium uppercase tracking-wider text-muted">
-            {{ situation.label }}
-          </span>
+        <!-- Eyebrow -->
+        <motion.div :variants="fadeUp">
+          <SharedEyebrow text="Когда стоит обратиться" />
         </motion.div>
 
-        <!-- Group heading -->
-        <motion.h3 :variants="fadeUp">
-          {{ situation.title }}
-        </motion.h3>
+        <!-- Heading -->
+        <motion.h2 :variants="fadeUp">
+          Иногда важно остановиться
+          <span class="text-primary"> и услышать себя. </span>
+        </motion.h2>
 
-        <!-- Situations list -->
-        <ul class="flex flex-col">
-          <motion.li
-            v-for="item in situation.items"
-            :key="item"
-            :variants="fadeUp"
-            class="flex items-start gap-element-sm border-t border-primary/10 py-4 last:border-b sm:py-5"
+        <!-- Description -->
+        <motion.p :variants="fadeUp" class="max-w-lg">
+          Не всегда легко понять, в какой момент ситуация требует внимания.
+          Особенно когда происходящее постепенно становится привычной частью
+          жизни. Возможно, некоторые из этих переживаний вам знакомы.
+        </motion.p>
+
+        <!-- Editorial note -->
+        <motion.div
+          :variants="fadeUp"
+          class="border-l-2 border-primary/50 py-1 pl-5 sm:pl-6"
+        >
+          <p class="max-w-md font-heading font-medium italic text-foreground">
+            Не обязательно ждать, пока ситуация станет критической, чтобы
+            обратиться за поддержкой.
+          </p>
+        </motion.div>
+
+        <!-- CTA -->
+        <motion.div :variants="fadeUp">
+          <SharedButton
+            to="/contacts "
+            variant="link"
+            icon="tabler:arrow-up-right"
+            icon-class="size-4 icon-diagonal"
           >
-            <Icon
-              name="tabler:minus"
-              class="mt-1 size-5 shrink-0 text-primary"
-            />
+            Поговорить со специалистом
+          </SharedButton>
+        </motion.div>
+      </motion.div>
+
+      <!-- Right column -->
+      <div class="flex flex-col gap-element">
+        <motion.article
+          v-for="situation in situations"
+          :key="situation.id"
+          :variants="stagger(0.065)"
+          initial="hidden"
+          while-in-view="visible"
+          :in-view-options="motionViewport.early"
+          class="flex flex-col gap-element-sm"
+        >
+          <!-- Group index -->
+          <motion.div :variants="fadeUp" class="flex items-center gap-3">
+            <span class="text-sm font-medium tabular-nums text-primary">
+              {{ situation.index }}
+            </span>
 
             <span
-              class="text-sm leading-relaxed text-foreground/80 sm:text-base"
+              class="text-sm font-medium uppercase tracking-wider text-muted"
             >
-              {{ item }}
+              {{ situation.label }}
             </span>
-          </motion.li>
-        </ul>
-      </motion.article>
+          </motion.div>
+
+          <!-- Group heading -->
+          <motion.h3 :variants="fadeUp">
+            {{ situation.title }}
+          </motion.h3>
+
+          <!-- Situations list -->
+          <ul class="flex flex-col">
+            <motion.li
+              v-for="item in situation.items"
+              :key="item"
+              :variants="fadeUp"
+              class="flex items-start gap-element-sm border-t border-primary/10 py-4 last:border-b sm:py-5"
+            >
+              <Icon
+                name="tabler:minus"
+                class="mt-1 size-5 shrink-0 text-primary"
+              />
+
+              <span
+                class="text-sm leading-relaxed text-foreground/80 sm:text-base"
+              >
+                {{ item }}
+              </span>
+            </motion.li>
+          </ul>
+        </motion.article>
+      </div>
     </div>
 
     <!-- Disclaimer -->
@@ -145,7 +144,7 @@ const situations = [
       initial="hidden"
       while-in-view="visible"
       :in-view-options="motionViewport.early"
-      class="flex items-start gap-3 border-t border-primary/10 pt-6 lg:col-span-2"
+      class="flex items-start gap-3 border-t border-primary/10 pt-6"
     >
       <Icon
         name="tabler:info-circle"

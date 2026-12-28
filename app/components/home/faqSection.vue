@@ -100,41 +100,6 @@ const accordionTransition = computed(() =>
         Собрали ответы на вопросы, которые помогут лучше понять наш подход и
         формат работы.
       </motion.p>
-
-      <!-- Contact card -->
-      <motion.div
-        :variants="fadeUp"
-        class="flex w-full flex-col items-start gap-element-sm card"
-      >
-        <SharedIconBox name="tabler:message-circle" />
-
-        <h3 class="font-heading font-medium">Не нашли свой ответ?</h3>
-
-        <p class="max-w-sm text-sm">
-          Вы всегда можете задать нам свой вопрос и обсудить то, что важно
-          именно для вас.
-        </p>
-
-        <!-- WhatsApp -->
-        <SharedButton
-          v-if="contacts.whatsappRaw"
-          :href="`https://wa.me/${contacts.whatsappRaw}`"
-          variant="link"
-          icon="tabler:brand-whatsapp"
-          >Написать в Whatsapp</SharedButton
-        >
-
-        <!-- Contacts fallback -->
-        <SharedButton
-          v-else
-          to="/contacts"
-          variant="outline"
-          icon="tabler:arrow-right"
-          icon-class="icon-slide"
-        >
-          Связаться с нами
-        </SharedButton>
-      </motion.div>
     </motion.div>
 
     <!-- Right column -->
@@ -289,10 +254,7 @@ const accordionTransition = computed(() =>
 
       <!-- Additional note -->
       <div class="flex items-center gap-3">
-        <Icon
-          name="tabler:info-circle"
-          class="size-4 shrink-0 text-primary"
-        />
+        <Icon name="tabler:info-circle" class="size-4 shrink-0 text-primary" />
 
         <p class="max-w-xl text-xs">
           Ответы носят информационный характер и не заменяют индивидуальную

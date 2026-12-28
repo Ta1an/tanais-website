@@ -32,6 +32,10 @@
 
   --card-padding: clamp(1rem, 6%, 2rem);
   --card-padding-sm: clamp(0.75rem, 4%, 1.25rem);
+  --gap-content: clamp(2rem, 4vw, 5rem);
+  --gap-element: clamp(0.75rem, 1.5vw, 1.5rem);
+  --gap-element-sm: clamp(0.5rem, 1vw, 0.75rem);
+  --gap-card: clamp(1rem, 2vw, 2rem);
 }
 
 @theme {

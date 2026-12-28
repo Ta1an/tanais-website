@@ -1,21 +1,21 @@
 /* Расстояние между крупными блоками внутри секции */
 @utility gap-content {
-  gap: clamp(2rem, 4vw, 5rem);
+  gap: var(--gap-content);
 }
 
 /* Расстояние между заголовком, абзацем, кнопкой внутри блока */
 @utility gap-element {
-  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  gap: var(--gap-element);
 }
 
-/* Расстояние между карточками в сетке */
+/* Расстояние между карточками в сетке */ 
 @utility gap-card {
-  gap: clamp(1rem, 2vw, 2rem);
+  gap: var(--gap-card);
 }
 
 /* Расстояние в мелких блоках */
 @utility gap-element-sm {
-  gap: clamp(0.5rem, 1vw, 0.75rem);
+  gap: var(--gap-element-sm);
 }
 
 /* Отступы для карт */

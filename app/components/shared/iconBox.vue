@@ -1,21 +1,17 @@
 <script setup lang="ts">
-type IconSize = "h3" | "h4";
+type Props = {
+  name: string;
+  size?: "h3" | "h4";
+  variant?: "default" | "light";
+  hover?: boolean;
+  iconAnimation?: string;
+};
 
-type IconVariant = "default" | "light";
-
-withDefaults(
-  defineProps<{
-    name: string;
-    size?: IconSize;
-    variant?: IconVariant;
-    iconAnimation?: string;
-    hover?: boolean;
-  }>(),
-  {
-    size: "h3",
-    variant: "default",
-  },
-);
+const props = withDefaults(defineProps<Props>(), {
+  size: "h3",
+  variant: "default",
+  hover: false,
+});
 
 const sizes = {
   h3: {
@@ -30,8 +26,14 @@ const sizes = {
 };
 
 const variants = {
-  default: "bg-primary/10 text-primary",
-  light: "bg-white/8 border-white/10 text-white/80",
+  default: {
+    base: "bg-primary/10 text-primary border-transparent",
+    hover: "group-hover:bg-primary group-hover:text-white",
+  },
+  light: {
+    base: "bg-white/8 border-white/10 text-white/80",
+    hover: "group-hover:border-white/60 group-hover:bg-white/10",
+  },
 };
 </script>
 
@@ -39,22 +41,21 @@ const variants = {
   <div
     class="inline-flex shrink-0 items-center justify-center rounded-full shadow-sm border"
     :class="[
-      sizes[size].box,
-      variants[variant],
-
-      {
-        'transition duration-200 group-hover:bg-primary group-hover:text-white':
-          hover,
-      },
+      sizes[props.size].box,
+      variants[props.variant].base,
+      props.hover && [
+        variants[props.variant].hover,
+        'transition-colors duration-200',
+      ],
     ]"
   >
     <Icon
       :name="name"
       :class="[
-        sizes[size].icon,
-        iconAnimation,
+        sizes[props.size].icon,
+        props.iconAnimation,
         {
-          'transition duration-200': iconAnimation,
+          'transition duration-200': props.iconAnimation,
         },
       ]"
       aria-hidden="true"

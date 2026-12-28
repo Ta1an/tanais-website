@@ -26,7 +26,7 @@ const principles = [
 </script>
 
 <template>
-  <section id="philosophy" class="flex flex-col gap-content">
+  <section id="philosophy">
     <!-- Section heading -->
     <motion.div
       :variants="stagger(0.12)"
@@ -148,27 +148,6 @@ const principles = [
           {{ principle.description }}
         </p>
       </motion.article>
-    </motion.div>
-
-    <!-- Transition to approach -->
-    <motion.div
-      :variants="fadeUp"
-      initial="hidden"
-      while-in-view="visible"
-      :in-view-options="motionViewport.early"
-      class="flex flex-wrap items-center justify-between gap-element"
-    >
-      <p class="max-w-xl text-sm">
-        Эти принципы определяют то, как мы выстраиваем психологическую работу в
-        TANAIS.
-      </p>
-
-      <SharedButton
-        variant="link"
-        icon="tabler:arrow-down"
-        icon-class="icon-down"
-        >Наш подход</SharedButton
-      >
     </motion.div>
   </section>
 </template>
