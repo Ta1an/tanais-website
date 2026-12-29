@@ -1,0 +1,2 @@
+/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+.grid-template[data-v-e427bc49]{gap:var(--gap-element);grid-template-areas:"directions""about""contacts";display:grid}@media (width>=40rem){.grid-template[data-v-e427bc49]{gap:var(--gap-element);grid-template-areas:"directions about""directions contacts";display:grid}}@media (width>=64rem){.grid-template[data-v-e427bc49]{gap:var(--gap-element);grid-template-areas:"directions""about""contacts";display:grid}}
