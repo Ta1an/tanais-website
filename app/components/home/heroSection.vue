@@ -24,6 +24,7 @@ const centerFacts = [
     description: "Работа с учётом человека и его семьи",
   },
 ];
+const assetUrl = useAssetUrl();
 const { initial, animate } = useRevealMotion("mount");
 </script>
 
@@ -142,7 +143,7 @@ const { initial, animate } = useRevealMotion("mount");
         >
           <motion.img
             :variants="scaleOut"
-            src="/img/home/hero.jpg"
+            :src="assetUrl('/img/home/hero.jpg')"
             alt="Специалист TANAIS во время психологической консультации"
             format="webp"
             width="1600"
