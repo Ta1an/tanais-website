@@ -28,7 +28,7 @@ function formatNumber(value: number) {
 </script>
 
 <template>
-  <section id="team" class="flex scroll-mt-28 flex-col gap-content">
+  <section id="team">
     <!-- Section heading -->
     <motion.div
       :variants="stagger(0.1)"
@@ -190,7 +190,7 @@ function formatNumber(value: number) {
             Направление работы
           </span>
 
-          <p class="max-w-xl">
+          <p class="max-w-4xl">
             {{ activeSpecialist.description }}
           </p>
         </motion.div>

@@ -14,9 +14,8 @@ const formats = materialFilters.filter((filter) => filter.value !== "all");
     initial="hidden"
     while-in-view="visible"
     :in-view-options="motionViewport.early"
-    class="flex flex-col gap-content rounded-outer bg-primary/5 p-card"
+    class="flex flex-col gap-content"
   >
-    <!-- Main composition -->
     <div class="grid items-center gap-content lg:grid-cols-[0.85fr_1.15fr]">
       <!-- Illustration -->
       <motion.div
@@ -131,16 +130,9 @@ const formats = materialFilters.filter((filter) => filter.value !== "all");
       </motion.div>
 
       <!-- Content -->
-      <div class="flex min-w-0 flex-col items-start gap-element">
-        <motion.div
-          :variants="fadeUp"
-          class="flex items-center gap-2 rounded-full border border-primary/15 px-4 py-2"
-        >
-          <span class="size-2 rounded-full bg-primary" />
-
-          <span class="text-xs font-medium text-primary">
-            Раздел в разработке
-          </span>
+      <div class="flex flex-col items-start gap-element">
+        <motion.div :variants="fadeUp">
+          <SharedEyebrow text="Раздел в разработке" />
         </motion.div>
 
         <motion.h2 :variants="fadeUp">
@@ -160,15 +152,13 @@ const formats = materialFilters.filter((filter) => filter.value !== "all");
         </motion.p>
 
         <motion.div :variants="fadeUp">
-          <NuxtLink to="/directions" class="button button-outline group">
+          <SharedButton
+            variant="outline"
+            icon="tabler:arrow-up-right"
+            icon-class="icon-diagonal"
+          >
             Направления помощи
-
-            <Icon
-              name="tabler:arrow-up-right"
-              class="size-5 transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </NuxtLink>
+          </SharedButton>
         </motion.div>
       </div>
     </div>
@@ -188,11 +178,7 @@ const formats = materialFilters.filter((filter) => filter.value !== "all");
           :key="format.value"
           class="flex items-center gap-3"
         >
-          <div
-            class="flex size-11 shrink-0 items-center justify-center rounded-full border border-primary/15 text-primary"
-          >
-            <Icon :name="format.icon" class="size-5" aria-hidden="true" />
-          </div>
+          <SharedIconBox :name="format.icon" size="h4" />
 
           <span class="text-sm font-medium">
             {{ format.label }}

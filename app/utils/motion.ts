@@ -1,4 +1,3 @@
-
 import { stagger as motionStagger } from "motion-v";
 
 /* =========================================
@@ -6,18 +5,34 @@ import { stagger as motionStagger } from "motion-v";
    Calm · Subtle · Consistent
    ========================================= */
 
+function withReducedMotion<T extends { hidden: object; visible: object }>(
+  variants: T,
+) {
+  return {
+    ...variants,
+
+    reduced: {
+      ...variants.visible,
+
+      transition: {
+        duration: 0,
+        delay: 0,
+        delayChildren: 0,
+      },
+    },
+  };
+}
+
+export const containerVariants = withReducedMotion({
+  hidden: {},
+  visible: {},
+});
 // Easing
 export const motionEase = {
   smooth: [0.22, 1, 0.36, 1] as const,
-  soft: [0.25, 0.1, 0.25, 1] as const,
+  soft: [0.3, 0.27, 0.58, 1] as const,
+  reveal: [0.16, 1, 0.3, 1] as const,
   linear: "linear" as const,
-};
-
-// Durations (seconds)
-export const motionDuration = {
-  fast: 0.3,
-  normal: 0.6,
-  slow: 0.8,
 };
 
 // Viewport presets
@@ -43,122 +58,90 @@ export const motionViewport = {
   },
 };
 
-// Shared transitions
-export const motionTransition = {
-  fast: {
-    duration: motionDuration.fast,
-    ease: motionEase.smooth,
-  },
-
-  normal: {
-    duration: motionDuration.normal,
-    ease: motionEase.smooth,
-  },
-
-  slow: {
-    duration: motionDuration.slow,
-    ease: motionEase.soft,
-  },
-};
-
 /* =========================================
    Reveal Variants
    ========================================= */
 
-// Opacity only
-export const fade = {
-  hidden: {
-    opacity: 0,
-  },
-
-  visible: {
-    opacity: 1,
-  },
-};
-
 // Subtle upward reveal
-export const fadeUp = {
+export const fadeUp = withReducedMotion({
   hidden: {
+    filter: "blur(4px)",
     opacity: 0,
-    y: 12,
+    y: 50,
   },
 
   visible: {
+    filter: "blur(0px)",
     opacity: 1,
     y: 0,
+    transition: {
+      duration: 0.9,
+      ease: motionEase.smooth,
+    },
   },
-};
+});
 
-// Subtle downward reveal
-export const fadeDown = {
+// Text Reveal
+export const textReveal = withReducedMotion({
   hidden: {
-    opacity: 0,
-    y: -12,
+    y: "110%",
   },
 
   visible: {
-    opacity: 1,
-    y: 0,
+    y: "0%",
+    transition: {
+      duration: 1.2,
+      ease: motionEase.reveal,
+    },
   },
-};
+});
 
-// From right to left
-export const fadeLeft = {
+// Image Reveal
+export const imageReveal = withReducedMotion({
   hidden: {
-    opacity: 0,
-    x: 12,
+    clipPath: "inset(100% 0% 0% 0%)",
   },
 
   visible: {
-    opacity: 1,
-    x: 0,
+    clipPath: "inset(0% 0% 0% 0%)",
+    transition: {
+      duration: 1,
+      ease: motionEase.smooth,
+    },
   },
-};
+});
 
-// From left to right
-export const fadeRight = {
+// Scale Out
+export const scaleOut = withReducedMotion({
   hidden: {
-    opacity: 0,
-    x: -12,
+    filter: "blur(16px)",
+    scale: 1.15,
   },
 
   visible: {
-    opacity: 1,
-    x: 0,
-  },
-};
-
-// Minimal scale reveal
-export const fadeScale = {
-  hidden: {
-    opacity: 0,
-    scale: 0.99,
-  },
-
-  visible: {
-    opacity: 1,
+    filter: "blur(0px)",
     scale: 1,
+    transition: {
+      duration: 1.7,
+      ease: motionEase.smooth,
+    },
   },
-};
+});
 
 /* =========================================
    Stagger
    ========================================= */
 
-export function stagger(
-  staggerChildren = 0.07,
-  delayChildren = 0,
-) {
-  return {
+export function stagger(staggerChildren = 0.07, delayChildren = 0) {
+  return withReducedMotion({
     hidden: {},
 
     visible: {
       transition: {
-        delayChildren: motionStagger(
-          staggerChildren,
-          { startDelay: delayChildren },
-        ),
+        delayChildren: motionStagger(staggerChildren, {
+          startDelay: delayChildren,
+        }),
       },
     },
-  };
+  });
 }

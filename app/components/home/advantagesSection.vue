@@ -4,10 +4,7 @@ import { fadeUp, stagger, motionViewport } from "~/utils/motion";
 </script>
 
 <template>
-  <section
-    id="advantages"
-    class="relative isolate flex flex-col gap-content overflow-hidden bg-secondary"
-  >
+  <section id="advantages" class="bg-secondary">
     <!-- Section heading -->
     <motion.div
       :variants="stagger(0.1)"

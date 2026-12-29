@@ -3,13 +3,7 @@ import { motion } from "motion-v";
 
 import Eyebrow from "../shared/eyebrow.vue";
 
-import {
-  fadeLeft,
-  fadeRight,
-  fadeUp,
-  motionViewport,
-  stagger,
-} from "~/utils/motion";
+import { fadeUp, motionViewport, stagger } from "~/utils/motion";
 </script>
 
 <template>
@@ -26,7 +20,7 @@ import {
     </motion.div>
 
     <!-- Heading -->
-    <motion.h2 :variants="fadeRight">
+    <motion.h2>
       Не место,
 
       <span class="gradient-text block"> где дают готовые ответы. </span>
@@ -49,10 +43,7 @@ import {
     </motion.div>
 
     <!-- Accent -->
-    <motion.div
-      class="card border-primary/15 bg-primary/10"
-      :variants="fadeLeft"
-    >
+    <motion.div class="card border-primary/15 bg-primary/10">
       <p>
         Наша задача — не объяснить человеку, каким он должен стать, а помочь
         увидеть,

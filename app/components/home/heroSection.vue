@@ -1,7 +1,14 @@
 <script setup lang="ts">
 import { motion } from "motion-v";
-import Eyebrow from "../shared/eyebrow.vue";
-import { fadeUp, stagger } from "~/utils/motion";
+
+import {
+  fadeUp,
+  stagger,
+  textReveal,
+  imageReveal,
+  scaleOut,
+  containerVariants,
+} from "~/utils/motion";
 
 const centerFacts = [
   {
@@ -17,95 +24,124 @@ const centerFacts = [
     description: "Работа с учётом человека и его семьи",
   },
 ];
+const { initial, animate } = useRevealMotion("mount");
 </script>
 
 <template>
-  <section id="home" class="pt-section">
-    <div
-      class="grid grid-cols-1 items-center gap-content lg:grid-cols-[1.1fr_0.9fr]"
-    >
-      <motion.div
-        :variants="stagger(0.12, 0.08)"
-        initial="hidden"
-        animate="visible"
-        class="flex flex-col items-start gap-element"
-      >
-        <!-- Eyebrow -->
-        <motion.div :variants="fadeUp">
-          <Eyebrow text="Психологическая помощь · Алматы" />
-        </motion.div>
+  <motion.section
+    :variants="containerVariants"
+    :initial="initial"
+    :animate="animate"
+    id="home"
+    class="pt-section"
+  >
+    <div class="grid grid-cols-1 items-center lg:grid-cols-[1.1fr_0.9fr]">
+      <div class="flex flex-col items-start gap-element">
+        <motion.div
+          :variants="stagger(0, 0.3)"
+          class="flex flex-col items-start gap-element"
+        >
+          <!-- Eyebrow -->
+          <motion.div :variants="fadeUp">
+            <SharedEyebrow text="Психологическая помощь · Алматы" />
+          </motion.div>
 
-        <!-- Heading -->
-        <motion.h1 :variants="fadeUp">
-          Путь к изменениям начинается
-          <span class="text-primary"> с понимания. </span>
-        </motion.h1>
+          <!-- Heading -->
+          <motion.h1 :variants="stagger(0.3)">
+            <span class="block overflow-hidden">
+              <motion.span :variants="textReveal" class="block">
+                Путь к изменениям начинается
+              </motion.span>
+            </span>
+
+            <span class="block overflow-hidden">
+              <motion.span :variants="textReveal" class="block text-primary">
+                с понимания.
+              </motion.span>
+            </span>
+          </motion.h1>
+        </motion.div>
 
         <!-- Description -->
-        <motion.p :variants="fadeUp" class="max-w-2xl">
-          Помогаем людям с игровой зависимостью, созависимостью и их близким
-          разобраться в происходящем, восстановить опору и определить дальнейшие
-          шаги.
-        </motion.p>
-
-        <!-- Actions -->
         <motion.div
-          :variants="fadeUp"
-          class="flex w-full flex-wrap items-center gap-element-sm"
+          :variants="stagger(0.2, 0.8)"
+          class="flex w-full flex-col items-start gap-element"
         >
-          <SharedButton
-            to="/contacts"
-            icon="tabler:arrow-up-right"
-            icon-class="icon-diagonal"
+          <motion.p :variants="fadeUp" class="max-w-2xl">
+            Помогаем людям с игровой зависимостью, созависимостью и их близким
+            разобраться в происходящем, восстановить опору и определить
+            дальнейшие шаги.
+          </motion.p>
+
+          <!-- Actions -->
+          <motion.div
+            :variants="stagger(0.2, 0)"
+            class="flex w-full flex-wrap items-center gap-element-sm"
           >
-            Обсудить ситуацию
-          </SharedButton>
-          <SharedButton
-            to="/directions"
-            variant="outline"
-            icon="tabler:arrow-right"
-            icon-class="icon-slide"
+            <motion.div :variants="fadeUp">
+              <SharedButton
+                to="/contacts"
+                icon="tabler:arrow-up-right"
+                icon-class="icon-diagonal"
+              >
+                Обсудить ситуацию
+              </SharedButton>
+            </motion.div>
+            <motion.div :variants="fadeUp">
+              <SharedButton
+                to="/directions"
+                variant="outline"
+                icon="tabler:arrow-right"
+                icon-class="icon-slide"
+              >
+                Посмотреть направления
+              </SharedButton>
+            </motion.div>
+          </motion.div>
+
+          <!-- Trust indicators -->
+          <motion.div
+            :variants="stagger(0.2, 0)"
+            class="flex flex-wrap items-center gap-element-sm"
           >
-            Посмотреть направления
-          </SharedButton>
+            <motion.div
+              :variants="fadeUp"
+              class="flex items-center gap-1 text-sm text-muted"
+            >
+              <Icon
+                name="tabler:shield-check"
+                class="size-4 shrink-0 text-primary"
+              />
+
+              Конфиденциально
+            </motion.div>
+
+            <motion.div
+              :variants="fadeUp"
+              class="flex items-center gap-1 text-sm text-muted"
+            >
+              <Icon
+                name="tabler:heart-handshake"
+                class="size-4 shrink-0 text-primary"
+              />
+
+              Без осуждения
+            </motion.div>
+          </motion.div>
         </motion.div>
-
-        <!-- Trust indicators -->
-        <motion.div
-          :variants="fadeUp"
-          class="flex flex-wrap items-center gap-element-sm"
-        >
-          <div class="flex items-center gap-1 text-sm text-muted">
-            <Icon
-              name="tabler:shield-check"
-              class="size-4 shrink-0 text-primary"
-            />
-
-            Конфиденциально
-          </div>
-
-          <div class="flex items-center gap-1 text-sm text-muted">
-            <Icon
-              name="tabler:heart-handshake"
-              class="size-4 shrink-0 text-primary"
-            />
-
-            Без осуждения
-          </div>
-        </motion.div>
-      </motion.div>
+      </div>
 
       <!-- Visual -->
       <motion.figure
-        :variants="fadeUp"
-        initial="hidden"
-        animate="visible"
+        :variants="stagger(0.2)"
         class="flex min-w-0 flex-col gap-element-sm"
       >
-        <div
+        <motion.div
+          :variants="imageReveal"
           class="aspect-4/3 overflow-hidden rounded-outer lg:aspect-square shadow-md"
         >
-          <img
+          <motion.img
+            :variants="scaleOut"
             src="/img/home/hero.jpg"
             alt="Специалист TANAIS во время психологической консультации"
             format="webp"
@@ -117,10 +153,11 @@ const centerFacts = [
             fetchpriority="high"
             class="size-full object-cover"
           />
-        </div>
+        </motion.div>
 
         <!-- Editorial caption -->
-        <figcaption
+        <motion.figcaption
+          :variants="fadeUp"
           class="flex flex-wrap items-center justify-between gap-2 text-xs text-muted"
         >
           <span class="flex items-center gap-2">
@@ -130,15 +167,13 @@ const centerFacts = [
           </span>
 
           <span>Алматы, Казахстан</span>
-        </figcaption>
+        </motion.figcaption>
       </motion.figure>
     </div>
 
     <!-- Center facts -->
     <motion.div
       :variants="stagger(0.1, 0)"
-      initial="hidden"
-      animate="visible"
       class="grid grid-cols-1 gap-card sm:border-y border-y-0 border-border sm:grid-cols-3 py-8"
     >
       <motion.div
@@ -166,5 +201,5 @@ const centerFacts = [
         </div>
       </motion.div>
     </motion.div>
-  </section>
+  </motion.section>
 </template>

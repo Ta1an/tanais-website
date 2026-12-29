@@ -30,17 +30,23 @@ const situations = [
     ],
   },
 ];
+
+const { initial, animate, whileInView } = useRevealMotion();
 </script>
 
 <template>
-  <section id="recognition" class="bg-surface">
+  <motion.section
+    id="recognition"
+    :variants="containerVariants"
+    :initial="initial"
+    :animate="animate"
+    :while-in-view="whileInView"
+    class="bg-surface"
+  >
     <div class="grid items-start gap-content lg:grid-cols-[0.9fr_1.1fr]">
       <!-- Left column -->
       <motion.div
-        :variants="stagger(0.1)"
-        initial="hidden"
-        while-in-view="visible"
-        :in-view-options="motionViewport.medium"
+        :variants="stagger(0.2)"
         class="flex flex-col items-start gap-element"
       >
         <!-- Eyebrow -->
@@ -75,7 +81,7 @@ const situations = [
         <!-- CTA -->
         <motion.div :variants="fadeUp">
           <SharedButton
-            to="/contacts "
+            to="/contacts"
             variant="link"
             icon="tabler:arrow-up-right"
             icon-class="size-4 icon-diagonal"
@@ -90,10 +96,7 @@ const situations = [
         <motion.article
           v-for="situation in situations"
           :key="situation.id"
-          :variants="stagger(0.065)"
-          initial="hidden"
-          while-in-view="visible"
-          :in-view-options="motionViewport.early"
+          :variants="stagger(0.2, 0.6)"
           class="flex flex-col gap-element-sm"
         >
           <!-- Group index -->
@@ -115,11 +118,10 @@ const situations = [
           </motion.h3>
 
           <!-- Situations list -->
-          <ul class="flex flex-col">
-            <motion.li
+          <motion.ul class="flex flex-col" :variants="fadeUp">
+            <li
               v-for="item in situation.items"
               :key="item"
-              :variants="fadeUp"
               class="flex items-start gap-element-sm border-t border-primary/10 py-4 last:border-b sm:py-5"
             >
               <Icon
@@ -132,8 +134,8 @@ const situations = [
               >
                 {{ item }}
               </span>
-            </motion.li>
-          </ul>
+            </li>
+          </motion.ul>
         </motion.article>
       </div>
     </div>
@@ -141,9 +143,6 @@ const situations = [
     <!-- Disclaimer -->
     <motion.div
       :variants="fadeUp"
-      initial="hidden"
-      while-in-view="visible"
-      :in-view-options="motionViewport.early"
       class="flex items-start gap-3 border-t border-primary/10 pt-6"
     >
       <Icon
@@ -157,5 +156,5 @@ const situations = [
         человека.
       </p>
     </motion.div>
-  </section>
+  </motion.section>
 </template>

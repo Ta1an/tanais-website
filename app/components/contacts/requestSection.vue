@@ -2,8 +2,6 @@
 import { reactive } from "vue";
 import { motion } from "motion-v";
 
-import Eyebrow from "~/components/shared/eyebrow.vue";
-
 import { fadeUp, stagger, motionViewport } from "~/utils/motion";
 
 import { contactLinks } from "~/data/contacts";
@@ -25,7 +23,7 @@ const topics = [
 ];
 
 const fieldClass =
-  "w-full min-w-0 rounded-2xl border border-border bg-bg px-4 py-3.5 text-foreground outline-none transition-colors duration-300 placeholder:text-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/10";
+  "w-full rounded-2xl border border-border/40 bg-bg px-4 py-3.5 text-foreground outline-none placeholder:text-white/70 transition-colors duration-300 focus:border-white focus:ring-2 focus:ring-white/40";
 
 function sendToWhatsApp() {
   const name = form.name.trim();
@@ -57,7 +55,7 @@ function sendToWhatsApp() {
 <template>
   <section
     id="contact-form"
-    class="grid scroll-mt-32 items-start gap-content lg:grid-cols-[1.15fr_0.85fr]"
+    class="grid bg-secondary text-white items-start lg:grid-cols-[1.15fr_0.85fr]"
   >
     <!-- Request form -->
     <motion.div
@@ -65,26 +63,26 @@ function sendToWhatsApp() {
       initial="hidden"
       while-in-view="visible"
       :in-view-options="motionViewport.early"
-      class="flex min-w-0 flex-col gap-content"
+      class="flex flex-col gap-content"
     >
       <!-- Heading -->
       <div class="flex flex-col items-start gap-element">
         <motion.div :variants="fadeUp">
-          <Eyebrow text="Первое сообщение" />
+          <SharedEyebrow text="Первое сообщение" variant="light" />
         </motion.div>
 
-        <motion.h2 :variants="fadeUp">
+        <motion.h2 class="text-white" :variants="fadeUp">
           Давайте
 
-          <span class="italic text-primary"> познакомимся. </span>
+          <span class="italic text-white/80"> познакомимся. </span>
         </motion.h2>
 
-        <motion.p :variants="fadeUp" class="max-w-xl">
+        <motion.p class="text-white/70 max-w-xl" :variants="fadeUp">
           Здесь можно подготовить первое сообщение. Заполните только те поля,
           которыми вам комфортно поделиться.
         </motion.p>
 
-        <motion.span :variants="fadeUp" class="text-xs text-muted">
+        <motion.span :variants="fadeUp" class="text-xs text-white/70">
           Все поля необязательны.
         </motion.span>
       </div>
@@ -108,7 +106,7 @@ function sendToWhatsApp() {
         <!-- Topic selection -->
         <motion.fieldset
           :variants="fadeUp"
-          class="flex min-w-0 flex-col gap-element-sm"
+          class="flex flex-col gap-element-sm"
         >
           <legend class="mb-3 text-sm font-medium">Тема обращения</legend>
 
@@ -125,20 +123,19 @@ function sendToWhatsApp() {
                 :value="topic"
                 class="peer sr-only"
               />
-
               <span
-                class="flex h-full items-center gap-3 rounded-2xl border border-border bg-bg px-4 py-4 text-sm transition-colors duration-300 hover:border-primary/30 peer-checked:border-primary/40 peer-checked:bg-primary/5 peer-checked:text-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-primary"
+                class="flex h-full items-center gap-3 rounded-2xl border border-white/30 bg-bg px-4 py-4 text-sm transition-colors duration-300 hover:border-white/50 peer-checked:border-white peer-checked:bg-white/5 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-white"
               >
                 <span
                   class="flex size-5 shrink-0 items-center justify-center rounded-full border"
                   :class="
-                    form.topic === topic ? 'border-primary' : 'border-border'
+                    form.topic === topic ? 'border-white' : 'border-white/30'
                   "
                   aria-hidden="true"
                 >
                   <span
                     v-if="form.topic === topic"
-                    class="size-2.5 rounded-full bg-primary"
+                    class="size-2.5 rounded-full bg-white"
                   />
                 </span>
 
@@ -150,7 +147,7 @@ function sendToWhatsApp() {
           <button
             v-if="form.topic"
             type="button"
-            class="w-fit text-xs text-primary underline-offset-4 hover:underline"
+            class="w-fit text-xs text-white underline-offset-4 hover:underline"
             @click="form.topic = ''"
           >
             Сбросить выбор
@@ -173,7 +170,7 @@ function sendToWhatsApp() {
 
           <span
             id="message-note"
-            class="flex flex-wrap items-start justify-between gap-2 text-xs text-muted"
+            class="flex flex-wrap items-start justify-between gap-2 text-xs text-white/70"
           >
             <span> Без медицинских документов и личных подробностей. </span>
 
@@ -182,19 +179,14 @@ function sendToWhatsApp() {
         </motion.label>
 
         <!-- Submit -->
-        <motion.button
+        <SharedButton
           :variants="fadeUp"
+          icon="tabler:brand-whatsapp"
+          variant="light"
           type="submit"
-          class="button button-primary group w-full"
         >
           Продолжить в WhatsApp
-
-          <Icon
-            name="tabler:brand-whatsapp"
-            class="size-6 shrink-0"
-            aria-hidden="true"
-          />
-        </motion.button>
+        </SharedButton>
 
         <!-- Privacy and submission explanation -->
         <motion.div :variants="fadeUp" class="flex items-start gap-3">
@@ -204,7 +196,7 @@ function sendToWhatsApp() {
             aria-hidden="true"
           />
 
-          <p class="text-xs">
+          <p class="text-xs text-white/70">
             Введённые данные будут переданы в WhatsApp через ссылку с
             подготовленным сообщением. Перед отправкой вы сможете проверить и
             отредактировать его. Для обсуждения личных обстоятельств лучше
@@ -220,7 +212,6 @@ function sendToWhatsApp() {
       initial="hidden"
       while-in-view="visible"
       :in-view-options="motionViewport.early"
-      class="min-w-0"
     >
       <ContactsInfoPanel />
     </motion.div>

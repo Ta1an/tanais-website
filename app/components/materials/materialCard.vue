@@ -32,8 +32,8 @@ const type = computed(() => materialTypes[props.material.type]);
         class="relative overflow-hidden"
         :class="
           featured
-            ? 'aspect-[16/10] bg-white/5 lg:aspect-auto lg:min-h-80'
-            : 'aspect-[4/3] bg-primary/5'
+            ? 'aspect-16/10 bg-white/5 lg:aspect-auto lg:min-h-80'
+            : 'aspect-4/3 bg-primary/5'
         "
       >
         <img

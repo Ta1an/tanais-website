@@ -1,4 +1,3 @@
-
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
@@ -20,6 +19,19 @@ export default defineNuxtPlugin(() => {
   import.meta.hot?.dispose(() => {
     lenis.destroy();
   });
+
+  const route = useRoute();
+
+  watch(
+    () => route.path,
+    () => {
+      lenis.scrollTo(0, {
+        immediate: true,
+        force: true,
+      });
+    },
+    { flush: "post" },
+  );
 
   return {
     provide: {

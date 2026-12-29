@@ -21,7 +21,7 @@ const questions = [
     initial="hidden"
     while-in-view="visible"
     :in-view-options="motionViewport.early"
-    class="grid scroll-mt-32 items-center gap-content lg:grid-cols-[1.1fr_0.9fr]"
+    class="grid items-center lg:grid-cols-[1.1fr_0.9fr]"
   >
     <!-- Content -->
     <motion.div
@@ -32,7 +32,6 @@ const questions = [
 
       <h2>
         Близким тоже
-
         <span class="block italic text-primary"> нужна поддержка. </span>
       </h2>
 

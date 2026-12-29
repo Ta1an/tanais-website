@@ -25,7 +25,7 @@ function getNumber(item: InfoItem | StepItem, index: number) {
 <template>
   <section
     :id="variant"
-    class="grid items-start gap-content scroll-mt-32"
+    class="grid items-start"
     :class="{
       'lg:grid-cols-[0.85fr_1.15fr]':
         variant === 'mechanisms' || variant === 'work',
@@ -37,7 +37,7 @@ function getNumber(item: InfoItem | StepItem, index: number) {
       initial="hidden"
       while-in-view="visible"
       :in-view-options="motionViewport.early"
-      class="flex min-w-0 flex-col items-start gap-element"
+      class="flex flex-col items-start gap-element"
       :class="{ 'max-w-3xl': variant === 'situations' }"
     >
       <motion.div :variants="fadeUp">
@@ -59,7 +59,7 @@ function getNumber(item: InfoItem | StepItem, index: number) {
 
     <!-- Content layout -->
     <div
-      class="grid min-w-0"
+      class="grid"
       :class="{
         'gap-card md:grid-cols-2 xl:grid-cols-3': variant === 'situations',
 
@@ -75,12 +75,10 @@ function getNumber(item: InfoItem | StepItem, index: number) {
         initial="hidden"
         while-in-view="visible"
         :in-view-options="motionViewport.early"
-        class="min-w-0"
         :class="{
-          'flex flex-col gap-element rounded-outer border border-border bg-neutral p-card':
-            variant === 'situations',
+          'flex flex-col gap-element card': variant === 'situations',
 
-          'grid grid-cols-[auto_minmax(0,1fr)] items-start gap-element border-b border-border py-6 lg:py-8':
+          'grid grid-cols-[auto_minmax(0,1fr)] items-start gap-element border-b border-border py-6':
             variant === 'mechanisms',
 
           'relative grid grid-cols-[auto_minmax(0,1fr)] items-start gap-element':
@@ -88,28 +86,10 @@ function getNumber(item: InfoItem | StepItem, index: number) {
         }"
       >
         <!-- Situation icon -->
-        <div
-          v-if="variant === 'situations'"
-          class="flex items-center justify-between gap-3"
-        >
-          <div
-            class="flex size-14 items-center justify-center rounded-full bg-primary/5 text-primary"
-          >
-            <Icon :name="item.icon" class="size-7" aria-hidden="true" />
-          </div>
-
-          <span class="text-xs tabular-nums text-primary/60">
-            {{ getNumber(item, index) }} /
-          </span>
-        </div>
+        <SharedIconBox v-if="variant === 'situations'" :name="item.icon" />
 
         <!-- Mechanism icon -->
-        <div
-          v-else-if="variant === 'mechanisms'"
-          class="flex size-12 items-center justify-center rounded-full bg-primary/5 text-primary"
-        >
-          <Icon :name="item.icon" class="size-6" aria-hidden="true" />
-        </div>
+        <SharedIconBox v-else-if="variant === 'mechanisms'" :name="item.icon" />
 
         <!-- Work step -->
         <div v-else class="relative flex h-full flex-col items-center">
@@ -121,14 +101,14 @@ function getNumber(item: InfoItem | StepItem, index: number) {
 
           <span
             v-if="index < section.items.length - 1"
-            class="absolute left-1/2 top-12 bottom-0 w-px bg-primary/20"
+            class="absolute left-1/2 top-12 -bottom-6 w-px bg-primary/20"
             aria-hidden="true"
           />
         </div>
 
         <!-- Content -->
         <div
-          class="flex min-w-0 flex-col items-start gap-element-sm"
+          class="flex flex-col items-start gap-element-sm"
           :class="{ 'pb-6': variant === 'work' }"
         >
           <span
@@ -138,9 +118,9 @@ function getNumber(item: InfoItem | StepItem, index: number) {
             Этап {{ getNumber(item, index) }}
           </span>
 
-          <h3 class="font-heading text-xl font-medium sm:text-2xl">
+          <h4>
             {{ item.title }}
-          </h3>
+          </h4>
 
           <p class="max-w-xl">
             {{ item.text }}

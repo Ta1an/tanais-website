@@ -123,16 +123,23 @@ onBeforeUnmount(() => {
     window.cancelAnimationFrame(frameId);
   }
 });
+
+const { initial, animate, whileInView } = useRevealMotion();
 </script>
 
 <template>
-  <section id="process" class="bg-surface">
+  <motion.section
+    :variants="containerVariants"
+    :initial="initial"
+    :animate="animate"
+    :while-in-view="whileInView"
+    :in-view-options="motionViewport.default"
+    id="process"
+    class="bg-surface"
+  >
     <!-- Section heading -->
     <motion.div
-      :variants="stagger(0.1)"
-      initial="hidden"
-      while-in-view="visible"
-      :in-view-options="motionViewport.medium"
+      :variants="stagger(0.2)"
       class="grid items-end gap-element lg:grid-cols-[1.2fr_0.8fr]"
     >
       <div class="flex flex-col items-start gap-element">
@@ -154,9 +161,15 @@ onBeforeUnmount(() => {
     </motion.div>
 
     <!-- Main composition -->
-    <div class="grid items-start gap-content lg:grid-cols-[0.95fr_1.05fr]">
+    <motion.div
+      :variants="stagger(0.2, 0.4)"
+      class="grid items-start gap-content lg:grid-cols-[0.95fr_1.05fr]"
+    >
       <!-- Sticky visual: desktop -->
-      <div class="hidden flex-col gap-element-sm lg:sticky lg:top-28 lg:flex">
+      <motion.div
+        :variants="fadeUp"
+        class="hidden flex-col gap-element-sm lg:sticky lg:top-28 lg:flex"
+      >
         <!-- Image container -->
         <div
           class="relative aspect-4/5 max-h-[65dvh] overflow-hidden rounded-outer bg-neutral shadow-md"
@@ -198,7 +211,7 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- Progress indicator -->
-        <div class="flex gap-2" aria-hidden="true">
+        <div :variants="fadeUp" class="flex gap-2" aria-hidden="true">
           <div
             v-for="(step, index) in steps"
             :key="step.id"
@@ -219,11 +232,12 @@ onBeforeUnmount(() => {
             {{ steps[activeStep]?.index }} / 04
           </span>
         </div>
-      </div>
+      </motion.div>
 
       <!-- Timeline -->
       <ol ref="timelineRef" class="flex flex-col">
-        <li
+        <motion.li
+          :variants="stagger(0.05)"
           v-for="(step, index) in steps"
           :key="step.id"
           :data-process-step="index"
@@ -232,7 +246,8 @@ onBeforeUnmount(() => {
           <!-- Timeline track -->
           <div class="relative flex justify-center">
             <!-- Connecting line -->
-            <div
+            <motion.div
+              :variants="fadeUp"
               v-if="index < steps.length - 1"
               class="absolute bottom-0 top-0 w-px bg-border"
             >
@@ -240,10 +255,11 @@ onBeforeUnmount(() => {
                 class="size-full origin-top bg-primary transition-transform duration-700 motion-reduce:transition-none"
                 :class="activeStep > index ? 'scale-y-100' : 'scale-y-0'"
               />
-            </div>
+            </motion.div>
 
             <!-- Step number -->
-            <div
+            <motion.div
+              :variants="fadeUp"
               class="relative z-2 flex size-11 shrink-0 items-center justify-center rounded-full border font-heading text-sm font-medium transition-colors duration-500 sm:size-12 lg:size-14 shadow-sm"
               :class="
                 activeStep >= index
@@ -252,15 +268,12 @@ onBeforeUnmount(() => {
               "
             >
               {{ step.index }}
-            </div>
+            </motion.div>
           </div>
 
           <!-- Step content -->
           <motion.div
             :variants="stagger(0.08)"
-            initial="hidden"
-            while-in-view="visible"
-            :in-view-options="motionViewport.early"
             class="flex flex-col items-start gap-element pb-12 sm:pb-16 lg:min-h-80 lg:pb-20"
             :class="index === steps.length - 1 && 'lg:pb-0'"
           >
@@ -314,8 +327,8 @@ onBeforeUnmount(() => {
               </li>
             </motion.ul>
           </motion.div>
-        </li>
+        </motion.li>
       </ol>
-    </div>
-  </section>
+    </motion.div>
+  </motion.section>
 </template>

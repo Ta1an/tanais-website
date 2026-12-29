@@ -2,7 +2,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
-  devtools: { enabled: true },
+  devtools: { enabled: false },
 
   vite: {
     plugins: [tailwindcss()],
@@ -90,7 +90,9 @@ export default defineNuxtConfig({
   icon: {
     mode: "css",
     cssLayer: "base",
-    provider: "none",
+    serverBundle: {
+      collections: ["tabler"],
+    },
 
     clientBundle: {
       scan: true,

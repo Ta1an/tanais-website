@@ -1,13 +1,11 @@
 <script setup lang="ts">
 import { motion } from "motion-v";
 
-import { fadeUp, fadeScale, stagger } from "~/utils/motion";
+import { fadeUp, stagger } from "~/utils/motion";
 </script>
 
 <template>
-  <section
-    class="pt-section grid items-center gap-content lg:grid-cols-[1.2fr_0.8fr]"
-  >
+  <section class="pt-section grid items-center lg:grid-cols-[1.2fr_0.8fr]">
     <!-- Content -->
     <motion.div
       :variants="stagger(0.12, 0.1)"
@@ -62,7 +60,6 @@ import { fadeUp, fadeScale, stagger } from "~/utils/motion";
 
     <!-- Abstract visual -->
     <motion.figure
-      :variants="fadeScale"
       class="mx-auto flex w-full max-w-100 flex-col items-center gap-element-sm"
     >
       <svg

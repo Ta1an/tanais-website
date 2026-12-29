@@ -58,7 +58,7 @@ function trackContactMethod(id: string) {
 </script>
 
 <template>
-  <section id="contact-methods" class="flex scroll-mt-32 flex-col gap-content">
+  <section id="contact-methods">
     <!-- Heading -->
     <motion.div
       :variants="stagger(0.1)"
@@ -100,37 +100,29 @@ function trackContactMethod(id: string) {
         :target="method.external ? '_blank' : undefined"
         :rel="method.external ? 'noopener noreferrer' : undefined"
         :variants="fadeUp"
-        class="group flex h-full min-w-0 flex-col gap-element rounded-outer border p-card transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+        class="group flex flex-col gap-element card transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         :class="
           method.featured
-            ? 'border-surface-dark bg-surface-dark text-white md:col-span-2 lg:col-span-1'
-            : 'border-border bg-neutral hover:border-primary/30'
+            ? 'bg-secondary text-white md:col-span-2 lg:col-span-1'
+            : ''
         "
         @click="trackContactMethod(method.id)"
       >
         <!-- Icon and arrow -->
         <div class="flex items-center justify-between gap-4">
-          <div
-            class="flex size-14 items-center justify-center rounded-full border"
-            :class="
-              method.featured
-                ? 'border-white/20 text-white'
-                : 'border-primary/15 bg-primary/5 text-primary'
-            "
-          >
-            <Icon :name="method.icon" class="size-7" aria-hidden="true" />
-          </div>
-
-          <Icon
+          <SharedIconBox
+            :name="method.icon"
+            :variant="method.featured ? 'light' : 'default'"
+          />
+          <SharedIconBox
             name="tabler:arrow-up-right"
-            class="size-6 shrink-0 transition-transform duration-300 motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:translate-x-1"
-            :class="method.featured ? 'text-white/70' : 'text-primary'"
-            aria-hidden="true"
+            :variant="method.featured ? 'light' : 'default'"
+            hover
           />
         </div>
 
         <!-- Content -->
-        <div class="flex min-w-0 flex-col gap-element-sm">
+        <div class="flex flex-col gap-element-sm">
           <span
             class="text-xs font-medium uppercase tracking-wider"
             :class="method.featured ? 'text-white/60' : 'text-primary'"
@@ -138,12 +130,9 @@ function trackContactMethod(id: string) {
             {{ method.title }}
           </span>
 
-          <h3
-            class="break-words font-heading text-xl font-medium sm:text-2xl"
-            :class="method.featured ? 'text-white' : ''"
-          >
+          <h4 :class="method.featured ? 'text-white' : ''">
             {{ method.value }}
-          </h3>
+          </h4>
 
           <p class="text-sm" :class="method.featured ? 'text-white/75' : ''">
             {{ method.text }}

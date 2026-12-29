@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { motion } from "motion-v";
 
-import Eyebrow from "../shared/eyebrow.vue";
-
 import { fadeUp, stagger, motionViewport } from "~/utils/motion";
 
 const situations = [
@@ -50,7 +48,7 @@ const situations = [
       class="flex min-w-0 flex-col items-start gap-element"
     >
       <motion.div :variants="fadeUp">
-        <Eyebrow text="Помогаем сориентироваться" />
+        <SharedEyebrow text="Помогаем сориентироваться" />
       </motion.div>
 
       <motion.h2 :variants="fadeUp">

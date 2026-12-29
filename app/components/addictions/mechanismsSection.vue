@@ -30,7 +30,7 @@ const mechanisms = [
 <template>
   <section
     id="mechanisms"
-    class="grid scroll-mt-32 items-start gap-content lg:grid-cols-[0.9fr_1.1fr] bg-surface"
+    class="grid items-start lg:grid-cols-[0.9fr_1.1fr] bg-surface"
   >
     <!-- Sticky introduction -->
     <motion.div

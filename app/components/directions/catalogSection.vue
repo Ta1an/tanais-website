@@ -37,7 +37,7 @@ const directions = [
 </script>
 
 <template>
-  <section id="directions-catalog" class="flex flex-col gap-content">
+  <section id="directions-catalog">
     <!-- Section heading -->
     <motion.div
       :variants="stagger(0.1)"
@@ -48,7 +48,7 @@ const directions = [
     >
       <div class="flex flex-col items-start gap-element">
         <motion.div :variants="fadeUp">
-          <Eyebrow text="Ключевая специализация" />
+          <SharedEyebrow text="Ключевая специализация" />
         </motion.div>
 
         <motion.h2 :variants="fadeUp">
@@ -81,11 +81,11 @@ const directions = [
       >
         <NuxtLink
           :to="direction.to"
-          class="group flex flex-col gap-element rounded-outer border transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary shadow-md"
+          class="group flex flex-col gap-element rounded-outer transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary shadow-md"
           :class="
             direction.theme === 'dark'
-              ? 'border-secondary bg-secondary text-white'
-              : 'bg-surface border-surface'
+              ? 'bg-secondary text-white'
+              : 'bg-surface'
           "
         >
           <!-- Abstract illustration -->

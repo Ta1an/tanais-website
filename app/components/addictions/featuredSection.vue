@@ -14,88 +14,84 @@ const tags = ["Лудомания", "Ставки", "Казино", "Срывы"
 </script>
 
 <template>
-  <section
-    id="addiction-types"
-    class="grid items-center lg:grid-cols-[1.1fr_0.9fr] gap-content bg-secondary text-white"
-  >
-    <motion.div
-      :variants="stagger(0.1)"
-      initial="hidden"
-      while-in-view="visible"
-      :in-view-options="motionViewport.early"
-      class="flex flex-col gap-element"
-    >
-      <motion.div>
-        <SharedEyebrow variant="light" text="Ключевая специализация" />
-      </motion.div>
-      <motion.h2 :variants="fadeUp" class="text-white">
-        Когда игра перестаёт быть
-
-        <span class="block italic text-white/65"> просто игрой. </span>
-      </motion.h2>
-
-      <motion.p :variants="fadeUp" class="max-w-xl text-white/80">
-        Ставки, казино и другие азартные игры могут постепенно влиять на
-        решения, отношения, финансовое положение и эмоциональное состояние
-        человека.
-      </motion.p>
-
-      <motion.p :variants="fadeUp" class="max-w-xl text-white/80">
-        Даже понимая последствия и принимая решение остановиться, человек может
-        снова возвращаться к игре.
-      </motion.p>
-
-      <motion.div :variants="fadeUp" class="flex flex-wrap gap-2">
-        <span
-          v-for="tag in tags"
-          :key="tag"
-          class="rounded-full border border-white/20 px-3 py-1.5 text-xs text-white/80"
-        >
-          {{ tag }}
-        </span>
-      </motion.div>
-    </motion.div>
-
-    <!-- Recognition panel -->
-    <motion.div
-      :variants="stagger(0.08)"
-      class="flex flex-col gap-element rounded-outer border border-white/10 bg-white/5 p-card"
-    >
-      <motion.span
-        :variants="fadeUp"
-        class="text-xs font-medium uppercase tracking-wider text-white/70"
+  <section id="addiction-types" class="bg-secondary text-white">
+    <div class="grid items-center gap-content lg:grid-cols-[1.1fr_0.9fr]">
+      <motion.div
+        :variants="stagger(0.1)"
+        initial="hidden"
+        while-in-view="visible"
+        :in-view-options="motionViewport.early"
+        class="flex flex-col gap-element"
       >
-        Знакомые ситуации
-      </motion.span>
+        <motion.div>
+          <SharedEyebrow variant="light" text="Ключевая специализация" />
+        </motion.div>
+        <motion.h2 :variants="fadeUp" class="text-white">
+          Когда игра перестаёт быть
 
-      <ul class="flex flex-col">
-        <motion.li
-          v-for="(situation, index) in situations"
-          :key="situation"
+          <span class="block italic text-white/65"> просто игрой. </span>
+        </motion.h2>
+
+        <motion.p :variants="fadeUp" class="max-w-xl text-white/80">
+          Ставки, казино и другие азартные игры могут постепенно влиять на
+          решения, отношения, финансовое положение и эмоциональное состояние
+          человека.
+        </motion.p>
+
+        <motion.p :variants="fadeUp" class="max-w-xl text-white/80">
+          Даже понимая последствия и принимая решение остановиться, человек
+          может снова возвращаться к игре.
+        </motion.p>
+
+        <motion.div :variants="fadeUp" class="flex flex-wrap gap-2">
+          <span
+            v-for="tag in tags"
+            :key="tag"
+            class="rounded-full border border-white/20 px-3 py-1.5 text-xs text-white/80"
+          >
+            {{ tag }}
+          </span>
+        </motion.div>
+      </motion.div>
+
+      <!-- Recognition panel -->
+      <motion.div
+        :variants="stagger(0.08)"
+        class="flex flex-col gap-element rounded-outer border border-white/10 bg-white/5 p-card"
+      >
+        <motion.span
           :variants="fadeUp"
-          class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border-t border-white/15 py-5"
+          class="text-xs font-medium uppercase tracking-wider text-white/70"
         >
-          <span class="mt-1 text-xs tabular-nums text-white/60">
-            {{ String(index + 1).padStart(2, "0") }}
-          </span>
+          Знакомые ситуации
+        </motion.span>
 
-          <span class="font-heading text-lg text-white">
-            {{ situation }}
-          </span>
-        </motion.li>
-      </ul>
+        <ul class="flex flex-col">
+          <motion.li
+            v-for="(situation, index) in situations"
+            :key="situation"
+            :variants="fadeUp"
+            class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border-t border-white/15 py-5"
+          >
+            <span class="mt-1 text-xs tabular-nums text-white/60">
+              {{ String(index + 1).padStart(2, "0") }}
+            </span>
 
-      <motion.p :variants="fadeUp" class="text-sm text-white/70">
-        Такие ситуации могут стать поводом обсудить происходящее со
-        специалистом.
-      </motion.p>
-    </motion.div>
+            <span class="font-heading text-lg text-white">
+              {{ situation }}
+            </span>
+          </motion.li>
+        </ul>
+
+        <motion.p :variants="fadeUp" class="text-sm text-white/70">
+          Такие ситуации могут стать поводом обсудить происходящее со
+          специалистом.
+        </motion.p>
+      </motion.div>
+    </div>
 
     <!-- Action -->
-    <motion.div
-      :variants="fadeUp"
-      class="border-t border-white/15 pt-6 lg:col-span-2"
-    >
+    <motion.div :variants="fadeUp" class="border-t border-white/15 pt-6">
       <NuxtLink
         to="/directions/addictions/gambling"
         class="group flex items-center justify-between gap-4 text-white"

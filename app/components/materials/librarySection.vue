@@ -47,7 +47,7 @@ function selectFilter(filter: MaterialFilter) {
 </script>
 
 <template>
-  <section id="library" class="flex scroll-mt-32 flex-col gap-content">
+  <section id="library" class="bg-surface">
     <!-- Initial empty state -->
     <MaterialsEmptyState v-if="!materials.length" />
 

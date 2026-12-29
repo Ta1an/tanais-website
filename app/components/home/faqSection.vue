@@ -3,12 +3,7 @@ import { computed, ref, onMounted, onBeforeUnmount } from "vue";
 
 import { AnimatePresence, motion } from "motion-v";
 
-import {
-  fadeUp,
-  stagger,
-  motionViewport,
-  motionTransition,
-} from "~/utils/motion";
+import { fadeUp, stagger, motionViewport } from "~/utils/motion";
 
 import { faqCategories } from "~/data/faq";
 import { contacts } from "~/data/contacts";
@@ -66,7 +61,12 @@ onBeforeUnmount(() => {
 });
 
 const accordionTransition = computed(() =>
-  reducedMotion.value ? { duration: 0 } : motionTransition.fast,
+  reducedMotion.value
+    ? { duration: 0 }
+    : {
+        duration: 1.2,
+        ease: motionEase.soft,
+      },
 );
 </script>
 

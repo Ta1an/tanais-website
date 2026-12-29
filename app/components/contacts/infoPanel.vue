@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import Eyebrow from "~/components/shared/eyebrow.vue";
-
 import { contacts } from "~/data/contacts";
 
 const information = [
@@ -25,39 +23,30 @@ const information = [
 <template>
   <aside
     aria-labelledby="contact-info-title"
-    class="flex min-w-0 flex-col items-start gap-content rounded-outer bg-primary/5 p-card"
+    class="flex flex-col items-start gap-element card bg-white/5"
   >
     <!-- Heading -->
     <div class="flex flex-col items-start gap-element">
-      <Eyebrow text="Центр TANAIS" />
+      <SharedEyebrow text="Центр TANAIS" variant="light" />
 
-      <h2 id="contact-info-title">
-        Приём
+      <h2 class="text-white" id="contact-info-title">Приём по записи</h2>
 
-        <span class="block italic text-primary"> по записи. </span>
-      </h2>
-
-      <p>
+      <p class="text-white/70">
         Перед посещением центра свяжитесь с нами, чтобы согласовать удобное
         время встречи.
       </p>
     </div>
 
     <!-- Contact information -->
-    <dl class="flex w-full flex-col border-t border-primary/15">
+    <dl class="flex w-full flex-col border-t border-white/15">
       <div
         v-for="item in information"
         :key="item.title"
-        class="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-element-sm border-b border-primary/15 py-6"
+        class="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-element-sm border-b border-white/15 py-6"
       >
-        <div
-          class="flex size-11 shrink-0 items-center justify-center rounded-full border border-primary/15 text-primary"
-        >
-          <Icon :name="item.icon" class="size-5" aria-hidden="true" />
-        </div>
-
-        <div class="flex min-w-0 flex-col gap-2">
-          <dt class="text-xs uppercase tracking-wider text-primary">
+        <SharedIconBox :name="item.icon" variant="light" size="h4" />
+        <div class="flex flex-col gap-2">
+          <dt class="text-xs uppercase tracking-wider text-white">
             {{ item.title }}
           </dt>
 
@@ -74,36 +63,27 @@ const information = [
         Хотите узнать больше перед обращением?
       </span>
 
-      <p class="text-sm">
+      <p class="text-sm text-white/70">
         Познакомьтесь с нашим подходом и основными направлениями психологической
         помощи.
       </p>
 
-      <NuxtLink
+      <SharedButton
         to="/about#diagnostics"
-        class="group flex items-center gap-3 text-sm font-medium text-primary"
+        variant="link-light"
+        icon="tabler:arrow-up-right"
+        icon-class="icon-diagonal"
       >
         Как проходит первичный разбор
-
-        <Icon
-          name="tabler:arrow-up-right"
-          class="size-5 transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
-          aria-hidden="true"
-        />
-      </NuxtLink>
-
-      <NuxtLink
+      </SharedButton>
+      <SharedButton
         to="/directions"
-        class="group flex items-center gap-3 text-sm font-medium text-primary"
+        variant="link-light"
+        icon="tabler:arrow-up-right"
+        icon-class="icon-diagonal"
       >
         Направления помощи
-
-        <Icon
-          name="tabler:arrow-up-right"
-          class="size-5 transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
-          aria-hidden="true"
-        />
-      </NuxtLink>
+      </SharedButton>
     </div>
   </aside>
 </template>

@@ -25,7 +25,7 @@ const addictions = [
 </script>
 
 <template>
-  <section class="flex flex-col gap-content">
+  <section>
     <!-- Section heading -->
     <motion.div
       :variants="stagger(0.1)"

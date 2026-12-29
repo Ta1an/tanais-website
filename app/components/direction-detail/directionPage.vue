@@ -23,9 +23,6 @@ defineProps<DirectionDetailProps>();
   <!-- Work process -->
   <DirectionDetailContentSection :section="work" variant="work" />
 
-  <!-- Related direction -->
-  <DirectionDetailRelatedSection v-if="related" :section="related" />
-
   <!-- CTA -->
   <SharedCtaSection
     eyebrow="Первый шаг"

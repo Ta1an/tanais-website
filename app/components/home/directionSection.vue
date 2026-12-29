@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { motion } from "motion-v";
-import { fadeUp, motionViewport, stagger } from "~/utils/motion";
+import {
+  fadeUp,
+  motionViewport,
+  stagger,
+  containerVariants,
+} from "~/utils/motion";
 import { useAssetUrl } from "~/composables/useAssetUrl";
 
 const assetUrl = useAssetUrl();
@@ -29,16 +34,22 @@ const directions = [
     tags: ["Семья", "Гиперконтроль", "Границы"],
   },
 ];
+
+const { initial, animate, whileInView } = useRevealMotion();
 </script>
 
 <template>
-  <section id="directions">
+  <motion.section
+    :variants="containerVariants"
+    :initial="initial"
+    :animate="animate"
+    :while-in-view="whileInView"
+    :in-view-options="motionViewport.default"
+    id="directions"
+  >
     <!-- Section heading -->
     <motion.div
-      :variants="stagger(0.1)"
-      initial="hidden"
-      while-in-view="visible"
-      :in-view-options="motionViewport.medium"
+      :variants="stagger(0.2)"
       class="grid items-end lg:grid-cols-[1.2fr_0.8fr] gap-element"
     >
       <!-- Heading -->
@@ -63,10 +74,7 @@ const directions = [
 
     <!-- Directions -->
     <motion.div
-      :variants="stagger(0.12)"
-      initial="hidden"
-      while-in-view="visible"
-      :in-view-options="motionViewport.early"
+      :variants="stagger(0.2, 0.6)"
       class="grid grid-cols-1 lg:grid-cols-2 gap-card"
     >
       <motion.article
@@ -137,13 +145,7 @@ const directions = [
     </motion.div>
 
     <!-- Other directions -->
-    <motion.div
-      :variants="fadeUp"
-      initial="hidden"
-      while-in-view="visible"
-      :in-view-options="motionViewport.medium"
-      class="border-y border-border"
-    >
+    <motion.div :variants="fadeUp" class="border-y border-border">
       <NuxtLink
         to="/directions/addictions"
         class="group flex flex-wrap items-center sm:flex-nowrap gap-element-sm py-6"
@@ -174,5 +176,5 @@ const directions = [
         </span>
       </NuxtLink>
     </motion.div>
-  </section>
+  </motion.section>
 </template>

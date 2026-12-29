@@ -68,15 +68,6 @@ export type HighlightConfig = {
   text: string;
 };
 
-export type RelatedConfig = {
-  eyebrow: string;
-  title: string;
-  accent?: string;
-  text: string;
-  to: string;
-  linkText: string;
-};
-
 export type CtaConfig = {
   title: string;
   gradientTitle: string;
@@ -94,7 +85,6 @@ export type DirectionDetailProps = {
   work: StepsSection;
 
   highlight?: HighlightConfig;
-  related?: RelatedConfig;
 
   cta: CtaConfig;
 };

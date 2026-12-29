@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { motion } from "motion-v";
-import { fadeUp, stagger, motionViewport } from "~/utils/motion";
+
+import {
+  fadeUp,
+  stagger,
+  motionViewport,
+  containerVariants,
+} from "~/utils/motion";
 
 const principles = [
   {
@@ -22,19 +28,22 @@ const principles = [
       "Совместный поиск решений с учётом потребностей человека и его ближайшего окружения.",
   },
 ];
+
+const { initial, animate, whileInView } = useRevealMotion();
 </script>
 
 <template>
-  <section id="about">
+  <motion.section
+    id="about"
+    :variants="containerVariants"
+    :initial="initial"
+    :animate="animate"
+    :while-in-view="whileInView"
+    :in-view-options="motionViewport.default"
+  >
     <div class="grid items-center lg:grid-cols-[1fr_1fr] gap-content">
       <!-- Team photo -->
-      <motion.figure
-        :variants="fadeUp"
-        initial="hidden"
-        while-in-view="visible"
-        :in-view-options="motionViewport.early"
-        class="flex flex-col gap-element-sm"
-      >
+      <motion.figure :variants="fadeUp" class="flex flex-col gap-element-sm">
         <div
           class="aspect-4/3 overflow-hidden rounded-outer bg-neutral lg:aspect-square"
         >
@@ -63,11 +72,8 @@ const principles = [
 
       <!-- About content -->
       <motion.div
-        :variants="stagger(0.1)"
-        initial="hidden"
-        while-in-view="visible"
-        :in-view-options="motionViewport.medium"
-        class="flex min-w-0 flex-col items-start gap-element"
+        :variants="stagger(0.2, 0.2)"
+        class="flex flex-col items-start gap-element"
       >
         <motion.div :variants="fadeUp">
           <SharedEyebrow text="О центре" />
@@ -128,10 +134,7 @@ const principles = [
 
     <!-- Center philosophy -->
     <motion.div
-      :variants="stagger(0.1)"
-      initial="hidden"
-      while-in-view="visible"
-      :in-view-options="motionViewport.early"
+      :variants="stagger(0.2, 0.6)"
       class="grid grid-cols-1 border-y-0 sm:border-y border-border py-8 sm:grid-cols-3 gap-card lg:py-8"
     >
       <motion.div
@@ -155,5 +158,5 @@ const principles = [
         </p>
       </motion.div>
     </motion.div>
-  </section>
+  </motion.section>
 </template>
