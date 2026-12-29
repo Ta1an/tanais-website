@@ -165,10 +165,11 @@ onBeforeUnmount(unlockScroll);
         </div>
 
         <!-- CTA -->
-         <SharedButton
+        <SharedButton
           to="/contacts"
           icon="tabler:arrow-up-right"
           icon-class="icon-diagonal"
+          class="hidden lg:inline-flex"
         >
           Записаться
         </SharedButton>
