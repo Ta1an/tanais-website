@@ -78,10 +78,11 @@ const directions = [
         :id="direction.id"
         :key="direction.id"
         :variants="fadeUp"
+        class="grid grid-rows-subgrid row-span-7"
       >
         <NuxtLink
           :to="direction.to"
-          class="group flex flex-col gap-element rounded-outer transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary shadow-md"
+          class="group grid grid-rows-subgrid row-span-7 gap-element rounded-outer transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary shadow-md"
           :class="
             direction.theme === 'dark'
               ? 'bg-secondary text-white'
@@ -104,7 +105,7 @@ const directions = [
           </div>
 
           <!-- Direction content -->
-          <div class="flex flex-col gap-element p-card pt-0">
+          <div class="grid grid-rows-subgrid row-span-6 gap-element p-card pt-0">
             <span
               class="text-xs font-medium uppercase tracking-wider"
               :class="
