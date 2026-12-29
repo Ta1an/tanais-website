@@ -184,7 +184,7 @@ const team = computed(() =>
         class="grid grid-cols-1 sm:grid-cols-2 gap-card"
       >
         <motion.article
-          v-for="(specialist, index) in team"
+          v-for="specialist in team"
           :key="specialist.id"
           :variants="fadeUp"
           class="min-w-0"
@@ -198,7 +198,7 @@ const team = computed(() =>
               class="relative aspect-square overflow-hidden rounded-outer bg-neutral"
             >
               <img
-                :src="specialist.image"
+                :src="assetUrl(specialist.image)"
                 :alt="specialist.name"
                 loading="lazy"
                 decoding="async"
