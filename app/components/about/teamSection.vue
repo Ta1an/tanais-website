@@ -5,6 +5,7 @@ import { fadeUp, stagger, motionViewport } from "~/utils/motion";
 import { specialists } from "~/data/specialists";
 
 const activeIndex = ref(0);
+const assetUrl = useAssetUrl();
 
 const activeSpecialist = computed(() => specialists[activeIndex.value]!);
 
@@ -101,7 +102,7 @@ function formatNumber(value: number) {
         >
           <motion.img
             :key="activeSpecialist.id"
-            :src="activeSpecialist.image"
+            :src="assetUrl(activeSpecialist.image)"
             :alt="activeSpecialist.name"
             loading="lazy"
             decoding="async"
