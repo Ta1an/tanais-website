@@ -16,7 +16,7 @@ import { fadeUp, stagger, motionViewport } from "~/utils/motion";
       <div class="flex flex-col items-start gap-element">
         <!-- Eyebrow -->
         <motion.div :variants="fadeUp">
-          <SharedEyebrow text="Почему мы" />
+          <SharedEyebrow text="Почему мы" variant="light" />
         </motion.div>
 
         <!-- Title -->
@@ -130,40 +130,27 @@ import { fadeUp, stagger, motionViewport } from "~/utils/motion";
       <!-- 04 / Individual approach -->
       <motion.article
         :variants="fadeUp"
-        class="group grid min-h-72 overflow-hidden card p-0 border border-white/10 bg-white/8 sm:col-span-2 md:grid-cols-[1fr_0.85fr]"
+        class="group flex flex-col overflow-hidden card border border-white/10 bg-white/8 sm:col-span-2"
       >
         <!-- Content -->
-        <div class="flex flex-col justify-between p-card">
-          <div class="flex items-start justify-between">
-            <span class="text-xs font-medium tabular-nums text-white/70">
-              04 /
-            </span>
+        <div class="flex items-start justify-between">
+          <span class="text-xs font-medium tabular-nums text-white/70">
+            04 /
+          </span>
 
-            <Icon
-              name="tabler:heart-handshake"
-              class="size-8 shrink-0 text-white/80"
-            />
-          </div>
-
-          <div class="flex flex-col gap-element-sm">
-            <h3 class="text-white">У каждого свой путь</h3>
-
-            <p class="text-sm text-white/80">
-              Индивидуальный подход с учётом особенностей человека, его
-              жизненных обстоятельств и отношений с близкими.
-            </p>
-          </div>
+          <Icon
+            name="tabler:heart-handshake"
+            class="size-8 shrink-0 text-white/80"
+          />
         </div>
 
-        <!-- Photo -->
-        <div class="relative aspect-4/3 overflow-hidden">
-          <img
-            src="/img/advantages/approach.jpg"
-            alt=""
-            loading="lazy"
-            decoding="async"
-            class="absolute inset-0 size-full object-cover"
-          />
+        <div class="flex flex-col gap-element-sm">
+          <h3 class="text-white">У каждого свой путь</h3>
+
+          <p class="text-sm text-white/80">
+            Индивидуальный подход с учётом особенностей человека, его жизненных
+            обстоятельств и отношений с близкими.
+          </p>
         </div>
       </motion.article>
     </motion.div>

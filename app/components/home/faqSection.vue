@@ -6,9 +6,7 @@ import { AnimatePresence, motion } from "motion-v";
 import { fadeUp, stagger, motionViewport } from "~/utils/motion";
 
 import { faqCategories } from "~/data/faq";
-import { contacts } from "~/data/contacts";
 
-import Eyebrow from "../shared/eyebrow.vue";
 
 const activeCategory = ref(faqCategories[0]!.id);
 
@@ -64,7 +62,7 @@ const accordionTransition = computed(() =>
   reducedMotion.value
     ? { duration: 0 }
     : {
-        duration: 1.2,
+        duration: 0.3,
         ease: motionEase.soft,
       },
 );
@@ -85,7 +83,7 @@ const accordionTransition = computed(() =>
     >
       <!-- Eyebrow -->
       <motion.div :variants="fadeUp">
-        <Eyebrow text="Частые вопросы" />
+        <SharedEyebrow text="Частые вопросы" />
       </motion.div>
 
       <!-- Heading -->

@@ -36,7 +36,7 @@ const { initial, animate } = useRevealMotion("mount");
     id="home"
     class="pt-section"
   >
-    <div class="grid grid-cols-1 items-center lg:grid-cols-[1.1fr_0.9fr]">
+    <div class="grid grid-cols-1 items-center gap-content lg:grid-cols-[1.1fr_0.9fr]">
       <div class="flex flex-col items-start gap-element">
         <motion.div
           :variants="stagger(0, 0.3)"

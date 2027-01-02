@@ -20,15 +20,20 @@ const facts = [
     description: "Уважение к человеку и его личной истории",
   },
 ];
+
+const { initial, animate } = useRevealMotion("mount");
 </script>
 
 <template>
-  <section class="pt-section">
+  <motion.section
+    :variants="containerVariants"
+    :initial="initial"
+    :animate="animate"
+    class="pt-section"
+  >
     <!-- Section heading -->
     <motion.div
       :variants="stagger(0.1, 0.1)"
-      initial="hidden"
-      animate="visible"
       class="flex flex-col items-center justify-center gap-element text-center"
     >
       <motion.div :variants="fadeUp">
@@ -154,5 +159,5 @@ const facts = [
         </motion.div>
       </motion.div>
     </motion.div>
-  </section>
+  </motion.section>
 </template>

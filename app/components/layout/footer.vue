@@ -22,7 +22,7 @@ const linkGroups = [
   >
     <!-- Main content -->
     <div
-      class="grid grid-cols-1 gap-section py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.75fr_0.9fr_1.2fr]"
+      class="grid grid-cols-1 gap-content py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.75fr_0.9fr_1.2fr]"
     >
       <!-- Brand -->
       <div class="flex min-w-0 flex-col gap-6">

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { motion } from "motion-v";
 
-import { fadeUp, stagger } from "~/utils/motion";
+import { fadeUp, stagger, containerVariants } from "~/utils/motion";
 
 const navigation = [
   {
@@ -15,10 +15,15 @@ const navigation = [
     to: "/directions/codependency",
   },
 ];
+
+const { initial, animate } = useRevealMotion("mount");
 </script>
 
 <template>
-  <section
+  <motion.section
+    :variants="containerVariants"
+    :initial="initial"
+    :animate="animate"
     class="pt-section grid items-center gap-content lg:grid-cols-[1.4fr_0.6fr]"
   >
     <!-- Main content -->
@@ -76,5 +81,5 @@ const navigation = [
         </motion.a>
       </div>
     </motion.nav>
-  </section>
+  </motion.section>
 </template>

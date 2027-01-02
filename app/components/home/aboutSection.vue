@@ -119,11 +119,11 @@ const { initial, animate, whileInView } = useRevealMotion();
           class="flex w-full flex-wrap items-center gap-element-sm"
         >
           <SharedButton icon="tabler:arrow-up-right" icon-class="icon-diagonal"
-            >Познакомиться с центром</SharedButton
+            >О центре</SharedButton
           >
 
           <SharedButton
-            variant="link"
+            variant="outline"
             icon="tabler:arrow-right"
             icon-class="icon-slide"
             >Наша команда</SharedButton

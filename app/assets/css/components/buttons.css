@@ -57,9 +57,9 @@
   }
 
   .button-lg {
-    @apply px-6 py-4;
+    @apply px-6 py-3 sm:px-7 sm:py-4;
   }
-  .button-rounded { 
+  .button-rounded {
     @apply p-3;
   }
 

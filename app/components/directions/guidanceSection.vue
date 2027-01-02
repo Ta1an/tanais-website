@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { motion } from "motion-v";
 
-import { fadeUp, stagger, motionViewport } from "~/utils/motion";
+import { fadeUp, stagger, motionViewport, containerVariants } from "~/utils/motion";
 
 const situations = [
   {
@@ -32,19 +32,23 @@ const situations = [
     to: "/about#diagnostics",
   },
 ];
+
+const { initial, animate, whileInView } = useRevealMotion();
 </script>
 
 <template>
-  <section
+  <motion.section
+    :variants="containerVariants"
+    :initial="initial"
+    :animate="animate"
+    :while-in-view="whileInView"
+    :in-view-options="motionViewport.default"
     id="guidance"
     class="grid items-start gap-content lg:grid-cols-[0.85fr_1.15fr]"
   >
     <!-- Left content -->
     <motion.div
       :variants="stagger(0.1)"
-      initial="hidden"
-      while-in-view="visible"
-      :in-view-options="motionViewport.early"
       class="flex min-w-0 flex-col items-start gap-element"
     >
       <motion.div :variants="fadeUp">
@@ -118,5 +122,5 @@ const situations = [
         </NuxtLink>
       </motion.article>
     </motion.div>
-  </section>
+  </motion.section>
 </template>

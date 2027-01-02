@@ -2,10 +2,19 @@
 import { motion } from "motion-v";
 
 import { fadeUp, stagger } from "~/utils/motion";
+
+import { containerVariants } from "~/utils/motion";
+
+const { initial, animate } = useRevealMotion("mount");
 </script>
 
 <template>
-  <section class="pt-section grid items-center lg:grid-cols-[1.2fr_0.8fr]">
+  <motion.section
+    :variants="containerVariants"
+    :initial="initial"
+    :animate="animate"
+    class="pt-section grid items-center lg:grid-cols-[1.2fr_0.8fr]"
+  >
     <!-- Content -->
     <motion.div
       :variants="stagger(0.12, 0.1)"
@@ -173,5 +182,5 @@ import { fadeUp, stagger } from "~/utils/motion";
         </a>
       </motion.div>
     </motion.nav>
-  </section>
+  </motion.section>
 </template>

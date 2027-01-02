@@ -41,6 +41,7 @@ const { initial, animate, whileInView } = useRevealMotion();
     :initial="initial"
     :animate="animate"
     :while-in-view="whileInView"
+    :in-view-options="motionViewport.default"
     class="bg-surface"
   >
     <div class="grid items-start gap-content lg:grid-cols-[0.9fr_1.1fr]">
@@ -92,7 +93,7 @@ const { initial, animate, whileInView } = useRevealMotion();
       </motion.div>
 
       <!-- Right column -->
-      <div class="flex flex-col gap-element">
+      <div class="flex flex-col gap-content">
         <motion.article
           v-for="situation in situations"
           :key="situation.id"
@@ -118,8 +119,9 @@ const { initial, animate, whileInView } = useRevealMotion();
           </motion.h3>
 
           <!-- Situations list -->
-          <motion.ul class="flex flex-col" :variants="fadeUp">
-            <li
+          <motion.ul :variants="stagger(0.2)" class="flex flex-col">
+            <motion.li
+              :variants="fadeUp"
               v-for="item in situation.items"
               :key="item"
               class="flex items-start gap-element-sm border-t border-primary/10 py-4 last:border-b sm:py-5"
@@ -134,7 +136,7 @@ const { initial, animate, whileInView } = useRevealMotion();
               >
                 {{ item }}
               </span>
-            </li>
+            </motion.li>
           </motion.ul>
         </motion.article>
       </div>

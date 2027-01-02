@@ -8,14 +8,17 @@ import type { HighlightConfig } from "~/types/direction-detail";
 defineProps<{
   section: HighlightConfig;
 }>();
+
+const { initial, animate, whileInView } = useRevealMotion();
 </script>
 
 <template>
   <motion.section
     :variants="stagger(0.1)"
-    initial="hidden"
-    while-in-view="visible"
-    :in-view-options="motionViewport.early"
+    :initial="initial"
+    :animate="animate"
+    :while-in-view="whileInView"
+    :in-view-options="motionViewport.default"
     class="grid items-start gap-element rounded-outer bg-surface md:grid-cols-[auto_minmax(0,1fr)]"
   >
     <motion.div

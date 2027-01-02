@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { motion } from "motion-v";
 
-import Eyebrow from "~/components/shared/eyebrow.vue";
 
-import { fadeUp, stagger } from "~/utils/motion";
+import { fadeUp, stagger, containerVariants } from "~/utils/motion";
 
 import { contactLinks } from "~/data/contacts";
 import { useLeadTracking } from "~/composables/useLeadTracking";
@@ -24,10 +23,16 @@ const steps = [
     title: "Обсудите возможные дальнейшие шаги",
   },
 ];
+const { initial, animate } = useRevealMotion("mount");
 </script>
 
 <template>
-  <section class="pt-section grid items-center lg:grid-cols-[1.2fr_0.8fr]">
+  <motion.section
+    :variants="containerVariants"
+    :initial="initial"
+    :animate="animate"
+    class="pt-section grid items-center lg:grid-cols-[1.2fr_0.8fr]"
+  >
     <!-- Main composition -->
     <motion.div
       :variants="stagger(0.1, 0.1)"
@@ -80,8 +85,7 @@ const steps = [
 
     <!-- First contact guide -->
     <motion.div
-      initial="hidden"
-      animate="visible"
+    :variants="fadeUp"
       class="flex flex-col bg-primary/5 gap-element card"
     >
       <div class="flex items-center justify-between gap-3">
@@ -128,5 +132,5 @@ const steps = [
         </p>
       </div>
     </motion.div>
-  </section>
+  </motion.section>
 </template>

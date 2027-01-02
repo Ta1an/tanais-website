@@ -2,7 +2,7 @@
 import { computed } from "vue";
 import { motion } from "motion-v";
 
-import { fadeUp, stagger } from "~/utils/motion";
+import { fadeUp, stagger, containerVariants } from "~/utils/motion";
 
 import type { HeroConfig } from "~/types/direction-detail";
 
@@ -22,10 +22,15 @@ const callouts = computed(() =>
     (a, b) => positions[a.position] - positions[b.position],
   ),
 );
+
+const { initial, animate } = useRevealMotion("mount");
 </script>
 
 <template>
-  <section
+  <motion.section
+    :variants="containerVariants"
+    :initial="initial"
+    :animate="animate"
     class="pt-section grid items-center gap-content lg:grid-cols-[1.1fr_0.9fr]"
   >
     <!-- Content -->
@@ -205,5 +210,5 @@ const callouts = computed(() =>
         </div>
       </div>
     </motion.div>
-  </section>
+  </motion.section>
 </template>

@@ -2,7 +2,12 @@
 import { motion } from "motion-v";
 import { useAssetUrl } from "#imports";
 
-import { fadeUp, stagger, motionViewport } from "~/utils/motion";
+import {
+  fadeUp,
+  stagger,
+  motionViewport,
+  containerVariants,
+} from "~/utils/motion";
 
 const assetUrl = useAssetUrl();
 
@@ -34,16 +39,22 @@ const directions = [
     image: "/img/directions/codependency.jpg",
   },
 ];
+
+const { initial, animate, whileInView } = useRevealMotion();
 </script>
 
 <template>
-  <section id="directions-catalog">
+  <motion.section
+    id="directions-catalog"
+    :variants="containerVariants"
+    :initial="initial"
+    :animate="animate"
+    :while-in-view="whileInView"
+    :in-view-options="motionViewport.default"
+  >
     <!-- Section heading -->
     <motion.div
       :variants="stagger(0.1)"
-      initial="hidden"
-      while-in-view="visible"
-      :in-view-options="motionViewport.medium"
       class="grid items-end gap-element lg:grid-cols-[1.2fr_0.8fr]"
     >
       <div class="flex flex-col items-start gap-element">
@@ -105,7 +116,9 @@ const directions = [
           </div>
 
           <!-- Direction content -->
-          <div class="grid grid-rows-subgrid row-span-6 gap-element p-card pt-0">
+          <div
+            class="grid grid-rows-subgrid row-span-6 gap-element p-card pt-4"
+          >
             <span
               class="text-xs font-medium uppercase tracking-wider"
               :class="
@@ -214,5 +227,5 @@ const directions = [
         </span>
       </NuxtLink>
     </motion.div>
-  </section>
+  </motion.section>
 </template>

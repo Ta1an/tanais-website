@@ -148,13 +148,13 @@ const { initial, animate, whileInView } = useRevealMotion();
     <motion.div :variants="fadeUp" class="border-y border-border">
       <NuxtLink
         to="/directions/addictions"
-        class="group flex flex-wrap items-center sm:flex-nowrap gap-element-sm py-6"
+        class="group grid lg:grid-cols-[auto_1fr_auto] gap-element-sm py-6"
       >
         <!-- Icon -->
-        <SharedIconBox name="tabler:plus" hover />
+        <SharedIconBox name="tabler:plus" hover size="h4" />
 
         <!-- Content -->
-        <div class="flex flex-1 flex-col gap-2">
+        <div class="flex flex-col gap-2">
           <h4>Другие формы зависимости</h4>
 
           <p class="text-sm">

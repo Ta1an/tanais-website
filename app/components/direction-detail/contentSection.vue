@@ -3,7 +3,12 @@ import { motion } from "motion-v";
 
 import Eyebrow from "~/components/shared/eyebrow.vue";
 
-import { fadeUp, stagger, motionViewport } from "~/utils/motion";
+import {
+  fadeUp,
+  stagger,
+  motionViewport,
+  containerVariants,
+} from "~/utils/motion";
 
 import type {
   CardsSection,
@@ -20,11 +25,18 @@ const props = defineProps<{
 function getNumber(item: InfoItem | StepItem, index: number) {
   return "number" in item ? item.number : String(index + 1).padStart(2, "0");
 }
+
+const { initial, animate, whileInView } = useRevealMotion();
 </script>
 
 <template>
-  <section
+  <motion.section
     :id="variant"
+    :variants="containerVariants"
+    :initial="initial"
+    :animate="animate"
+    :while-in-view="whileInView"
+    :in-view-options="motionViewport.default"
     class="grid items-start"
     :class="{
       'lg:grid-cols-[0.85fr_1.15fr]':
@@ -34,9 +46,6 @@ function getNumber(item: InfoItem | StepItem, index: number) {
     <!-- Section heading -->
     <motion.div
       :variants="stagger(0.1)"
-      initial="hidden"
-      while-in-view="visible"
-      :in-view-options="motionViewport.early"
       class="flex flex-col items-start gap-element"
       :class="{ 'max-w-3xl': variant === 'situations' }"
     >
@@ -128,5 +137,5 @@ function getNumber(item: InfoItem | StepItem, index: number) {
         </div>
       </motion.article>
     </div>
-  </section>
+  </motion.section>
 </template>

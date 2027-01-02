@@ -1,26 +1,35 @@
 <script setup lang="ts">
 import { motion } from "motion-v";
 
-import { fadeUp, stagger, motionViewport } from "~/utils/motion";
+import {
+  fadeUp,
+  stagger,
+  motionViewport,
+  containerVariants,
+} from "~/utils/motion";
 
 import type { StepsSection } from "~/types/direction-detail";
 
 defineProps<{
   section: StepsSection;
 }>();
+
+const { initial, animate, whileInView } = useRevealMotion();
 </script>
 
 <template>
-  <section
+  <motion.section
+    :variants="containerVariants"
+    :initial="initial"
+    :animate="animate"
+    :while-in-view="whileInView"
+    :in-view-options="motionViewport.default"
     id="cycle"
     class="grid items-start gap-content lg:grid-cols-[0.9fr_1.1fr] bg-secondary"
   >
     <!-- Introduction -->
     <motion.div
       :variants="stagger(0.1)"
-      initial="hidden"
-      while-in-view="visible"
-      :in-view-options="motionViewport.early"
       class="flex flex-col items-start gap-element"
     >
       <motion.div :variants="fadeUp">
@@ -82,5 +91,5 @@ defineProps<{
         </div>
       </motion.li>
     </ol>
-  </section>
+  </motion.section>
 </template>
