@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{A as e,K as t,it as n,r}from"#entry";function i(t={}){let n=r(`(prefers-reduced-motion: reduce)`,t);return e(()=>n.value)}function a(r=`view`){let a=i(),o=n(!1);t(()=>{o.value=!0});let s=e(()=>o.value&&a.value);return{initial:`hidden`,animate:e(()=>r===`mount`?o.value?s.value?`reduced`:`visible`:`hidden`:s.value?`reduced`:void 0),whileInView:e(()=>{if(r!==`mount`)return s.value?`reduced`:`visible`})}}export{a as t};

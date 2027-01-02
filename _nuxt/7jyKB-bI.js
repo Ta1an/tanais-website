@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-import{I as e,L as l,O as c,P as r,Y as i,Z as a,ot as o,v as s}from"#entry";import{n,t}from"./DZPW3xws.js";var u=l({__name:`default`,setup(l){let u=s();return(l,s)=>(i(),r(c,null,[e(n),(i(),r(`main`,{key:o(u).path,class:`z-10`},[a(l.$slots,`default`)])),e(t)],64))}});export{u as default};
